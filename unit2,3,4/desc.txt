@@ -1,0 +1,33 @@
+Unit 2:
+Processes: Definition, Process Relationship, Different
+states of a Process, Process State transitions, Process
+Control Block (PCB), Context switching Thread:
+Definition, Various states, Benefits of threads, Types of
+threads, Concept of multithreads, Process Scheduling:
+Foundation and Scheduling objectives, Types of
+Schedulers, Scheduling criteria: CPU utilization,
+Throughput, Turnaround Time, Waiting Time,
+Response Time; Scheduling algorithms: Pre-emptive
+and Non pre-emptive, FCFS, SJF, RR; Multiprocessor
+scheduling: Real Time scheduling: RM and EDF
+
+Unit 3:
+Inter-process Communication: Critical Section, Race
+Conditions, Mutual Exclusion, Hardware Solution,
+Strict Alternation, Peterson’s Solution, The Producer
+Consumer Problem, Semaphores, Event Counters,
+Monitors, Message Passing, Classical IPC Problems:
+Reader’s & Writer Problem, Dinning Philosopher
+Problem, etc. Producer\ Consumer Problem,
+Semaphores, Event Counters, Monitors, Message
+Passing, Classical IPC Problems: Reader’s & Writer
+Problem, Dinning Philosopher Problem, etc
+
+Unit 4:
+Deadlocks: Definition, Necessary and sufficient
+conditions for Deadlock, Deadlock Prevention,
+Deadlock Avoidance: Banker’s algorithm, Deadlock
+detection and Recovery. Producer\ Consumer
+Problem, Semaphores, Event Counters, Monitors,
+Message Passing, Classical IPC Problems: Reader’s &
+Writer Problem, Dinning Philosopher Problem, etc
