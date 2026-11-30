@@ -1,0 +1,1091 @@
+[
+{
+"id": "me-25",
+"hall": "Is this a system call?",
+"alt": "Trideep at the lectern points at a printf() tag and asks if it is a system call; a caption says no, printf is a library function that calls write(), which is the system call",
+"format": "stage",
+"img": "stage-9",
+"top": "is this a\nsystem call?",
+"fs": 80,
+"labels": [
+{
+"text": "`printf()`",
+"x": 82,
+"y": 40,
+"kind": "tag",
+"rot": -6,
+"size": 40,
+"w": 250
+},
+{
+"text": "kernel god\n(self-declared)",
+"x": 28,
+"y": 62,
+"kind": "hand",
+"rot": -4,
+"size": 40
+},
+{
+"text": "no. it's a **library function**.\nit calls `write()`. THAT is the syscall.",
+"x": 50,
+"y": 88,
+"kind": "mono",
+"size": 28,
+"w": 820
+}
+]
+},
+{
+"id": "me-26",
+"hall": "Five-year plan: ring 0",
+"alt": "Tweet-style caption over Trideep shrugging: an interviewer asks where he sees himself in five years and he says in kernel mode, running privileged instructions",
+"format": "stage",
+"style": "band",
+"img": "stage-10",
+"band_h": 24,
+"top": "**Interviewer:** where do you see yourself in 5 years?\n**Me:** in ==kernel mode==, running privileged instructions.",
+"labels": [
+{
+"text": "HR has switched me back to user mode",
+"x": 50,
+"y": 91,
+"kind": "hand",
+"rot": -2,
+"size": 42
+}
+]
+},
+{
+"id": "me-27",
+"hall": "This far and no further",
+"alt": "Trideep raises his hand flat to show how far a process may go; caption says one byte past the limit register traps and gives a segfault",
+"format": "stage",
+"style": "hand",
+"img": "stage-6",
+"top": "your process can go up to\n**here**. not one byte more.",
+"bottom": "one byte past the ==limit register== → **trap** → segfault",
+"fs": 76,
+"labels": [
+{
+"text": "base + limit",
+"x": 66,
+"y": 30,
+"kind": "tag",
+"rot": 4,
+"size": 32
+}
+]
+},
+{
+"id": "me-28",
+"hall": "Do you remember me?",
+"alt": "Trideep shrugs while a student asks if he remembers them from last week; a spinner says Looking up page table, page not present, fetching from disk",
+"format": "stage",
+"img": "stage-10",
+"top": "\"do you remember me\nfrom last week?\"",
+"fs": 70,
+"spinner": {
+"verb": "Looking up page table",
+"meta": "page not present · page fault · fetching from disk",
+"bottom": 5
+}
+},
+{
+"id": "me-29",
+"hall": "Introducing fork() Pro",
+"alt": "Trideep presents a keynote slide introducing fork() Pro: one call that returns twice, parent gets the child's PID, child gets 0, exec sold separately",
+"format": "slide",
+"size": "slide",
+"kicker": "KEYNOTE · ONE MORE THING",
+"title": "Introducing\n`fork()` Pro",
+"fs": 60,
+"bullets": [
+"one call. returns **twice**.",
+"parent gets the child's PID, child gets **0**",
+"`exec()` sold separately"
+],
+"labels": [
+{
+"text": "pricing: one PID",
+"x": 80,
+"y": 12,
+"kind": "hand",
+"rot": -5,
+"size": 40
+}
+],
+"tw": 30,
+"bfs": 26
+},
+{
+"id": "me-30",
+"hall": "The MMU. It just translates.",
+"alt": "Trideep presents the MMU like a product launch: every address a program sees is virtual and the hardware turns it into a physical one",
+"format": "slide",
+"size": "slide",
+"kicker": "KEYNOTE · HARDWARE LAUNCH",
+"title": "The ==MMU==.\nIt just translates.",
+"fs": 58,
+"bullets": [
+"your addresses are **virtual**",
+"MMU makes them **physical**, in hardware",
+"you never notice"
+],
+"labels": [
+{
+"text": "page number + offset.\nthat's the whole magic.",
+"x": 80,
+"y": 13,
+"kind": "hand",
+"rot": -4,
+"size": 34
+}
+],
+"tw": 30,
+"bfs": 26
+},
+{
+"id": "me-31",
+"hall": "Live like a microkernel",
+"alt": "Trideep gives life advice on a slide: live like a microkernel, keep only the essentials in kernel mode and move drivers and file systems to user space",
+"format": "slide",
+"size": "slide",
+"kicker": "LIFE ADVICE · TED-STYLE TALK",
+"title": "Live like a\n**microkernel**",
+"fs": 58,
+"bfs": 26,
+"bullets": [
+"only essentials in **kernel mode**",
+"drivers & file systems in **user space**",
+"one crashes → you don't"
+],
+"labels": [
+{
+"text": "(cost: more IPC messages.\nworth it.)",
+"x": 80,
+"y": 13,
+"kind": "hand",
+"rot": -4,
+"size": 34
+}
+],
+"tw": 30
+},
+{
+"id": "me-32",
+"hall": "Series A in semaphores",
+"alt": "Trideep pitches a startup slide: we raised a Series A in semaphores, three permits, the fourth investor calls wait and sleeps",
+"format": "slide",
+"size": "slide",
+"kicker": "DEMO DAY · SLIDE 1",
+"title": "We raised a\n**Series A** in\nsemaphores",
+"fs": 54,
+"bfs": 26,
+"top": 16,
+"bullets": [
+"3 permits. round closed.",
+"investor #4 calls `wait()` → **sleeps**",
+"one `signal()`s out → next wakes"
+],
+"labels": [
+{
+"text": "valuation: 3",
+"x": 80,
+"y": 13,
+"kind": "tag",
+"rot": 5,
+"size": 36
+}
+],
+"tw": 30
+},
+{
+"id": "me-33",
+"hall": "Kernel Panic: the movie",
+"alt": "Horror movie poster of Trideep shrugging, titled Kernel Panic: in ring 0 nobody can catch your exception",
+"format": "poster",
+"size": "tall",
+"img": "stage-10",
+"focus": "47% 50%",
+"tint": "#120608",
+"kicker": "this friday, the system will not recover",
+"tagline": "In ring 0, nobody can\ncatch your exception.",
+"title": "Kernel\nPanic",
+"credits": "starring a NULL pointer in kernel mode · trideep as the last log line before the screen froze · no try/catch · no unwinding · sequel needs a reboot",
+"rating": "RATED ⏻ — HOLD THE POWER BUTTON"
+},
+{
+"id": "me-34",
+"hall": "Deadlock: the movie",
+"alt": "Action movie poster of Trideep pointing, titled Deadlock, listing the four conditions and saying he only has to break one",
+"format": "poster",
+"size": "tall",
+"img": "stage-9",
+"focus": "60% 50%",
+"tint": "#1a0505",
+"title_color": "#ff6b5b",
+"kicker": "four conditions. one hero. zero progress.",
+"tagline": "Mutual exclusion. Hold and wait.\nNo preemption. Circular wait.\nHe only has to break one.",
+"title": "Deadlock",
+"credits": "a coffman production · trideep as the man who numbers every resource and locks them in order · with five philosophers and five forks",
+"rating": "RATED P — FOR PREVENTION"
+},
+{
+"id": "me-35",
+"hall": "The Elevator (SCAN)",
+"alt": "Thriller poster of Trideep titled The Elevator, about the SCAN disk scheduling algorithm: the arm goes to the last cylinder, then turns around",
+"format": "poster",
+"size": "tall",
+"img": "stage-6",
+"focus": "50% 45%",
+"tint": "#06101c",
+"title_color": "#7fd3ff",
+"kicker": "a disk scheduling thriller",
+"tagline": "He goes all the way to the last cylinder.\nThen he turns around.",
+"title": "The\nElevator",
+"credits": "SCAN algorithm · trideep as the disk arm · requests at 98, 183, 37, 122, 14 · C-SCAN in a cameo, one way only · SSTF banned for starving the far end",
+"rating": "RATED S — FOR SEEK TIME"
+},
+{
+"id": "me-36",
+"hall": "Card: Trideep, Ring 0",
+"alt": "Collectible card of Trideep in kernel mode with moves Privileged Instruction and Return to User Mode",
+"format": "card",
+"size": "tall",
+"img": "stage-10",
+"focus": "47% 40%",
+"color": "#9bb8ff",
+"kind": "Kernel · mode bit: 0",
+"name": "Trideep, Ring 0",
+"hp": "999",
+"moves": [
+[
+"Privileged Instruction",
+"80",
+"Disable interrupts. Nobody else moves this turn."
+],
+[
+"Return to User Mode",
+"10",
+"Set mode bit to 1. Opponent may now make one system call."
+]
+],
+"weakness": "NULL pointer",
+"resist": "user programs",
+"retreat": "trap",
+"flavor": "Mode bit 0 = kernel, 1 = user. He says he was born with a 0.",
+"photo_h": 760
+},
+{
+"id": "me-37",
+"hall": "Card: LRU Trideep",
+"alt": "Collectible card of Trideep as the LRU page replacement algorithm, immune to Belady's anomaly",
+"format": "card",
+"size": "tall",
+"img": "stage-6",
+"focus": "50% 38%",
+"color": "#b8e6a0",
+"kind": "Page replacement · rare",
+"name": "LRU Trideep",
+"hp": "120",
+"moves": [
+[
+"Evict LRU",
+"70",
+"Throw out the page nobody used for the longest time."
+],
+[
+"Stack Immunity",
+"∞",
+"Never gets Belady's anomaly: more frames never means more faults."
+]
+],
+"weakness": "a timestamp per page",
+"resist": "Belady's anomaly",
+"flavor": "Real hardware fakes him with a reference bit. Nobody can afford a clock on every page.",
+"photo_h": 760
+},
+{
+"id": "me-38",
+"hall": "Card: DMA Trideep",
+"alt": "Collectible card of Trideep as a DMA controller that copies whole blocks to RAM while the CPU keeps working",
+"format": "card",
+"size": "tall",
+"img": "stage-9",
+"focus": "60% 40%",
+"color": "#ffc28a",
+"kind": "I/O · controller",
+"name": "DMA Trideep",
+"hp": "100",
+"moves": [
+[
+"Direct Memory Access",
+"90",
+"Copy a whole block disk → RAM. CPU stays free. One interrupt at the end."
+],
+[
+"Cycle Stealing",
+"20",
+"Borrow the memory bus for a moment. CPU barely notices."
+]
+],
+"weakness": "bus contention",
+"resist": "1 interrupt per byte",
+"flavor": "Without him the CPU copies every byte itself. That's programmed I/O, and it's sad.",
+"photo_h": 760
+},
+{
+"id": "me-39",
+"hall": "Hot take: FCFS is fair",
+"alt": "A social post where Trideep says First-Come First-Served is the fairest scheduler, then shows 40 short jobs stuck behind one 3-hour job: the convoy effect",
+"format": "post",
+"img": "face-9",
+"name": "Trideep Sasmal",
+"handle": "Scheduler of the Universe · Keynote speaker · 1h",
+"text": "Hot take 🔥 **First-Come, First-Served** is the fairest scheduler.\n\nAt 9:00 a 3-hour batch job arrived first. At 9:01, forty 1 ms jobs arrived.\n\nIt is now 11:47. They are still in the queue.\n\nThis is called the ==convoy effect==. Agree? 👇",
+"fs": 34,
+"top": 150,
+"stats": "👍 2.1k   💬 940 (all saying SJF)   🔁 12"
+},
+{
+"id": "me-40",
+"hall": "Hustle or thrashing?",
+"alt": "An influencer-style post by Trideep: he worked 18 hours a day but 17 were spent swapping pages; that is thrashing, keep your working set smaller than RAM",
+"format": "post",
+"img": "face-10",
+"name": "Trideep Sasmal",
+"handle": "OS Influencer · Thought leader in virtual memory · 3h",
+"badge": "#Hustle",
+"text": "I used to work 18 hours a day.\nTurns out 17 of them were spent **swapping pages** in and out.\n\nCPU use: 4%. Disk: screaming. That's not hustle. That's ==thrashing==.\n\nLesson: keep your **working set** smaller than your RAM. 🙏",
+"media": "stage-10",
+"media_h": 300,
+"stats": "👍 8,192   💬 404   🔁 swapped out"
+},
+{
+"id": "me-41",
+"hall": "/dev/trideep",
+"alt": "A conference-speaker post by Trideep: in Unix everything is a file, so he is now /dev/trideep; you can cat him, please don't rm him",
+"format": "post",
+"img": "face-6",
+"name": "Trideep Sasmal",
+"handle": "Kernel God · Conference speaker · 5h",
+"badge": "SPEAKER",
+"text": "Just spoke at a tech conference 🎤\n\nMain takeaway: in Unix, ==everything is a file==. Disks, keyboards, terminals, pipes.\n\nSo technically I'm `/dev/trideep` now. You can `cat` me. Please don't `rm` me.",
+"media": "stage-9",
+"media_h": 340,
+"stats": "👍 1,024   💬 256   🔁 >> /dev/null"
+},
+{
+"id": "me-42",
+"hall": "Be like a page",
+"alt": "Inspirational quote over Trideep on stage: be like a page, same size as everyone, fits in any free frame, no external fragmentation in your life",
+"format": "quote",
+"img": "stage-9",
+"focus": "70% 50%",
+"quote": "Be like a **page**: same size as everyone, fits in any free frame. No ==external fragmentation== in your life.",
+"by": "Trideep, keynote, chai in hand",
+"fs": 54,
+"qw": 520
+},
+{
+"id": "me-43",
+"hall": "Life is linked allocation",
+"alt": "Light inspirational quote over Trideep: life is linked allocation, every block points to the next, lose one pointer and the rest of the file is gone",
+"format": "quote",
+"img": "stage-10",
+"focus": "40% 50%",
+"look": "light",
+"quote": "Life is ==linked allocation==. Every block points to the next. Lose one pointer and the rest of the file is gone.",
+"by": "Trideep, motivational speaker (unit 6)",
+"fs": 54,
+"qw": 540
+},
+{
+"id": "me-44",
+"hall": "The interrupt it needs",
+"alt": "Movie-hero quote over Trideep raising his hand: I'm not the hero this OS deserves, I'm the timer interrupt it needs, taking the CPU back from your infinite loop",
+"format": "quote",
+"img": "stage-6",
+"focus": "62% 45%",
+"quote": "I'm not the hero this OS deserves. I'm the ==timer interrupt== it needs.",
+"by": "Trideep, taking the CPU back from your infinite loop",
+"fs": 60
+},
+{
+"id": "me-45",
+"hall": "The ostrich algorithm",
+"alt": "Sticker of Trideep shrugging: how real operating systems handle deadlock, ignore it and reboot, officially called the ostrich algorithm",
+"format": "sticker",
+"img": "cut-10",
+"side": "left",
+"img_h": 70,
+"bg": "radial-gradient(circle at 40% 70%,#c9f0ff,#5aa9e6)",
+"top": "how most real OSes handle **deadlock**:",
+"bottom": "ignore it. reboot if it happens.",
+"fs": 58,
+"labels": [
+{
+"text": "official name:\nthe ==ostrich algorithm==.\nnot a joke.",
+"x": 74,
+"y": 48,
+"kind": "bubble",
+"rot": 3,
+"size": 34,
+"w": 340
+}
+]
+},
+{
+"id": "me-46",
+"hall": "You. New thread.",
+"alt": "Sticker of Trideep pointing at a new thread: share my code, heap and open files, but get your own stack and registers",
+"format": "sticker",
+"img": "cut-9",
+"side": "center",
+"img_h": 66,
+"bg": "radial-gradient(circle at 40% 70%,#ffd4e5,#e86a9a)",
+"top": "you. new **thread**.",
+"bottom": "same process. separate stacks.",
+"fs": 62,
+"labels": [
+{
+"text": "share my code, my heap, my open files. get your OWN **stack** and **registers**.",
+"x": 78,
+"y": 36,
+"kind": "bubble",
+"rot": -3,
+"size": 30,
+"w": 340
+}
+]
+},
+{
+"id": "me-47",
+"hall": "Producer-consumer, chai edition",
+"alt": "Sticker of Trideep with notes: the chai seller is the producer, Trideep is the consumer, the tray holds five cups, and three semaphores empty, full and mutex keep it safe",
+"format": "sticker",
+"img": "cut-6",
+"side": "center",
+"img_h": 64,
+"bg": "radial-gradient(circle at 50% 70%,#ffe7b8,#d9a05b)",
+"top": "**producer–consumer**, chai edition",
+"bottom": "semaphores: empty · full · mutex",
+"fs": 54,
+"align": "center",
+"labels": [
+{
+"text": "chai-wala =\n**producer**",
+"x": 18,
+"y": 38,
+"kind": "sticky",
+"rot": -6
+},
+{
+"text": "me =\n**consumer**",
+"x": 83,
+"y": 32,
+"kind": "sticky",
+"rot": 5
+},
+{
+"text": "tray holds 5 cups. empty → I **block**. full → he waits.",
+"x": 81,
+"y": 62,
+"kind": "bubble",
+"rot": 2,
+"size": 30,
+"w": 300
+}
+]
+},
+{
+"id": "me-48",
+"hall": "Wanted: priority inversion",
+"alt": "Wanted poster of Trideep for priority inversion: he held a lock a high-priority task needed while a medium task hogged the CPU; reward: priority inheritance",
+"format": "wanted",
+"size": "tall",
+"img": "face-10",
+"name": "\"Low-Priority\" Trideep",
+"sub": "by order of the real-time scheduler",
+"crime": "for holding the lock a high-priority task needed, while a medium task took the CPU. (**priority inversion**)",
+"reward": "PRIORITY INHERITANCE"
+},
+{
+"id": "me-49",
+"hall": "Wanted: 0x0",
+"alt": "Wanted poster of Trideep for dereferencing a NULL pointer; last seen as Segmentation fault (core dumped); reward: one core dump",
+"format": "wanted",
+"size": "tall",
+"img": "face-6",
+"name": "Trideep \"0x0\" Sasmal",
+"sub": "wanted dead or core-dumped",
+"crime": "for dereferencing a NULL pointer in broad daylight. last seen: `Segmentation fault (core dumped)`",
+"reward": "ONE CORE DUMP"
+},
+{
+"id": "me-50",
+"hall": "More RAM, more faults",
+"alt": "Newspaper front page: keynote speaker adds RAM and page faults go up; with FIFO, three frames give 9 faults and four frames give 10, Belady's anomaly",
+"format": "headline",
+"size": "tall",
+"img": "stage-6",
+"focus": "50% 40%",
+"paper": "The Page Fault Gazette",
+"date": "Wednesday · Unit 5 · Vol. 4 KB",
+"headline": "Keynote speaker adds RAM; page faults go UP",
+"sub": "With FIFO, 3 frames gave 9 faults. 4 frames gave 10. Experts call it Belady's anomaly.",
+"caption": "Trideep, showing how many frames he added.",
+"body": "The reference string was 1 2 3 4 1 2 5 1 2 3 4 5. With three frames and FIFO replacement, the system took 9 page faults. With four frames, it took 10. \"More memory made it worse,\" the speaker said to a silent hall. Officials confirmed that LRU and OPT are stack algorithms and cannot show this anomaly. FIFO declined to comment and was replaced.",
+"img_h": 640
+},
+{
+"id": "me-51",
+"hall": "The Daily Fork",
+"alt": "Newspaper front page: student calls fork() in a loop and the city runs out of PIDs; after 10 loops there are 1,024 processes",
+"format": "headline",
+"size": "tall",
+"img": "stage-10",
+"focus": "47% 40%",
+"paper": "The Daily Fork",
+"date": "Friday · Unit 2 · Vol. 2ⁿ",
+"headline": "Student calls fork() in a loop; city runs out of PIDs",
+"sub": "After 10 loops there were 1,024 processes. Even ls could not start.",
+"caption": "Trideep explaining, calmly, that every fork() doubles the count.",
+"body": "The trouble began with three lines of C: a loop, a fork(), and confidence. Every process that ran the loop forked again, so the count doubled each time: 2, 4, 8, and after 10 rounds, 1,024. The process table filled up and new commands failed. Admins restored order with a per-user process limit. The student says he will now read the man page first.",
+"img_h": 640
+},
+{
+"id": "me-52",
+"hall": "Privileged instruction denied",
+"alt": "A retro error box over Trideep pointing: process trideep tried to run a privileged instruction in user mode and the CPU raised a trap",
+"format": "dialog",
+"img": "stage-9",
+"top": 75,
+"caption": "keynote speaker tries to disable interrupts",
+"title": "Kernel",
+"icon": "warn",
+"message": "Process **trideep** tried to run a **privileged instruction** (`cli`) in **user mode**.\nThe CPU raised a **trap**.",
+"buttons": [
+"Ask nicely (syscall)",
+"Cry"
+]
+},
+{
+"id": "me-53",
+"hall": "Banker's algorithm at the canteen",
+"alt": "A retro error box over Trideep shrugging: request denied, two more chai would leave the system in an unsafe state with no safe sequence",
+"format": "dialog",
+"img": "stage-10",
+"top": 75,
+"caption": "the canteen runs Banker's algorithm",
+"title": "Banker's Algorithm",
+"icon": "error",
+"message": "Request denied.\nGiving **2 more chai** to trideep leaves the system in an **unsafe state**: no ==safe sequence== exists.",
+"buttons": [
+"Wait",
+"Check Need matrix"
+]
+},
+{
+"id": "me-54",
+"hall": "Remove without ejecting",
+"alt": "A retro error box over Trideep: he pulled out the pen drive without ejecting and 3 MB of buffered writes never reached the disk",
+"format": "dialog",
+"img": "stage-6",
+"focus": "55% 45%",
+"top": 72,
+"caption": "the night before the keynote",
+"title": "Device removed",
+"icon": "error",
+"message": "trideep pulled out the pen drive **without ejecting**.\n3 MB of **buffered writes** were still in RAM. They never reached the disk.",
+"buttons": [
+"Eject next time",
+"Retype slides"
+]
+},
+{
+"id": "me-55",
+"hall": "Teaching hold and wait",
+"alt": "Two panels of Trideep: reject explaining deadlock with a diagram; approve holding the mic and refusing to give it back until he gets the clicker, which is hold and wait",
+"format": "duo",
+"fs": 42,
+"rows": [
+{
+"img": "stage-10",
+"focus": "48% 46%",
+"text": "explaining **deadlock**\nwith a diagram"
+},
+{
+"img": "stage-9",
+"focus": "58% 46%",
+"text": "holding the mic and not giving it back till I get the clicker\n(==hold and wait==)"
+}
+]
+},
+{
+"id": "me-56",
+"hall": "rm is not forever",
+"alt": "Two panels of Trideep: reject thinking rm deletes a file forever; approve knowing rm only removes the directory entry and marks blocks free, so data stays until overwritten",
+"format": "duo",
+"fs": 40,
+"rows": [
+{
+"img": "stage-10",
+"focus": "48% 46%",
+"text": "`rm notes.pdf`\n\"it's gone forever\""
+},
+{
+"img": "stage-9",
+"focus": "58% 46%",
+"text": "`rm` only removes the **directory entry** and marks the blocks **free**.\nthe data stays till overwritten 🕶️"
+}
+]
+},
+{
+"id": "me-57",
+"hall": "Aging the nap",
+"alt": "A Claude-Code-style terminal schedules Trideep's day with priority scheduling; the nap has waited since 2nd semester, so the spinner says Aging the nap",
+"format": "spinner",
+"caption": "me, scheduling my day like an OS",
+"prompt": "plan my day: 6 lectures, 2 labs, 1 nap",
+"lines": [
+"⏺ Apply(priority_scheduling)",
+"  ⎿  lectures: 1 · labs: 2 · nap: 99",
+"⏺ Check(ready_queue)",
+"  ⎿  nap waiting since 2nd semester"
+],
+"verb": "Aging the nap",
+"meta": "priority 99 → 98 → … → 1",
+"tip": "**aging** lifts old waiters so they don't **starve**.",
+"img": "cut-10",
+"img_h": 40
+},
+{
+"id": "me-58",
+"hall": "Group project deadlock",
+"alt": "A Claude-Code-style terminal builds a wait-for graph of a group project, finds the cycle Riya to Aman to Kabir to Riya, and picks a victim",
+"format": "spinner",
+"caption": "me, finding why the group project is stuck",
+"prompt": "why is nobody's part done?",
+"lines": [
+"⏺ Build(wait_for_graph)",
+"  ⎿  Riya → Aman → Kabir → Riya",
+"⏺ Detect(cycle)",
+"  ⎿  cycle found = **deadlock**"
+],
+"verb": "Choosing a victim",
+"meta": "cheapest to roll back: Aman",
+"tip": "recovery: **preempt** a resource. Aman, return the charger.",
+"img": "cut-9",
+"img_h": 40
+},
+{
+"id": "me-59",
+"hall": "Booting the keynote",
+"alt": "A Claude-Code-style terminal boots Trideep before a keynote: firmware self-test, bootloader, kernel, init as PID 1, then mounting the root filesystem",
+"format": "spinner",
+"caption": "me, 30 seconds before the keynote",
+"prompt": "boot trideep",
+"lines": [
+"⏺ Firmware(POST)",
+"  ⎿  RAM ok · mic ok · chai ok",
+"⏺ Load(bootloader) → Load(kernel)",
+"  ⎿  starting init as **PID 1**"
+],
+"verb": "Mounting root filesystem",
+"meta": "4.2s · confidence loading",
+"tip": "the **bootloader**: a tiny program whose only job is to load a bigger one.",
+"img": "cut-6",
+"img_h": 40
+},
+{
+"id": "me-60",
+"hall": "Copy-on-write assignment",
+"alt": "Group chat: Riya asks to copy Trideep's assignment and he explains copy-on-write: they share pages until she changes one word",
+"format": "chat",
+"title": "OS sem 3 assignments 📚",
+"messages": [
+[
+"Riya",
+"can I copy your assignment? 🥺"
+],
+[
+"me",
+"sure. ==copy-on-write==: we share my pages for free"
+],
+[
+"Riya",
+"free?? 😍"
+],
+[
+"me",
+"until you change one word. then the kernel copies that **page** for you"
+],
+[
+"Aman",
+"and if she changes nothing?"
+],
+[
+"me",
+"two processes, same pages. the examiner has another name for it 💀"
+],
+[
+"sys",
+"Riya is typing her own assignment…"
+]
+],
+"caption": "copy-on-write, explained in the class group"
+},
+{
+"id": "me-61",
+"hall": "Readers-writers in the group doc",
+"alt": "Group chat: many readers keep the project doc open, Meera wants to edit, and Trideep explains this is writer starvation from the readers-writers problem",
+"format": "chat",
+"title": "Group project doc ✍️",
+"messages": [
+[
+"Kabir",
+"4 of us are reading the doc rn"
+],
+[
+"me",
+"fine. many **readers** can share it"
+],
+[
+"Meera",
+"I need to edit the intro"
+],
+[
+"me",
+"a **writer** waits till every reader leaves"
+],
+[
+"Meera",
+"they never leave. new ones keep joining"
+],
+[
+"me",
+"congrats, that's ==writer starvation==. textbook readers–writers"
+],
+[
+"sys",
+"Meera muted the group"
+]
+],
+"caption": "the readers–writers problem, live"
+},
+{
+"id": "me-62",
+"hall": "Pipes are passing chits",
+"alt": "Group chat: Arjun asks how to send one command's output to another and Trideep explains the pipe, a one-way IPC buffer kept by the kernel",
+"format": "chat",
+"title": "Linux lab doubts 🐧",
+"messages": [
+[
+"Arjun",
+"how do I send one command's output into another?"
+],
+[
+"me",
+"`ls | grep pdf`\nthat `|` is a **pipe**"
+],
+[
+"me",
+"ls writes into it, grep reads from it. the **kernel** keeps a buffer in between"
+],
+[
+"Arjun",
+"so like passing chits in class"
+],
+[
+"me",
+"yes. one-way **IPC**. and the kernel is the friend holding the chit"
+],
+[
+"Arjun",
+"and if grep is slow?"
+],
+[
+"me",
+"buffer fills up, `ls` **blocks** till grep reads. built-in traffic control 🚦"
+]
+],
+"caption": "IPC, explained with school memories"
+},
+{
+"id": "me-63",
+"hall": "Kernel god starter pack",
+"alt": "Starter pack for a kernel god with ring 0 access, printk instead of printf, a timer interrupt alarm, memorised page tables, kernel panic risk, and a sticker of Trideep",
+"format": "starter",
+"title": "Kernel god starter pack",
+"img": "cut-9",
+"items": [
+[
+"🔑",
+"ring 0 access, no password"
+],
+[
+"🚫",
+"no printf here (it's printk)"
+],
+[
+"⏰",
+"timer interrupt as alarm clock"
+],
+[
+"🗺️",
+"page tables, memorised"
+],
+[
+"🧯",
+"one bug = kernel panic"
+]
+]
+},
+{
+"id": "me-64",
+"hall": "CEO of PID 1 starter pack",
+"alt": "Starter pack for the tech-bro CEO of PID 1: single-threaded wardrobe, scaling with fork, a one-slide keynote, synergy meaning shared memory, non-preemptible chai, and a sticker of Trideep",
+"format": "starter",
+"title": "CEO of PID 1 starter pack",
+"img": "cut-10",
+"emoji_fs": 96,
+"items": [
+[
+"👕",
+"same hoodie daily (single-threaded wardrobe)"
+],
+[
+"📈",
+"\"we scale\" = fork()"
+],
+[
+"🎤",
+"keynote, one slide: init"
+],
+[
+"🤝",
+"says \"synergy\", means shared memory"
+],
+[
+"☕",
+"chai: non-preemptible"
+],
+[
+"🔁",
+"calendar = one big for(;;)"
+],
+[
+"📞",
+"calls every meeting a \"system call\""
+]
+]
+},
+{
+"id": "me-65",
+"hall": "Nutrition facts: one page fault",
+"alt": "Nutrition facts label for one page fault served by Trideep: a trap, one disk read about 80,000 times slower than RAM, a free frame or a victim, a page table update and a restarted instruction",
+"format": "label",
+"img": "face-9",
+"name": "One page fault, served by Trideep",
+"serving": "1 missing page",
+"calories": "8 ms",
+"rows": [
+[
+"Trap to kernel",
+"1",
+""
+],
+[
+"Disk read",
+"1 page",
+""
+],
+[
+"  vs RAM",
+"~80,000×",
+"slower"
+],
+[
+"Free frame",
+"1",
+"needed"
+],
+[
+"  none free?",
+"evict a victim",
+""
+],
+[
+"Page table update",
+"1",
+""
+],
+[
+"Instruction restarted",
+"1",
+"(same one)"
+]
+],
+"note": "* RAM ~100 ns, disk ~8 ms. A few of these and your **effective access time** is ruined."
+},
+{
+"id": "me-66",
+"hall": "Nutrition facts: one system call",
+"alt": "Nutrition facts label for one read() system call: two mode switches, one trap, a syscall number in a register, and zero privileged work done by your own program",
+"format": "label",
+"img": "face-10",
+"name": "One `read()` system call, by Trideep",
+"serving": "1 trap",
+"calories": "0",
+"rows": [
+[
+"Mode switches",
+"2",
+"user→kernel→user"
+],
+[
+"Trap instruction",
+"1",
+""
+],
+[
+"Syscall number",
+"1",
+"in a register"
+],
+[
+"  checked by kernel",
+"always",
+""
+],
+[
+"Disk work",
+"all of it",
+""
+],
+[
+"  done by your code",
+"0 g",
+"0%"
+],
+[
+"Return value",
+"bytes read",
+"or −1"
+]
+],
+"note": "* Your program never touches the disk. It asks; the kernel does it. That is why a system call is a **service**."
+},
+{
+"id": "me-67",
+"hall": "I am init. Bow.",
+"alt": "Ransom note in cut-out letters: I am init, bow; the note says init is PID 1, every orphan process ends up with it and if it exits the kernel panics, signed init (Trideep), with his photo taped on",
+"format": "ransom",
+"img": "face-9",
+"img_side": "right",
+"bg": "cork",
+"lines": [
+"I AM",
+"INIT.",
+"BOW."
+],
+"fs": 140,
+"sub": "PID 1.\nevery orphan ends up with me.\nif I exit, the kernel panics.\n— init (Trideep)"
+},
+{
+"id": "me-68",
+"hall": "I know where your inode lives",
+"alt": "Ransom note in cut-out letters: I know where your inode lives; the note threatens to set the file's link count to 0, signed root (Trideep)",
+"format": "ransom",
+"img": "face-6",
+"img_side": "right",
+"bg": "dark",
+"lines": [
+"I KNOW",
+"WHERE YOUR",
+"INODE LIVES"
+],
+"fs": 110,
+"sub": "extend the deadline, or your file's\n**link count** goes to 0.\n— root (Trideep)"
+},
+{
+"id": "me-69",
+"hall": "Scheduler of the universe",
+"alt": "Zine collage of Trideep pointing at the audience, titled Scheduler of the Universe, with handwritten notes giving people the states running, ready and waiting, and a Preempted stamp",
+"format": "zine",
+"img": "stage-9",
+"title": "SCHEDULER OF THE UNIVERSE",
+"stamp": "PREEMPTED",
+"notes": [
+{
+"text": "you: **running**",
+"x": 18,
+"y": 88,
+"rot": -4
+},
+{
+"text": "you: **ready**",
+"x": 45,
+"y": 93,
+"rot": 3
+},
+{
+"text": "you, last row:\n**waiting** on I/O",
+"x": 76,
+"y": 90,
+"rot": -2,
+"size": 36
+}
+]
+},
+{
+"id": "me-70",
+"hall": "Chai-powered interrupts",
+"alt": "Zine collage of Trideep explaining, titled Chai-Powered OS, with notes: the kettle whistle is a hardware interrupt, save state, run the handler by pouring chai, then return and resume the lecture",
+"format": "zine",
+"img": "stage-10",
+"title": "CHAI-POWERED OS",
+"stamp": "ISR DONE",
+"notes": [
+{
+"text": "kettle whistles = **hardware interrupt**",
+"x": 30,
+"y": 85,
+"rot": -2,
+"size": 32,
+"w": 460
+},
+{
+"text": "1. save state (finish the sentence)",
+"x": 75,
+"y": 85,
+"rot": 2,
+"size": 30,
+"w": 400
+},
+{
+"text": "2. run the ISR (pour chai)",
+"x": 28,
+"y": 94,
+"rot": 1,
+"size": 32,
+"w": 440
+},
+{
+"text": "3. return, resume lecture",
+"x": 72,
+"y": 94,
+"rot": -2,
+"size": 32,
+"w": 420
+}
+],
+"photo_box": [
+8,
+20,
+84,
+58
+]
+}
+]
