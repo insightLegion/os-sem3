@@ -119,6 +119,44 @@ const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const md = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`(.+?)`/g, "<code>$1</code>");
 const files = (n) => ({ pdf: `slides/unit${n}.pdf`, pptx: `slides/unit${n}.pptx`, asg: `assignments/unit${n}.pdf` });
 
+// The "made by" meme: cutout photo + hand-drawn stack (SVG, wobbled by a turbulence filter).
+// Shown directly only on the home page; elsewhere it opens when the name in the footer is hovered or tapped.
+const SITE = "https://trideep.vercel.app/";
+function selfMeme(id) {
+  const frames = ["main()", "attend_lecture()", "explain_paging()", "draw_this_stack()", "chai_break()"];
+  const bw = 210, bh = 46, bx = 470, base = 452;
+  const boxes = frames.map((f, i) => {
+    const y = base - (i + 1) * bh;
+    return `<rect x="${bx}" y="${y}" width="${bw}" height="${bh - 6}" rx="4" class="hd-box${i === frames.length - 1 ? " top" : ""}"/>
+      <text x="${bx + bw / 2}" y="${y + bh / 2 + 4}" class="hd-t" text-anchor="middle">${f}</text>`;
+  }).join("");
+  const topY = base - frames.length * bh;
+  return `
+  <figure class="self-meme">
+    <svg viewBox="0 0 720 600" role="img" aria-labelledby="${id}-t">
+      <title id="${id}-t">Trideep Sasmal at a lectern with one hand raised flat, next to a hand-drawn call stack of five frames.
+        Text: the stack grows up to here (it actually grows down). An orange starburst says thinking.</title>
+      <defs><filter id="${id}-rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+        <feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>
+      <image href="img/trideep-cutout.webp" x="0" y="72" width="430" height="352"/>
+      <g filter="url(#${id}-rough)" class="hd">
+        <path d="M300 74 C 380 70, 520 76, 700 72" class="hd-dash"/>
+        <path d="M692 64 l 10 8 l -10 8" class="hd-line"/>
+        ${boxes}
+        <path d="M455 ${topY + 6} L 455 ${base - 8}" class="hd-line"/>
+        <path d="M447 ${base - 20} l 8 12 l 8 -12" class="hd-line"/>
+        <path d="M${bx - 6} ${base + 4} q ${bw / 2 + 6} 10 ${bw + 12} 0" class="hd-line"/>
+        <path d="M86 486 l 0 -28 M86 514 l 0 28 M58 500 l -28 0 M114 500 l 28 0 M66 480 l -18 -18 M106 480 l 18 -18 M66 520 l -18 18 M106 520 l 18 18" class="hd-spark"/>
+      </g>
+      <text x="318" y="54" class="hd-h">the stack grows up to here</text>
+      <text x="420" y="${base + 40}" class="hd-s">(it actually grows down ↓)</text>
+      <text x="150" y="${base + 50}" class="hd-s spark">thinking…</text>
+    </svg>
+    <figcaption><a class="hand-link" href="${SITE}" target="_blank" rel="noopener">trideep.vercel.app ↗</a>
+      <span class="who-line">Trideep Sasmal (InsightLegion) made these slides</span></figcaption>
+  </figure>`;
+}
+
 function meme(m) {
   return `<figure class="meme">
     <div class="meme-img"><img src="${m.img}" width="${m.w}" height="${m.h}" loading="lazy" alt="${esc(m.alt)} Caption: ${esc(m.top)} ${esc(m.bottom)}">
@@ -142,7 +180,9 @@ const pages = {
           <span class="t">${esc(u.title)}</span>
           <span class="m">${u.slides} slides · ${u.questions} questions</span>
         </a>`).join("")}</div>
-      <p class="note">New here? Read <a href="#/how-to-use">how to use these notes</a>.</p>`;
+      <p class="note">New here? Read <a href="#/how-to-use">how to use these notes</a>.</p>
+      <h2>Who made this</h2>
+      ${selfMeme("home")}`;
   },
 
   unit(n) {
@@ -305,6 +345,11 @@ addEventListener("resize", readProgress);
 
 /* ---------- router ---------- */
 let current = null; // open PDF loading task, destroyed on navigation
+let pageCtl = new AbortController(); // window listeners added by a page; aborted on navigation
+function jumpTop() { // scrollTo's "instant" value throws in older Safari; switch smooth scrolling off for a moment instead
+  const r = document.documentElement, old = r.style.scrollBehavior;
+  r.style.scrollBehavior = "auto"; window.scrollTo(0, 0); r.style.scrollBehavior = old;
+}
 
 function route() {
   let h = location.hash.replace(/^#\/?/, "") || "home";
@@ -316,6 +361,9 @@ function route() {
   let out = m ? pages.unit(+m[1]) : (pages[h] || pages.notfound)();
   if (typeof out === "string") out = { html: out };
   if (current) { current.destroy(); current = null; }
+  pageCtl.abort(); pageCtl = new AbortController();
+  if (document.fullscreenElement) document.exitFullscreen?.();
+  document.body.classList.remove("viewer-max");
   const main = $("#main");
   main.innerHTML = out.html;
   main.classList.remove("enter");
@@ -327,7 +375,7 @@ function route() {
   });
   const t = main.querySelector("h1");
   document.title = `${t ? t.textContent : "Operating Systems"} · PCC-IT503`;
-  window.scrollTo({ top: 0, behavior: "instant" });
+  jumpTop();
   main.focus({ preventScroll: true });
   out.after?.();
   readProgress();
@@ -335,14 +383,16 @@ function route() {
 
 /* ---------- PDF viewer ---------- */
 function viewer(root, docs) {
+  const sig = { signal: pageCtl.signal };
   root.innerHTML = `
     <div class="vbar top">
       <div class="seg" role="group" aria-label="Document">${docs.map((d, i) =>
         `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${d.label}</button>`).join("")}</div>
       <div class="tools">
-        <button class="icon-btn hide-xs" type="button" data-act="out" aria-label="Zoom out" title="Zoom out">${icon("zout")}</button>
-        <button class="icon-btn hide-xs" type="button" data-act="in" aria-label="Zoom in" title="Zoom in">${icon("zin")}</button>
-        <button class="icon-btn" type="button" data-act="full" aria-label="Full screen" title="Full screen">${icon("full")}</button>
+        <button class="icon-btn" type="button" data-act="out" aria-label="Zoom out" title="Zoom out (−)">${icon("zout")}</button>
+        <button class="zoom-val" type="button" data-act="fit" title="Reset zoom">100%</button>
+        <button class="icon-btn" type="button" data-act="in" aria-label="Zoom in" title="Zoom in (+)">${icon("zin")}</button>
+        <button class="icon-btn" type="button" data-act="full" aria-label="Full screen" title="Full screen" aria-pressed="false">${icon("full")}</button>
         <a class="icon-btn" data-act="dl" href="#" download aria-label="Download" title="Download">${icon("download")}</a>
       </div>
     </div>
@@ -357,7 +407,8 @@ function viewer(root, docs) {
       <button class="btn btn-sm yellow jump" type="button" data-act="jump">${icon("skip")}<span></span></button>
     </div>`;
   const box = $(".pages", root), pct = $(".pct", root), dl = $('[data-act="dl"]', root);
-  const scrub = $(".scrub", root), jumpBtn = $('[data-act="jump"]', root);
+  const scrub = $(".scrub", root), jumpBtn = $('[data-act="jump"]', root), zv = $(".zoom-val", root);
+  const fullBtn = $('[data-act="full"]', root);
   let doc = null, zoom = 1, slots = [], seen = null, token = 0, which = 0, step = 1, lockUntil = 0;
 
   async function open(i) {
@@ -370,6 +421,8 @@ function viewer(root, docs) {
     $("span", jumpBtn).textContent = docs[i].jumpLabel;
     if (current) { current.destroy(); current = null; }
     doc = null;
+    seen?.disconnect();
+    slots = [];
     box.innerHTML = '<p class="status">Loading…</p>';
     try {
       const task = pdfjs.getDocument({ url: docs[i].url, isEvalSupported: false });
@@ -385,25 +438,31 @@ function viewer(root, docs) {
   }
 
   async function layout() {
-    const first = await doc.getPage(1);
+    const d = doc;
+    const first = await d.getPage(1);
+    if (d !== doc) return;
     const vp = first.getViewport({ scale: 1 });
-    const pad = parseFloat(getComputedStyle(box).paddingLeft) * 2;
-    const width = Math.max(200, Math.min(box.clientWidth - pad, 1400) * zoom);
-    const height = (width * vp.height) / vp.width;
+    const cs = getComputedStyle(box);
+    const fit = Math.min(box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), 1400);
+    const width = Math.max(160, Math.round(fit * zoom));
+    const height = Math.round((width * vp.height) / vp.width);
     seen?.disconnect();
     box.innerHTML = "";
     slots = [];
-    for (let p = 1; p <= doc.numPages; p++) {
-      const d = document.createElement("div");
-      d.className = "page";
-      d.style.width = `${width}px`;
-      d.style.height = `${height}px`;
-      d.dataset.p = p;
-      box.append(d);
-      slots.push(d);
+    for (let p = 1; p <= d.numPages; p++) {
+      const s = document.createElement("div");
+      s.className = "page";
+      s.style.width = `${width}px`;
+      s.style.height = `${height}px`;
+      s.dataset.p = p;
+      box.append(s);
+      slots.push(s);
     }
-    step = height + parseFloat(getComputedStyle(box).rowGap || 16);
-    seen = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && draw(e.target)), { root: box, rootMargin: "600px 0px" });
+    step = height + parseFloat(cs.rowGap || 16);
+    zv.textContent = `${Math.round(zoom * 100)}%`;
+    // draw pages near the view; free the canvases of pages far away (phones run out of canvas memory)
+    seen = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? draw(e.target) : drop(e.target))),
+      { root: box, rootMargin: "1200px 0px" });
     slots.forEach((s) => seen.observe(s));
     update();
   }
@@ -411,18 +470,31 @@ function viewer(root, docs) {
   async function draw(slot) {
     if (slot.dataset.done || !doc) return;
     slot.dataset.done = "1";
-    const page = await doc.getPage(+slot.dataset.p);
+    const d = doc;
+    const page = await d.getPage(+slot.dataset.p);
+    if (d !== doc || !slot.isConnected || !slot.dataset.done) return;
     const base = page.getViewport({ scale: 1 });
-    const scale = (slot.clientWidth / base.width) * Math.min(window.devicePixelRatio || 1, 2.5);
+    const scale = (slot.clientWidth / base.width) * Math.min(window.devicePixelRatio || 1, 2);
     const vp = page.getViewport({ scale });
     const c = document.createElement("canvas");
     c.width = Math.floor(vp.width);
     c.height = Math.floor(vp.height);
     c.setAttribute("role", "img");
     c.setAttribute("aria-label", `Page ${slot.dataset.p}`);
-    await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    try {
+      await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    } catch (e) { delete slot.dataset.done; return; }
+    if (!slot.isConnected || !slot.dataset.done) return;
     slot.replaceChildren(c);
     slot.classList.add("ready");
+  }
+
+  function drop(slot) {
+    if (!slot.dataset.done) return;
+    delete slot.dataset.done;
+    const c = slot.querySelector("canvas");
+    if (c) { c.width = c.height = 0; c.remove(); }
+    slot.classList.remove("ready");
   }
 
   // the page under a line 30% down the view; near the end the last pages cannot reach the top
@@ -439,9 +511,22 @@ function viewer(root, docs) {
   function go(p, smooth = true) {
     if (!slots.length) return;
     p = Math.min(slots.length, Math.max(1, p));
-    box.scrollTo({ top: slots[p - 1].offsetTop - slots[0].offsetTop, behavior: smooth ? "smooth" : "instant" });
+    const top = slots[p - 1].offsetTop - slots[0].offsetTop;
+    if (smooth) box.scrollTo({ top, behavior: "smooth" });
+    else box.scrollTop = top;
     show(p);
     lockUntil = Date.now() + (smooth ? 900 : 100); // keep the target page shown while the smooth scroll runs
+  }
+  function setZoom(z) {
+    const p = +scrub.value || 1;
+    zoom = Math.min(3, Math.max(0.5, z));
+    if (doc) layout().then(() => go(p, false));
+  }
+  function setMax(on) { // fallback "full screen" where the Fullscreen API is missing (iPhone Safari)
+    root.classList.toggle("max", on);
+    document.body.classList.toggle("viewer-max", on);
+    fullBtn.setAttribute("aria-pressed", String(on));
+    relayout();
   }
 
   box.addEventListener("scroll", update, { passive: true });
@@ -454,23 +539,50 @@ function viewer(root, docs) {
     if (a === "prev") go(+scrub.value - 1);
     if (a === "next") go(+scrub.value + 1);
     if (a === "jump") go(docs[which].jump);
-    if (a === "in" || a === "out") {
-      const p = pageNow();
-      zoom = Math.min(2.5, Math.max(0.5, zoom * (a === "in" ? 1.25 : 0.8)));
-      layout().then(() => go(p, false));
+    if (a === "in") setZoom(zoom * 1.25);
+    if (a === "out") setZoom(zoom / 1.25);
+    if (a === "fit") setZoom(1);
+    if (a === "full") {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (root.classList.contains("max")) setMax(false);
+      else if (root.requestFullscreen) root.requestFullscreen().catch(() => setMax(true));
+      else setMax(true);
     }
-    if (a === "full") document.fullscreenElement ? document.exitFullscreen() : (root.requestFullscreen || root.webkitRequestFullscreen)?.call(root);
   });
   box.addEventListener("keydown", (e) => {
-    const k = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+    const k = { ArrowRight: 1, PageDown: 1, ArrowDown: 0, ArrowLeft: -1, PageUp: -1 }[e.key];
     if (k) { go(+scrub.value + k); e.preventDefault(); }
+    if (e.key === "+" || e.key === "=") { setZoom(zoom * 1.25); e.preventDefault(); }
+    if (e.key === "-") { setZoom(zoom / 1.25); e.preventDefault(); }
+    if (e.key === "0") { setZoom(1); e.preventDefault(); }
   });
   let rt;
-  const relayout = () => { clearTimeout(rt); rt = setTimeout(() => { if (doc && root.isConnected) { const p = pageNow(); layout().then(() => go(p, false)); } }, 200); };
-  addEventListener("resize", relayout);
-  document.addEventListener("fullscreenchange", relayout);
+  function relayout() {
+    clearTimeout(rt);
+    rt = setTimeout(() => { if (doc && root.isConnected) { const p = +scrub.value || 1; layout().then(() => go(p, false)); } }, 200);
+  }
+  addEventListener("resize", relayout, sig);
+  document.addEventListener("fullscreenchange", () => {
+    fullBtn.setAttribute("aria-pressed", String(document.fullscreenElement === root));
+    relayout();
+  }, sig);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("max")) setMax(false); }, sig);
   open(0);
 }
+
+/* ---------- "who made this" card behind the name in the footer ---------- */
+const who = $(".who"), whoBtn = $(".who-name"), whoPop = $(".who-pop");
+function whoFill() { // built on first use, so the photo is not downloaded until someone asks for it
+  if (whoPop.firstElementChild) return;
+  whoPop.innerHTML = `<div class="who-card"><button type="button" class="who-close" aria-label="Close">×</button>${selfMeme("pop")}</div>`;
+  $(".who-close", whoPop).addEventListener("click", (e) => { e.stopPropagation(); whoOpen(false); whoBtn.blur(); });
+}
+function whoOpen(on) { if (on) whoFill(); who.classList.toggle("open", on); whoBtn.setAttribute("aria-expanded", String(on)); }
+who.addEventListener("mouseenter", whoFill);
+who.addEventListener("focusin", whoFill);
+whoBtn.addEventListener("click", () => whoOpen(!who.classList.contains("open")));
+document.addEventListener("click", (e) => { if (!who.contains(e.target)) whoOpen(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && (who.classList.contains("open") || who.matches(":hover, :focus-within"))) { whoOpen(false); whoBtn.blur(); } });
 
 /* ---------- start ---------- */
 $("#unit-nav").innerHTML = UNITS.map(
