@@ -572,6 +572,10 @@ class Deck:
     def save(self, pdf=True):
         OUT.mkdir(exist_ok=True)
         self._animate()
+        cp = self.prs.core_properties  # replace python-pptx's template author
+        cp.title = f"Operating Systems, Unit {self.unit}: {self.title}"
+        cp.author = cp.last_modified_by = "Trideep Sasmal (InsightLegion)"
+        cp.subject = "PCC-IT503, B.Tech IT, Semester 3"
         p = OUT / f"unit{self.unit}.pptx"
         self.prs.save(p)
         if pdf:

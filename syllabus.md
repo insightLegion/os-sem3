@@ -6,16 +6,19 @@ B.Tech Information Technology, Semester 3. Theory: 3 lectures per week.
 
 ## Lecture slides
 
-| Unit | Topic | Lectures | Slides |
-|---|---|---|---|
-| 1 | Introduction and OS structure | 3 | [unit1.pdf](decks/unit1.pdf) / [unit1.pptx](decks/unit1.pptx) |
-| 2 | Processes, threads and CPU scheduling | 10 | [unit2.pdf](decks/unit2.pdf) / [unit2.pptx](decks/unit2.pptx) |
-| 3 | Inter-process communication | 5 | [unit3.pdf](decks/unit3.pdf) / [unit3.pptx](decks/unit3.pptx) |
-| 4 | Deadlocks | 5 | [unit4.pdf](decks/unit4.pdf) / [unit4.pptx](decks/unit4.pptx) |
-| 5 | Memory management | 5 | [unit5.pdf](decks/unit5.pdf) / [unit5.pptx](decks/unit5.pptx) |
-| 6 | I/O, file and disk management | 5 | [unit6.pdf](decks/unit6.pdf) / [unit6.pptx](decks/unit6.pptx) |
+| Unit | Topic | Lectures | Slides | Assignment |
+|---|---|---|---|---|
+| 1 | Introduction and OS structure | 3 | [unit1.pdf](docs/slides/unit1.pdf) / [unit1.pptx](docs/slides/unit1.pptx) | [unit1.pdf](docs/assignments/unit1.pdf) |
+| 2 | Processes, threads and CPU scheduling | 10 | [unit2.pdf](docs/slides/unit2.pdf) / [unit2.pptx](docs/slides/unit2.pptx) | [unit2.pdf](docs/assignments/unit2.pdf) |
+| 3 | Inter-process communication | 5 | [unit3.pdf](docs/slides/unit3.pdf) / [unit3.pptx](docs/slides/unit3.pptx) | [unit3.pdf](docs/assignments/unit3.pdf) |
+| 4 | Deadlocks | 5 | [unit4.pdf](docs/slides/unit4.pdf) / [unit4.pptx](docs/slides/unit4.pptx) | [unit4.pdf](docs/assignments/unit4.pdf) |
+| 5 | Memory management | 5 | [unit5.pdf](docs/slides/unit5.pdf) / [unit5.pptx](docs/slides/unit5.pptx) | [unit5.pdf](docs/assignments/unit5.pdf) |
+| 6 | I/O, file and disk management | 5 | [unit6.pdf](docs/slides/unit6.pdf) / [unit6.pptx](docs/slides/unit6.pptx) | [unit6.pdf](docs/assignments/unit6.pdf) |
 
-The slides are built from code in [slides/](slides/): `~/.venvs/os-sem3/bin/python slides/unitN.py` writes `decks/unitN.pptx` and `decks/unitN.pdf`.
+The course website is [docs/index.html](docs/index.html) (served by GitHub Pages from `docs/`).
+Slides are built from [slides/](slides/): `python slides/unitN.py` writes `docs/slides/unitN.pptx` and `.pdf`.
+Assignments are built from [assignments/](assignments/): `python assignments/unitN.py` writes `docs/assignments/unitN.pdf`.
+The teacher's original material is in [material/](material/).
 
 ## Objectives
 
