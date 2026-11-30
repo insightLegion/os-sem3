@@ -95,7 +95,7 @@ def spark(size=40, color="#d97757", seed=7):
 
 
 def overlays(m, w, h):
-    """labels + arrows usable on any format: label {text, x, y (percent), kind, rot, size, w}; arrow [x1,y1,x2,y2] percent."""
+    """labels + arrows usable on any format: label {text, x, y (percent; the label is CENTRED on that point), kind, rot, size, w}; arrow [x1,y1,x2,y2] percent."""
     rng = random.Random(m["id"])
     out = ""
     for L in m.get("labels", []):
@@ -188,7 +188,7 @@ def f_spinner(m, w, h):
 def f_terminal(m, w, h):
     """Plain shell. caption?, lines: '$ cmd' prompt, '# note' dim, '! error' red, '+ ok' green, else output."""
     def line(l):
-        if l.startswith("$ "): return f'<div><span style="color:#7ee787">trideep@lectern</span><span style="color:#8b949e">:</span><span style="color:#79c0ff">~</span><span style="color:#8b949e">$</span> {rich(l[2:])}</div>'
+        if l.startswith("$ "): return f'<div><span style="color:#7ee787">trideep@lectern</span><span style="color:#8b949e">:</span><span style="color:#79c0ff">~</span><span style="color:#8b949e">$</span> <span style="color:#e6edf3">{rich(l[2:])}</span></div>'
         if l.startswith("# "): return f'<div style="color:#8b949e">{rich(l)}</div>'
         if l.startswith("! "): return f'<div style="color:#ff7b72">{rich(l[2:])}</div>'
         if l.startswith("+ "): return f'<div style="color:#7ee787">{rich(l[2:])}</div>'
@@ -336,7 +336,7 @@ def f_brain(m, w, h):
 
 
 def f_chart(m, w, h):
-    """Hand-drawn chart. title, xlabel, ylabel, points [[x,y] 0..1], notes [{x,y,text}] (0..1 in chart space), caption?, bars? [[label, value 0..1]] instead of points."""
+    """Hand-drawn chart. title, xlabel, ylabel, points [[x,y] 0..1], notes [{x,y,text}] (0..1 in chart space), bars? [[label, value 0..1]] instead of points (bar labels: one short line)."""
     rng = random.Random(m["id"])
     L, T, R, B = 150, 200, w - 70, h - 150
     X = lambda x: L + x * (R - L); Y = lambda y: B - y * (B - T)
@@ -372,9 +372,9 @@ def f_headline(m, w, h):
             f'<span>{rich(m["date"])}</span><span>Late edition · ₹5</span></div>'
             f'<div style="font:{m.get("fs", 84)}px/.98 var(--impact);text-transform:uppercase;margin:22px 0 12px;letter-spacing:.005em">{rich(m["headline"])}</div>'
             f'<div style="font:italic 400 32px/1.25 var(--serif);margin-bottom:20px;color:#333">{rich(m["sub"])}</div>'
-            f'<div style="position:relative;height:{m.get("img_h", 520)}px;filter:grayscale(1) contrast(1.15) sepia(.15)">{photo(m["img"], m.get("focus"), zoom=m.get("zoom"))}</div>'
+            f'<div style="position:relative;overflow:hidden;height:{m.get("img_h", 520)}px;filter:grayscale(1) contrast(1.15) sepia(.15)">{photo(m["img"], m.get("focus"), zoom=m.get("zoom"))}</div>'
             + (f'<div style="font:italic 19px var(--serif);color:#444;margin-top:6px">{rich(m["caption"])}</div>' if m.get("caption") else "")
-            + (f'<div style="columns:2;column-gap:36px;column-rule:1px solid #999;font:400 21px/1.42 var(--serif);text-align:justify;margin-top:16px;color:#222">{rich(body)}</div>' if body else "")
+            + (f'<div style="columns:2;column-gap:36px;column-rule:1px solid #999;font:400 23px/1.4 var(--serif);text-align:justify;margin-top:16px;color:#222">{rich(body)}</div>' if body else "")
             + "</div>" + overlays(m, w, h) + '<div class="wm dark"></div>')
 
 
@@ -508,7 +508,7 @@ def f_big(m, w, h):
 
 
 def f_sticker(m, w, h):
-    """Cutout sticker on a coloured or drawn background. img (cut-*), top?, bottom?, bg? (css), side: left|right|center, bubble? (speech text), labels/arrows."""
+    """Cutout sticker on a coloured or drawn background. img (cut-*), top?, bottom?, bg? (css), side: left|right|center, labels/arrows (use a label with kind "bubble" for speech)."""
     side = m.get("side", "center")
     pos = {"left": "left:-30px", "right": "right:-30px", "center": "left:50%;transform:translateX(-50%)"}[side]
     sticker = (f'<img src="{img(m["img"])}" class="abs" style="{pos};bottom:-10px;height:{m.get("img_h", 74)}%;z-index:5;'
@@ -520,6 +520,77 @@ def f_sticker(m, w, h):
     if m.get("top"): out += f'<div class="abs" style="top:40px;left:50px;right:50px;font:800 {m.get("fs", 62)}px/1.08 var(--sans);color:{m.get("color", "#1f2328")};z-index:6;letter-spacing:-.02em;text-align:{m.get("align", "left")}">{rich(m["top"])}</div>'
     if m.get("bottom"): out += f'<div class="abs impact" style="bottom:36px;left:40px;right:40px;font-size:{m.get("fs", 62)}px;z-index:6">{rich(m["bottom"])}</div>'
     return out + overlays(m, w, h) + '<div class="wm dark"></div>'
+
+
+def ransom_text(text, rng, fs=72):
+    """Each letter cut from a different magazine: random font, paper, tilt."""
+    fonts = ["900 {s}px var(--sans)", "{s}px var(--impact)", "700 {s}px var(--serif)", "italic 400 {s}px var(--serif)",
+             "500 {s}px var(--mono)", "{s}px var(--hand)", "800 {s}px var(--cond)"]
+    papers = [("#fff", "#111"), ("#f6e27a", "#111"), ("#111", "#fff"), ("#e9e2cf", "#222"), ("#d64541", "#fff"),
+              ("#4d80e6", "#fff"), ("#fdf6e3", "#a33"), ("#2f9e66", "#fff"), ("#ffd1dc", "#222")]
+    out = []
+    for word in str(text).split(" "):
+        letters = ""
+        for ch in word:
+            if ch == "\n":
+                continue
+            f = rng.choice(fonts).format(s=int(fs * rng.uniform(.82, 1.12)))
+            bg, fg = rng.choice(papers)
+            letters += (f'<span style="display:inline-block;font:{f};background:{bg};color:{fg};padding:.04em .12em;margin:0 2px;'
+                        f'transform:rotate({rng.uniform(-7, 7):.1f}deg) translateY({rng.uniform(-5, 5):.0f}px);box-shadow:2px 3px 0 rgba(0,0,0,.28);line-height:1.05;'
+                        f'text-transform:{rng.choice(["none", "uppercase", "none"])}">{html.escape(ch)}</span>')
+        out.append(f'<span style="display:inline-block;white-space:nowrap;margin:0 {int(fs * .42)}px {int(fs * .14)}px 0">{letters}</span>')
+    return "".join(out)
+
+
+def f_ransom(m, w, h):
+    """Ransom note made of cut-out magazine letters. lines [text] (one per line, keep each short), sub? (typed note under it),
+    img? (cut-* or face-* taped on), img_side: left|right, bg?: cork|dark|paper, fs? (letter size, default 92)."""
+    rng = random.Random(m["id"])
+    bg = {"cork": "radial-gradient(circle at 30% 20%,#d9a86c,#b98547)", "dark": "#1c1c20", "paper": "#efe9dc"}[m.get("bg", "cork")]
+    lines = "".join(f'<div style="margin:10px 0">{ransom_text(l, rng, m.get("fs", 92))}</div>' for l in m["lines"])
+    pic = ""
+    if m.get("img"):
+        side = m.get("img_side", "right")
+        pic = (f'<div class="abs" style="{side}:60px;bottom:70px;width:{m.get("img_w", 300)}px;transform:rotate({rng.uniform(-6, 6):.1f}deg);z-index:3;'
+               f'background:#fff;padding:14px 14px 40px;box-shadow:0 14px 24px rgba(0,0,0,.35)"><img src="{img(m["img"])}" style="width:100%;display:block">'
+               f'<div style="position:absolute;top:-18px;left:50%;width:140px;height:38px;transform:translateX(-50%) rotate(-4deg);background:rgba(240,230,180,.75)"></div></div>')
+    sub = (f'<div style="display:inline-block;margin-top:34px;background:#fff;font:400 27px/1.4 var(--mono);color:#222;padding:14px 20px;'
+           f'transform:rotate(-1deg);box-shadow:3px 4px 0 rgba(0,0,0,.25)">{rich(m["sub"])}</div>') if m.get("sub") else ""
+    grain = '<div class="fill" style="background:repeating-radial-gradient(circle at 20% 30%,rgba(0,0,0,.04) 0 2px,transparent 2px 5px)"></div>' if m.get("bg", "cork") == "cork" else ""
+    return (f'<div class="fill" style="background:{bg}"></div>{grain}'
+            f'<div class="abs" style="left:60px;right:60px;top:{m.get("top", 70)}px;z-index:2">{lines}{sub}</div>{pic}'
+            + overlays(m, w, h) + f'<div class="wm {"light" if m.get("bg") == "dark" else "dark"}"></div>')
+
+
+def torn(rng, n=28, amp=2.2):
+    """clip-path polygon with ragged edges (percent units)."""
+    pts = []
+    for i in range(n): pts.append((i * 100 / n, rng.uniform(0, amp)))
+    for i in range(n): pts.append((100 - rng.uniform(0, amp), i * 100 / n))
+    for i in range(n): pts.append((100 - i * 100 / n, 100 - rng.uniform(0, amp)))
+    for i in range(n): pts.append((rng.uniform(0, amp), 100 - i * 100 / n))
+    return "polygon(" + ",".join(f"{x:.1f}% {y:.1f}%" for x, y in pts) + ")"
+
+
+def f_zine(m, w, h):
+    """Zine collage: torn photo on kraft paper with tape, a cut-out title and handwritten notes.
+    img, focus?, zoom?, title (ransom letters), notes [{text, x, y, rot}] (handwriting, percent), stamp? (red rubber-stamp text, top right of the photo; stamp_top/stamp_right in percent move it),
+    photo_box? [left, top, width, height] in percent (default 8, 26, 84, 56)."""
+    rng = random.Random(m["id"])
+    L, T, W, H = m.get("photo_box", [8, 26, 84, 56])
+    tape = lambda x, y, r: f'<div class="abs" style="left:{x}%;top:{y}%;width:150px;height:42px;background:rgba(244,236,200,.82);transform:translate(-50%,-50%) rotate({r}deg);z-index:4;box-shadow:0 1px 2px rgba(0,0,0,.2)"></div>'
+    notes = "".join(f'<div class="abs" style="left:{n["x"]}%;top:{n["y"]}%;transform:translate(-50%,-50%) rotate({n.get("rot", 0)}deg);z-index:5;'
+                    f'font:{n.get("size", 40)}px/1.1 var(--hand);color:{n.get("color", "#1d2b8f")};text-align:center;max-width:{n.get("w", 420)}px">{rich(n["text"])}</div>' for n in m.get("notes", []))
+    stamp = (f'<div class="abs" style="right:{m.get("stamp_right", 9)}%;top:{m.get("stamp_top", T + 4)}%;z-index:6;transform:rotate(-12deg);background:rgba(255,250,240,.55);border:6px solid rgba(200,30,30,.8);color:rgba(200,30,30,.85);'
+             f'font:40px/1 var(--impact);letter-spacing:.08em;padding:12px 20px;text-transform:uppercase;border-radius:8px">{rich(m["stamp"])}</div>') if m.get("stamp") else ""
+    return (f'<div class="fill" style="background:linear-gradient(135deg,#c9a77c,#b58e60)"></div>'
+            f'<div class="fill" style="background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 3px,transparent 3px 9px)"></div>'
+            f'<div class="abs" style="left:{L}%;top:{T}%;width:{W}%;height:{H}%;clip-path:{torn(rng)};z-index:2;background:#fff;padding:14px;'
+            f'transform:rotate({rng.uniform(-2.5, 2.5):.1f}deg)"><div style="position:relative;width:100%;height:100%;overflow:hidden">{photo(m["img"], m.get("focus"), zoom=m.get("zoom"))}</div></div>'
+            + tape(L + 4, T + 1, -35) + tape(L + W - 4, T + 1, 32)
+            + f'<div class="abs" style="left:50px;right:50px;top:{m.get("title_top", 40)}px;z-index:3;text-align:center">{ransom_text(m["title"], rng, m.get("fs", 60))}</div>'
+            + notes + stamp + overlays(m, w, h) + '<div class="wm dark"></div>')
 
 
 FORMATS = {k[2:]: v for k, v in globals().items() if k.startswith("f_")}

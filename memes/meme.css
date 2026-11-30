@@ -17,7 +17,7 @@ html, body { background: #fff; }
 .meme { position: relative; overflow: hidden; font-family: var(--sans); color: var(--ink); background: var(--paper); }
 .meme b { font-weight: 800; }
 .meme mark { background: linear-gradient(transparent 12%, var(--yellow) 12%, var(--yellow) 88%, transparent 88%); color: inherit; padding: 0 .12em; }
-.meme code { font-family: var(--mono); font-size: .86em; background: rgba(0,0,0,.07); padding: .02em .25em; border-radius: .2em; }
+.meme code { overflow-wrap: anywhere; font-family: var(--mono); font-size: .86em; background: rgba(0,0,0,.07); padding: .02em .25em; border-radius: .2em; }
 .meme s { text-decoration-thickness: .09em; text-decoration-color: var(--red); }
 .wm { position: absolute; right: 18px; bottom: 12px; font: 500 17px var(--mono); opacity: .55; color: inherit; z-index: 50; letter-spacing: .02em; }
 .wm.light { color: #fff; } .wm.dark { color: var(--ink); }

@@ -1,0 +1,764 @@
+[
+{
+"id": "u6-01",
+"hall": "Is this a program?",
+"alt": "Trideep at the lectern points at a file renamed from notes.txt to notes.exe and asks: is this a program now? A file extension is only part of the name.",
+"format": "stage",
+"img": "stage-9",
+"top": "renamed notes.txt\nto notes.exe",
+"bottom": "is this a program now?",
+"fs": 76,
+"labels": [
+{
+"text": "notes.exe",
+"x": 72,
+"y": 44,
+"kind": "mono",
+"rot": -4,
+"size": 40
+}
+]
+},
+{
+"id": "u6-02",
+"hall": "Roll call access methods",
+"alt": "Trideep with open hands explains: roll call is sequential access, calling roll number 37 directly is direct access.",
+"format": "stage",
+"img": "stage-10",
+"style": "hand",
+"fs": 72,
+"top": "roll call: 1, 2, 3 … 36, 37\n= **sequential access**",
+"labels": [
+{
+"text": "\"roll no. 37, stand up\"\n= **direct access**",
+"x": 27,
+"y": 84,
+"kind": "hand",
+"size": 50,
+"w": 520
+}
+]
+},
+{
+"id": "u6-03",
+"hall": "Wanted: Shortest Seek",
+"alt": "Wanted poster with Trideep's face: Shortest Seek Trideep, wanted for serving the closest request and letting cylinder 199 starve.",
+"format": "wanted",
+"size": "tall",
+"img": "face-9",
+"sub": "dead or alive (preferably in one sweep)",
+"name": "\"Shortest Seek\" Trideep",
+"crime": "for serving the closest request first and letting cylinder 199 **starve**",
+"reward": "1 SCAN PASS"
+},
+{
+"id": "u6-04",
+"hall": "SCAN vs LOOK: the hostel lift",
+"alt": "Two rows: serious Trideep rejects SCAN, a lift that goes to the top floor when nobody pressed it; happy Trideep approves LOOK, which turns at the last request.",
+"format": "duo",
+"fs": 42,
+"rows": [
+{
+"img": "stage-9",
+"focus": "58% 46%",
+"text": "**SCAN**: the hostel lift that goes all the way to floor 199 when nobody pressed it"
+},
+{
+"img": "stage-10",
+"focus": "48% 46%",
+"text": "**LOOK**: turns around at the last request"
+}
+]
+},
+{
+"id": "u6-05",
+"hall": "Finding final.pdf",
+"alt": "Hand-drawn bar chart: time to find final.pdf in a folder of 10,000 files. Linear list is slow, hash table is fast, me searching Downloads is slowest.",
+"format": "chart",
+"title": "time to find `final.pdf` in a folder of 10,000 files",
+"title_fs": 50,
+"xlabel": "",
+"ylabel": "time →",
+"bars": [
+[
+"linear list",
+0.78
+],
+[
+"hash table",
+0.06
+],
+[
+"me, in Downloads",
+1.0
+]
+],
+"notes": [
+{
+"x": 0.167,
+"y": 0.78,
+"text": "checks names one by one",
+"dx": 20,
+"dy": -80,
+"w": 260
+},
+{
+"x": 0.5,
+"y": 0.06,
+"text": "hash(name) → slot 42. done.",
+"dx": -110,
+"dy": -130,
+"w": 230
+}
+]
+},
+{
+"id": "u6-06",
+"hall": "Presenting: interrupts",
+"alt": "Trideep presents a slide on interrupt handling with his hand raised; the note says a raised hand is an interrupt, but he still finishes his sentence first.",
+"format": "slide",
+"size": "slide",
+"kicker": "UNIT 6 · I/O",
+"title": "What happens\non an interrupt",
+"fs": 56,
+"bullets": [
+"device raises an **IRQ**",
+"CPU finishes the current instruction",
+"saves state, runs the **handler**",
+"restores, carries on"
+],
+"labels": [
+{
+"text": "raised hand = **interrupt**\n(I still finish my\nsentence first)",
+"x": 76,
+"y": 13,
+"kind": "hand",
+"size": 34
+}
+]
+},
+{
+"id": "u6-07",
+"hall": "DMA: waiting for one interrupt",
+"alt": "A Claude-Code-style terminal: copy a 4 GB file to RAM; the DMA controller copies it while the CPU runs other processes and waits for one interrupt.",
+"format": "spinner",
+"caption": "DMA: the CPU's best life decision",
+"prompt": "copy a 4 GB movie from the disk to RAM",
+"lines": [
+"⏺ ProgramDMA(src=disk, dst=RAM, 4 GB)",
+"  ⎿  controller copies. CPU is free.",
+"⏺ Schedule(other processes)",
+"  ⎿  running 37 other things"
+],
+"verb": "Waiting for one interrupt",
+"meta": "0 bytes copied by the CPU",
+"tip": "ONE interrupt when it's all done.",
+"img": "cut-10",
+"img_h": 44
+},
+{
+"id": "u6-08",
+"hall": "I am now a file",
+"alt": "Social post by Trideep: big news, I am now a file at /dev/trideep; you can read and write me with the same calls as a disk, which is device-independent I/O.",
+"format": "post",
+"img": "face-9",
+"name": "Trideep Sasmal",
+"handle": "mounted at /dev/trideep · 1h",
+"badge": "#EverythingIsAFile",
+"text": "Big news: I am now a **file** 🎉\n\nIn Unix, keyboards, disks and printers are all files in `/dev`. After years of hard work, I finally qualify.\n\nYou can `read()` me. You can `write()` me. For doubts, `ioctl()`.\n\nSame calls as your disk. That's **device-independent I/O**.",
+"media": "stage-6",
+"media_focus": "50% 35%",
+"media_h": 280,
+"stats": "👍 4,096   💬 512   🔁 /dev/null"
+},
+{
+"id": "u6-09",
+"hall": "I am block 0",
+"alt": "Zine collage of Trideep on stage titled I am block 0, with notes: a tiny bootstrap program in the boot block loads the kernel, then leaves.",
+"format": "zine",
+"img": "stage-9",
+"focus": "60% 45%",
+"title": "I AM BLOCK 0",
+"fs": 64,
+"stamp": "bootable",
+"notes": [
+{
+"text": "tiny **bootstrap** program\nin the **boot block**",
+"x": 30,
+"y": 89,
+"rot": -3,
+"size": 38
+},
+{
+"text": "job: load the kernel,\nthen leave",
+"x": 72,
+"y": 21,
+"rot": 4,
+"size": 34
+}
+]
+},
+{
+"id": "u6-10",
+"hall": "Double Buffer: the movie",
+"alt": "Movie poster with Trideep on stage titled Double Buffer: while one buffer fills, the other empties.",
+"format": "poster",
+"size": "tall",
+"img": "stage-10",
+"focus": "48% 50%",
+"kicker": "one fills · one drains",
+"tagline": "The disk was slow. The CPU was impatient.\nWith two buffers, nobody waits.",
+"title": "Double\nBuffer",
+"credits": "a producer–consumer production · starring the slow disk and the impatient CPU · spooling by the lab printer · caching by RAM",
+"rating": "RATED B — FOR BUFFERED"
+},
+{
+"id": "u6-11",
+"hall": "Inode card",
+"alt": "Collectible card for The Inode with Trideep's photo: moves 12 direct pointers and triple indirect; it knows everything about a file except its name.",
+"format": "card",
+"size": "tall",
+"img": "stage-6",
+"focus": "50% 38%",
+"color": "#8fb8e8",
+"kind": "file metadata · ext4",
+"name": "The Inode",
+"hp": "256",
+"moves": [
+[
+"12 Direct Pointers",
+"12",
+"Small files in one hop. No waiting."
+],
+[
+"Triple Indirect",
+"∞",
+"Pointer → pointer → pointer → block. Reaches huge files."
+]
+],
+"weakness": "out of inodes",
+"resist": "external fragmentation",
+"retreat": "1 link",
+"flavor": "Knows the file's size, owner, permissions and blocks. Does not know its name. The directory has that.",
+"photo_h": 660
+},
+{
+"id": "u6-12",
+"hall": "The Block Times",
+"alt": "Newspaper front page: file reaches block 50 after reading 49 others, about linked allocation and the FAT.",
+"format": "headline",
+"size": "tall",
+"img": "stage-9",
+"focus": "62% 62%",
+"paper": "The Block Times",
+"date": "Thursday · Unit 6 · Vol. 0x1F",
+"headline": "File reaches block 50 after reading 49 others",
+"sub": "Linked allocation: no external fragmentation, no direct access either.",
+"caption": "Trideep points to the next block. It is in block 618.",
+"body": "Every block of a linked file stores a pointer to the next one. To read block 50, the OS follows 49 pointers, one disk read each. \"At least nothing is wasted,\" the file said. Experts warn that one damaged pointer loses the rest of the file. The FAT, which keeps every next-pointer in one table at the start of the disk, declined to comment. It was cached in RAM.",
+"zoom": 1.35,
+"img_h": 590
+},
+{
+"id": "u6-13",
+"hall": "I need 6 blocks in a row",
+"alt": "Cutout sticker of Trideep with his hand raised: contiguous allocation needs 6 blocks in a row, the disk has 40 free blocks but none together, which is external fragmentation.",
+"format": "sticker",
+"img": "cut-6",
+"side": "right",
+"img_h": 66,
+"fs": 56,
+"top": "contiguous allocation:\n\"I need 6 blocks in a row\"",
+"bottom": "disk: 40 free. none together.",
+"labels": [
+{
+"text": "**external fragmentation**",
+"x": 27,
+"y": 40,
+"kind": "bubble",
+"rot": -3
+}
+]
+},
+{
+"id": "u6-14",
+"hall": "I/O starter pack",
+"alt": "Starter pack of the I/O subsystem: keyboard, disk, printer with a spooler, interrupt bell, DMA delivery truck and device driver.",
+"format": "starter",
+"title": "I/O subsystem starter pack",
+"items": [
+[
+"⌨️",
+"keyboard: character device, byte by byte"
+],
+[
+"💽",
+"disk: block device, 4 KB at a time"
+],
+[
+"🖨️",
+"printer: one job at a time, so it gets a spooler"
+],
+[
+"🔔",
+"interrupt: the device rings the bell"
+],
+[
+"🚚",
+"DMA: moves the bytes, CPU stays free"
+],
+[
+"🧑‍🔧",
+"device driver: speaks the controller's language"
+]
+]
+},
+{
+"id": "u6-15",
+"hall": "Reached?",
+"alt": "Family chat where Mom asks reached? again and again; a note explains this is polling, and telling her once when you arrive is an interrupt.",
+"format": "chat",
+"title": "Family 🏠",
+"members": "Mom, Dad, you",
+"caption": "polling vs interrupts, explained by family",
+"messages": [
+[
+"Mom",
+"reached?"
+],
+[
+"Mom",
+"reached??"
+],
+[
+"Mom",
+"reached now?"
+],
+[
+"Mom",
+"reached???"
+],
+[
+"sys",
+"Mom checked 40 times. You were on the bus all 40."
+],
+[
+"me",
+"reached."
+],
+[
+"Dad",
+"she is **polling**. next time just send one **interrupt** when you reach."
+]
+]
+},
+{
+"id": "u6-16",
+"hall": "The lab printer queue",
+"alt": "Class chat: someone sent 87 pages to the lab printer and a one-page assignment waits behind it in the spooler queue on disk.",
+"format": "chat",
+"title": "IT lab printer 🖨️",
+"messages": [
+[
+"Kabir",
+"who sent 87 pages to the lab printer"
+],
+[
+"Sneha",
+"the whole OS pdf. \"for reading later\""
+],
+[
+"Riya",
+"my 1 page assignment is stuck behind it 😭"
+],
+[
+"Arjun",
+"relax, it's not lost. the **spooler** saved it on disk"
+],
+[
+"Arjun",
+"printer takes one job at a time. the **spool queue** holds the rest"
+],
+[
+"Riya",
+"so my page is in a queue, on a disk, somewhere"
+],
+[
+"me",
+"welcome to **FCFS** 🙏"
+]
+]
+},
+{
+"id": "u6-17",
+"hall": "Hard link vs soft link",
+"alt": "Terminal: a hard link still reads the data after the original file is removed, but the soft link breaks with No such file.",
+"format": "terminal",
+"caption": "hard link vs soft link: a breakup story",
+"lines": [
+"$ echo \"chai\" > notes.txt",
+"$ ln notes.txt hard.txt",
+"$ ln -s notes.txt soft.txt",
+"$ rm notes.txt",
+"$ cat hard.txt",
+"+ chai",
+"$ cat soft.txt",
+"! cat: soft.txt: No such file or directory",
+"",
+"# hard link → the inode (link count 2 → 1)",
+"# soft link → just the name. the name is gone."
+]
+},
+{
+"id": "u6-18",
+"hall": "File in use",
+"alt": "Retro error box: cannot delete OS_assignment.docx because it is open in another program; the OS keeps an open count and it is still 1.",
+"format": "dialog",
+"caption": "deleting my file at 11:58 pm",
+"title": "File In Use",
+"icon": "warn",
+"message": "The action can't be completed because **OS_assignment.docx** is open in another program.\n\nThe OS keeps an **open count** for this file.\nIt is still 1.",
+"buttons": [
+"Try Again",
+"Cancel"
+]
+},
+{
+"id": "u6-19",
+"hall": "Ransom note from a bad block",
+"alt": "Ransom note in cut-out letters from sector 4096, a bad block; the typed note says the controller already moved the data to a spare sector.",
+"format": "ransom",
+"bg": "cork",
+"lines": [
+"we have",
+"sector 4096",
+"read it",
+"and you get",
+"garbage"
+],
+"sub": "— a **bad block**\n(the controller already remapped it\nto a **spare sector**. nice try.)",
+"fs": 92,
+"top": 80
+},
+{
+"id": "u6-20",
+"hall": "Nutrition facts: one disk read",
+"alt": "Nutrition facts label for one random 4 KB disk read: 9 ms seek, 4.17 ms rotational latency, 0.05 ms transfer; almost all of it is waiting.",
+"format": "label",
+"name": "One random 4 KB read, 7200 RPM hard disk",
+"serving": "1 read()",
+"calories": "13.2 ms",
+"rows": [
+[
+"Seek time",
+"9 ms",
+"68%"
+],
+[
+"  move the arm to the track",
+"",
+""
+],
+[
+"Rotational latency",
+"4.17 ms",
+"32%"
+],
+[
+"  wait half a turn, on average",
+"",
+""
+],
+[
+"Transfer time",
+"0.05 ms",
+"0.4%"
+],
+[
+"  of which: reading your data",
+"all of it",
+""
+]
+],
+"note": "* Almost all of a disk read is moving and waiting. That is why we schedule the disk. Not a substitute for an SSD.",
+"labels": [
+{
+"text": "**99.6%** of a disk read\nis waiting",
+"x": 84,
+"y": 46,
+"kind": "sticky",
+"rot": 5
+}
+]
+},
+{
+"id": "u6-21",
+"hall": "Disk anatomy",
+"alt": "Notebook page naming the parts of a hard disk: platter, track, sector, cylinder and head, with one line each.",
+"format": "notebook",
+"title": "Disk anatomy (back bench edition)",
+"title_fs": 78,
+"sub": "One hard disk, from big to small.",
+"big_fs": 58,
+"big_w": 230,
+"row_h": 118,
+"rows": [
+[
+"platter",
+"a spinning plate; both sides store data"
+],
+[
+"track",
+"one ring on one surface"
+],
+[
+"sector",
+"one slice of a track (512 B or 4 KB)"
+],
+[
+"cylinder",
+"the same track on every platter, stacked"
+],
+[
+"head",
+"one per surface; they all move together"
+]
+],
+"foot": "seek = go to the cylinder · latency = wait for the sector · transfer = read it",
+"label_fs": 32
+},
+{
+"id": "u6-22",
+"hall": "Galaxy brain: directories",
+"alt": "Four levels of directory structure from single-level to acyclic graph, each more enlightened.",
+"format": "brain",
+"fs": 34,
+"rows": [
+"**single-level**: every file in one folder. two people save `final.docx`. chaos.",
+"**two-level**: one folder per user. Riya's final.docx, Aman's final.docx.",
+"**tree**: /home/riya/sem3/os/\nfinal_v2_REAL.docx",
+"**acyclic graph**: one file in two folders, zero copies. it's a **link**."
+]
+},
+{
+"id": "u6-23",
+"hall": "Disk scheduling tier list",
+"alt": "Tier list of disk scheduling algorithms: LOOK and C-LOOK on top, SCAN and C-SCAN next, SSTF, then FCFS, and just buy an SSD at the bottom.",
+"format": "tierlist",
+"title": "Disk scheduling, ranked by the head",
+"tiers": [
+[
+"S",
+[
+"C-LOOK",
+"LOOK (turns at the last request)"
+]
+],
+[
+"A",
+[
+"SCAN (the lift)",
+"C-SCAN (one-way lift)"
+]
+],
+[
+"B",
+[
+"SSTF: fast, until someone starves"
+]
+],
+[
+"C",
+[
+"FCFS: fair, and 640 cylinders for 8 requests"
+]
+],
+[
+"F",
+[
+"\"just buy an SSD\" (no head. this tier list is now useless)"
+]
+]
+]
+},
+{
+"id": "u6-24",
+"hall": "The Unit 6 iceberg",
+"alt": "Iceberg chart of unit 6 topics from files have names at the top to Shift plus Delete does not erase the data at the bottom.",
+"format": "iceberg",
+"size": "tall",
+"title": "The Unit 6 iceberg",
+"levels": [
+[
+"the surface",
+[
+"files have names",
+"folders",
+"Ctrl + S"
+]
+],
+[
+"slightly wet",
+[
+"FCFS & SSTF",
+"\".pdf\" is just part of the name",
+"the printer spooler"
+]
+],
+[
+"getting cold",
+[
+"C-LOOK",
+"DMA",
+"the inode doesn't know the file's name"
+]
+],
+[
+"deep",
+[
+"triple indirect blocks",
+"sector sparing",
+"the boot block"
+]
+],
+[
+"abyss",
+[
+"Shift + Delete doesn't erase the data",
+"quick format leaves your files on the disk",
+"link count 2"
+]
+]
+]
+},
+{
+"id": "u6-25",
+"hall": "RAID is not a backup",
+"alt": "Hand-drawn scroll decree: RAID is not a backup; RAID 1 mirrors every block, so an rm is deleted on both disks instantly.",
+"format": "scroll",
+"fs": 70,
+"body_fs": 30,
+"title": "Royal Decree:\nRAID is not a backup",
+"body": "RAID 1 keeps a mirror of every block on a second disk.\nIf one disk dies, nothing is lost.\nIf you run `rm`, it is gone from both. Instantly.",
+"sign": "Trideep, keeper of the disks",
+"seal": "RAID 1"
+},
+{
+"id": "u6-26",
+"hall": "Receipt: free space",
+"alt": "Receipt for tracking free blocks on a 1 TB disk: a bit vector costs 32 MB, a linked free list costs no extra space, grouping and counting shorten the list.",
+"format": "receipt",
+"caption": "the bill for remembering free blocks",
+"shop": "FREE SPACE MGMT.",
+"sub": "1 TB disk · 4 KB blocks",
+"items": [
+[
+"blocks on disk",
+"268,435,456"
+],
+[
+"bit vector, 1 bit each",
+"32 MB"
+],
+[
+"linked free list",
+"₹0 extra*"
+],
+[
+"grouping",
+"fewer reads"
+],
+[
+"counting (start, len)",
+"short list"
+]
+],
+"total": "32 MB of 0s & 1s",
+"foot": "*pointers live inside the free blocks. walking the list costs disk reads."
+},
+{
+"id": "u6-27",
+"hall": "FCFS: shopping without a list",
+"alt": "Hand-drawn chart of the FCFS disk head path from cylinder 53 through 98, 183, 37, 122, 14, 124, 65 and 67, total 640 cylinders.",
+"format": "chart",
+"title": "FCFS head path = me in a mall without a shopping list",
+"title_fs": 50,
+"xlabel": "requests, in arrival order →",
+"ylabel": "cylinder (head starts at 53)",
+"points": [
+[
+0,
+0.266
+],
+[
+0.125,
+0.492
+],
+[
+0.25,
+0.92
+],
+[
+0.375,
+0.186
+],
+[
+0.5,
+0.613
+],
+[
+0.625,
+0.07
+],
+[
+0.75,
+0.623
+],
+[
+0.875,
+0.327
+],
+[
+1,
+0.337
+]
+],
+"notes": [
+{
+"x": 0.25,
+"y": 0.92,
+"text": "183… \"oh wait, 37\"",
+"dx": 24,
+"dy": -40,
+"w": 300
+},
+{
+"x": 0.625,
+"y": 0.07,
+"text": "14… \"now 124\"",
+"dx": 22,
+"dy": -10,
+"w": 220
+},
+{
+"x": 1,
+"y": 0.337,
+"text": "total: **640** cylinders\n(SSTF: 236)",
+"dx": -300,
+"dy": -360,
+"w": 280
+}
+]
+},
+{
+"id": "u6-28",
+"hall": "Shift + Delete forgets",
+"alt": "Big typography on dark: Shift plus Delete doesn't erase, it forgets; the blocks go back to the free list and the data stays until overwritten.",
+"format": "big",
+"theme": "dark",
+"fs": 124,
+"kicker": "free-space management",
+"text": "Shift + Delete\ndoesn't erase.\nit ==forgets.==",
+"foot": "the blocks go back on the free list. the data stays there until a new file overwrites it."
+}
+]

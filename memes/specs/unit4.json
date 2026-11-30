@@ -1,0 +1,702 @@
+[
+{
+"id": "u4-01",
+"hall": "Is this a deadlock?",
+"alt": "Trideep at the lectern points at a cycle in a resource-allocation graph and asks if it is a deadlock; a note says only if each resource has one instance",
+"format": "stage",
+"img": "stage-9",
+"top": "is this a deadlock?",
+"fs": 84,
+"labels": [
+{
+"text": "me after\none lecture",
+"x": 40,
+"y": 34,
+"kind": "tag",
+"rot": -3
+},
+{
+"text": "a cycle in the\nresource-allocation\ngraph",
+"x": 79,
+"y": 33,
+"kind": "hand",
+"size": 40
+},
+{
+"text": "only if every resource\nhas **ONE instance**.\nmore instances? maybe not.",
+"x": 50,
+"y": 84,
+"kind": "mono",
+"size": 30
+}
+]
+},
+{
+"id": "u4-02",
+"hall": "The ostrich algorithm",
+"alt": "Trideep shrugs at the lectern; caption: how most desktop operating systems handle deadlocks, labelled the ostrich algorithm",
+"format": "stage",
+"img": "stage-10",
+"style": "band",
+"band_h": 24,
+"top": "student: so how does Windows or Linux prevent deadlocks?\nme:",
+"labels": [
+{
+"text": "they don't.\nreboot is cheaper.",
+"x": 75,
+"y": 50,
+"kind": "bubble",
+"rot": 3
+},
+{
+"text": "the **ostrich algorithm** 🙈",
+"x": 50,
+"y": 90,
+"kind": "tag",
+"rot": -2
+}
+]
+},
+{
+"id": "u4-03",
+"hall": "Circular Wait: the movie",
+"alt": "Movie poster with Trideep at the lectern titled Circular Wait, starring the four Coffman conditions",
+"format": "poster",
+"size": "tall",
+"img": "stage-9",
+"focus": "60% 50%",
+"kicker": "every process is waiting for the next one",
+"tagline": "Four conditions. One cycle.\nZero progress.",
+"title": "Circular\nWait",
+"credits": "a Coffman production · starring Mutual Exclusion · Hold and Wait · No Pre-emption · and Circular Wait as itself · break any one and the film ends early",
+"rating": "RATED P — FOR PREVENTION"
+},
+{
+"id": "u4-04",
+"hall": "Wanted: hold and wait",
+"alt": "Wanted poster with Trideep's face, wanted for holding the projector remote while waiting for the HDMI cable",
+"format": "wanted",
+"size": "tall",
+"img": "face-9",
+"sub": "deadlocked or alive",
+"name": "\"Hold-and-Wait\" Trideep",
+"crime": "held the remote, waited for the HDMI cable.\nThe cable holder waited for the remote.",
+"reward": "1 PRE-EMPTION"
+},
+{
+"id": "u4-05",
+"hall": "Announcing: a beautiful cycle",
+"alt": "Social post by Trideep: excited to share he has held the printer for six hours while waiting for the scanner, and P2 holds the scanner waiting for the printer",
+"format": "post",
+"img": "face-10",
+"name": "Trideep Sasmal",
+"handle": "Process P1 · holding Printer · waiting since 9:02",
+"badge": "#HoldAndWait",
+"text": "Excited to share that I have held the **printer** for 6 hours while waiting for the **scanner** 🚀\n\nHuge thanks to P2, who holds the scanner and waits for my printer. Together we built something beautiful: a **cycle**.\n\nNo pre-emption, no regrets. #CircularWait #Grateful",
+"media": "stage-6",
+"media_h": 330,
+"media_focus": "50% 40%",
+"stats": "👍 2 (both waiting)   💬 0   🔁 forever"
+},
+{
+"id": "u4-06",
+"hall": "Presenting: Banker's algorithm",
+"alt": "Trideep presents a slide on Banker's algorithm with his hand raised to show the loan limit",
+"format": "slide",
+"size": "slide",
+"kicker": "UNIT 4 · DEADLOCK AVOIDANCE",
+"title": "Banker's\nalgorithm",
+"fs": 60,
+"bullets": [
+"**Need** = Max − Allocation",
+"lend only if the state stays **safe**",
+"no safe sequence? you **wait**"
+],
+"labels": [
+{
+"text": "your Max claim:\nthis high. declare it\non day one.",
+"x": 79,
+"y": 14,
+"kind": "hand",
+"size": 34
+}
+]
+},
+{
+"id": "u4-07",
+"hall": "Lock ordering",
+"alt": "Two rows: serious Trideep rejects taking locks in any order, happy Trideep approves numbering resources and requesting in increasing order",
+"format": "duo",
+"rows": [
+{
+"img": "stage-9",
+"focus": "58% 46%",
+"text": "take locks in whatever order you feel like"
+},
+{
+"img": "stage-10",
+"focus": "48% 46%",
+"text": "number every resource.\nrequest in **increasing order**.\nno **cycle** can form."
+}
+]
+},
+{
+"id": "u4-08",
+"hall": "Card: The Banker",
+"alt": "Collectible card for Trideep as the Banker, with moves Safety Check and Request Denied",
+"format": "card",
+"size": "tall",
+"img": "stage-6",
+"focus": "50% 38%",
+"color": "#7fc8a9",
+"kind": "Avoidance type · state: SAFE",
+"name": "The Banker",
+"hp": "332",
+"moves": [
+[
+"Safety Check",
+"50",
+"Finds a **safe sequence** before lending a single instance."
+],
+[
+"Request Denied",
+"90",
+"Grant would make the state **unsafe**? The process waits. No exceptions."
+]
+],
+"weakness": "needs Max in advance",
+"resist": "circular wait",
+"retreat": "O(m·n²)",
+"flavor": "Never lends a resource it can't get back. HP is Available = (3, 3, 2).",
+"photo_h": 760
+},
+{
+"id": "u4-09",
+"hall": "Waiting… forever",
+"alt": "A terminal in the style of Claude Code: P1 took mutex A, then waits for mutex B held by P2, and the spinner says Waiting forever",
+"format": "spinner",
+"caption": "two threads, two locks, opposite order",
+"prompt": "lock A, then lock B, then finish the job",
+"lines": [
+"⏺ Acquire(mutex_A)",
+"  ⎿  got it",
+"⏺ Acquire(mutex_B)",
+"  ⎿  held by P2",
+"⏺ Inspect(P2)",
+"  ⎿  P2 holds mutex_B, waits for mutex_A",
+"⏺ Inspect(P1)",
+"  ⎿  that's me. it's a **cycle**."
+],
+"verb": "Waiting",
+"meta": "∞ · esc won't help",
+"tip": "exits: **kill** one, or **pre-empt** a lock.",
+"img": "cut-10",
+"img_h": 44
+},
+{
+"id": "u4-10",
+"hall": "My Max claim",
+"alt": "Cutout sticker of Trideep with his hand raised flat; caption: Banker's algorithm says declare your max need up front, me: about this much",
+"format": "sticker",
+"img": "cut-6",
+"side": "right",
+"img_h": 72,
+"top": "Banker's algorithm:\n\"declare your **Max** need\nbefore you start.\"",
+"fs": 54,
+"bottom": "me: about this much",
+"bg": "radial-gradient(circle at 60% 70%,#9fe3c6,#2f9e66)"
+},
+{
+"id": "u4-11",
+"hall": "The Daily Deadlock",
+"alt": "Newspaper front page: four processes wait in a perfect circle, nobody has moved since Tuesday",
+"format": "headline",
+"size": "tall",
+"img": "stage-10",
+"focus": "48% 45%",
+"paper": "The Daily Deadlock",
+"date": "Tuesday · Unit 4 · Vol. 0x04",
+"headline": "Four processes wait in perfect circle; nobody moves since Tuesday",
+"sub": "Kernel declines to comment, citing the ostrich algorithm.",
+"caption": "A local process explains he is \"just waiting for P3\".",
+"img_h": 590,
+"body": "P1 held the printer and wanted the scanner. P2 held the scanner and wanted the tape drive. P3 and P4 closed the circle. Experts say breaking any one Coffman condition would have stopped it. A tow truck called recovery will abort one process.",
+"zoom": 1
+},
+{
+"id": "u4-12",
+"hall": "Banker's: request denied",
+"alt": "Retro dialog box: your request for one printer was denied because granting it would leave the system in an unsafe state",
+"format": "dialog",
+"bg": "#2f6f5c",
+"caption": "Banker's algorithm, being a responsible adult",
+"title": "bankers.exe",
+"icon": "warn",
+"top": 58,
+"message": "Your request for 1 printer was **denied**.\nGranting it would leave the system in an **unsafe state**.\nPlease wait. Politely.",
+"buttons": [
+"Wait",
+"Wait harder"
+]
+},
+{
+"id": "u4-13",
+"hall": "The group project deadlock",
+"alt": "Group chat where three students each wait for another's part of the project, and Trideep points out the circular wait",
+"format": "chat",
+"title": "OS project 🛠️ (final final)",
+"members": "Riya, Aman, Kabir, Trideep",
+"caption": "every group project is a resource-allocation graph",
+"messages": [
+[
+"sys",
+"2 days to deadline"
+],
+[
+"Riya",
+"I'll write the report once Aman sends the slides"
+],
+[
+"Aman",
+"I'll make slides once Kabir sends the results"
+],
+[
+"Kabir",
+"I'll run the code once Riya writes the intro"
+],
+[
+"me",
+"Riya → Aman → Kabir → Riya. that's a **circular wait** 🔁"
+],
+[
+"me",
+"everyone drop what you **hold**. do it in order: intro, code, slides."
+],
+[
+"sys",
+"Kabir is typing…"
+]
+]
+},
+{
+"id": "u4-14",
+"hall": "Deadlock strategies tier list",
+"alt": "Tier list of deadlock handling strategies with the ostrich algorithm in S tier because real operating systems use it",
+"format": "tierlist",
+"title": "Deadlock strategies, ranked honestly",
+"tiers": [
+[
+"S",
+[
+"ostrich algorithm (what your laptop does)",
+"lock ordering"
+]
+],
+[
+"A",
+[
+"Banker's (in the exam, guaranteed)",
+"detect + kill one victim"
+]
+],
+[
+"B",
+[
+"request everything at once",
+"rollback to a checkpoint"
+]
+],
+[
+"C",
+[
+"pre-empt the printer mid-page"
+]
+],
+[
+"F",
+[
+"`kill -9` everyone",
+"hope"
+]
+]
+]
+},
+{
+"id": "u4-15",
+"hall": "The deadlock iceberg",
+"alt": "Iceberg chart of deadlock topics from doorway jokes at the top to the ostrich algorithm running your laptop at the bottom",
+"format": "iceberg",
+"size": "tall",
+"title": "The deadlock iceberg",
+"levels": [
+[
+"the surface",
+[
+"two people in a doorway",
+"traffic gridlock"
+]
+],
+[
+"slightly wet",
+[
+"4 Coffman conditions",
+"cycle in the graph"
+]
+],
+[
+"getting cold",
+[
+"cycle ≠ deadlock with many instances",
+"unsafe ≠ deadlocked"
+]
+],
+[
+"deep",
+[
+"livelock",
+"wait-for graph",
+"Banker's is O(m·n²)"
+]
+],
+[
+"abyss",
+[
+"the ostrich algorithm runs your laptop",
+"the same victim killed 5 times (starvation)"
+]
+]
+]
+},
+{
+"id": "u4-16",
+"hall": "Galaxy brain: the doorway",
+"alt": "Four levels of getting through a doorway: deadlock, livelock, random back-off, and lower PID goes first",
+"format": "brain",
+"fs": 36,
+"rows": [
+"both stand still, both wait\n= **deadlock**",
+"both step aside. same side. forever\n= **livelock**",
+"wait a **random** time, then try\n= back-off",
+"lower PID goes first\n= a **fixed order**, no cycle"
+]
+},
+{
+"id": "u4-17",
+"hall": "Deadlock vs livelock",
+"alt": "Hand-drawn bar chart: in a deadlock CPU use and work done are both near zero; in a livelock CPU use is high but work done is still zero",
+"format": "chart",
+"title": "deadlock vs livelock: spot the difference",
+"xlabel": "deadlock  |  livelock",
+"ylabel": "amount",
+"bars": [
+[
+"CPU",
+0.04
+],
+[
+"work",
+0.015
+],
+[
+"CPU",
+0.92
+],
+[
+"work",
+0.015
+]
+],
+"notes": [
+{
+"x": 0.125,
+"y": 0.05,
+"text": "deadlock: everyone asleep, waiting",
+"dx": -20,
+"dy": -130,
+"w": 330
+},
+{
+"x": 0.625,
+"y": 0.92,
+"text": "livelock: everyone busy. nobody done.",
+"dx": -400,
+"dy": 10,
+"w": 300
+}
+]
+},
+{
+"id": "u4-18",
+"hall": "Banker's, live",
+"alt": "Terminal running a Banker's algorithm program: P1's request is granted with a safe sequence, P4's request is larger than Available and must wait",
+"format": "terminal",
+"fs": 34,
+"caption": "me at the bank of PID 1, approving loans",
+"lines": [
+"❯ ./bankers --request P1 1 0 2",
+"Need[P1] = Max − Alloc = (1,2,2)",
+"+ request ≤ Need       ✓",
+"+ request ≤ Available  ✓  (3,3,2)",
+"# pretend to grant, run safety check…",
+"+ safe: <P1, P3, P4, P0, P2>  GRANTED",
+"",
+"❯ ./bankers --request P4 3 3 0",
+"! request > Available (2,3,0)",
+"# P4 waits. the bank is closed."
+]
+},
+{
+"id": "u4-19",
+"hall": "Recovery invoice",
+"alt": "Receipt from a deadlock recovery and towing company listing abort a process, rollback and starvation",
+"format": "receipt",
+"caption": "deadlock recovery is never free",
+"shop": "RECOVERY & TOWING CO.",
+"sub": "we break cycles, Ring 0",
+"items": [
+[
+"abort victim P3",
+"₹0*"
+],
+[
+"rollback to checkpoint",
+"₹120"
+],
+[
+"redo lost work",
+"₹∞"
+],
+[
+"pre-empt printer",
+"₹45"
+],
+[
+"P3 picked AGAIN",
+"starvation"
+],
+[
+"cycle broken",
+"✓"
+]
+],
+"total": "1 victim",
+"foot": "*P3 disagrees. count rollbacks in the cost so the same victim isn't picked every time."
+},
+{
+"id": "u4-20",
+"hall": "Nutrition facts: one deadlock",
+"alt": "Nutrition facts label for one deadlock: four ingredients at 100 percent and zero progress",
+"format": "label",
+"bg": "#d8e8f5",
+"name": "One deadlock, home-made",
+"serving": "4 processes",
+"calories": "0",
+"rows": [
+[
+"Mutual exclusion",
+"1 lock",
+"100%"
+],
+[
+"Hold and wait",
+"yes",
+"100%"
+],
+[
+"No pre-emption",
+"yes",
+"100%"
+],
+[
+"Circular wait",
+"P1→P2→P3→P1",
+"100%"
+],
+[
+"Progress",
+"0 g",
+"0%"
+],
+[
+"  CPU use",
+"~0 g",
+"0%"
+]
+],
+"note": "* All four ingredients are required. Remove ANY ONE and the dish can't be cooked (that's **prevention**). May contain traces of the ostrich algorithm.",
+"labels": [
+{
+"text": "remove ANY one\ningredient →\nno deadlock.\nthat's **prevention**.",
+"x": 78,
+"y": 70,
+"kind": "sticky",
+"rot": 4,
+"size": 32,
+"w": 330
+},
+{
+"text": "chef's kiss: 0 progress",
+"x": 30,
+"y": 82,
+"kind": "tag",
+"rot": -3
+}
+]
+},
+{
+"id": "u4-21",
+"hall": "Need = Max − Allocation",
+"alt": "Handwritten notebook page computing the Need matrix of the textbook Banker's example, with Available 3 3 2 highlighted",
+"format": "notebook",
+"title": "Need = Max − Allocation",
+"sub": "write it 5 times. it's in the exam 5 times.",
+"rows": [
+[
+"7 4 3",
+"P0: (7 5 3) − (0 1 0)"
+],
+[
+"1 2 2",
+"P1: (3 2 2) − (2 0 0)"
+],
+[
+"6 0 0",
+"P2: (9 0 2) − (3 0 2)"
+],
+[
+"0 1 1",
+"P3: (2 2 2) − (2 1 1)"
+],
+[
+"4 3 1",
+"P4: (4 3 3) − (0 0 2)"
+]
+],
+"big_w": 190,
+"big_fs": 60,
+"label_fs": 29,
+"hero": {
+"kicker": "Available",
+"value": "3 3 2",
+"strike": "deadlock",
+"strike_label": "not today",
+"top": 36
+},
+"foot": "first pick: P1, because Need (1 2 2) ≤ Available (3 3 2)",
+"row_h": 118
+},
+{
+"id": "u4-22",
+"hall": "The Resource Ordering Act",
+"alt": "Hand-drawn scroll: a royal decree that every resource gets a number and must be requested in increasing order, so circular wait is banished",
+"format": "scroll",
+"title": "Royal Decree\nNo. 4",
+"fs": 76,
+"body_fs": 31,
+"body": "every resource shall have a number.\nthou shalt request only in\nincreasing order.\nthus no cycle can form,\nand circular wait is banished.",
+"sign": "Trideep, Kernel of the Realm",
+"seal": "PID 1"
+},
+{
+"id": "u4-23",
+"hall": "Unsafe is not deadlock",
+"alt": "Big typography poster: an unsafe state is not a deadlock",
+"format": "big",
+"theme": "dark",
+"kicker": "banker's algorithm, the fine print",
+"fs": 140,
+"text": "==unsafe==\n≠ deadlock",
+"foot": "**unsafe** means a deadlock **can** happen.\n**safe** means it **can't**.\nThe Banker refuses to find out."
+},
+{
+"id": "u4-24",
+"hall": "Deadlock starter pack",
+"alt": "Starter pack of a deadlock: a lock, a raised hand, a no-snatching sign, a circle arrow, cars at a four-way stop and a doorway",
+"format": "starter",
+"title": "Deadlock starter pack",
+"items": [
+[
+"🔒",
+"mutual exclusion: one at a time"
+],
+[
+"✋",
+"hold one, wait for the next"
+],
+[
+"🚫",
+"no pre-emption: no snatching"
+],
+[
+"🔁",
+"circular wait"
+],
+[
+"🚗",
+"4 cars at a 4-way stop"
+],
+[
+"🚪",
+"two people, one doorway"
+]
+]
+},
+{
+"id": "u4-25",
+"hall": "If you can't see it",
+"alt": "Big handwritten poster: if you can't see the deadlock, the deadlock can't see you, explaining the ostrich algorithm",
+"format": "big",
+"theme": "yellow",
+"font": "hand",
+"fs": 92,
+"kicker": "the ostrich algorithm 🙈",
+"text": "if you can't see\nthe deadlock,\nthe deadlock\ncan't see you.",
+"foot": "Deadlocks are rare and prevention is costly, so most desktop OSes just ignore them. Then you reboot."
+},
+{
+"id": "u4-26",
+"hall": "Livelock, politely",
+"alt": "Retro dialog box titled doorway.exe saying after you, no after you, with buttons after you and no after you",
+"format": "dialog",
+"bg": "#5b4a8a",
+"caption": "livelock: everyone is busy being polite",
+"title": "doorway.exe",
+"icon": "question",
+"top": 60,
+"message": "\"After you.\"\n\"No, after you.\"\n\"No no, **after you**.\"\n(state changes, progress doesn't)",
+"buttons": [
+"After you",
+"No, after you"
+]
+},
+{
+"id": "u4-27",
+"hall": "Hold nothing",
+"alt": "Inspirational quote with Trideep: hold nothing while you wait and you will never be deadlocked",
+"format": "quote",
+"img": "stage-10",
+"focus": "70% 50%",
+"quote": "Hold nothing while you wait, and you will never be deadlocked.",
+"by": "Trideep, on breaking hold-and-wait"
+},
+{
+"id": "u4-28",
+"hall": "Wait-for graph, found it",
+"alt": "Terminal runs a deadlock detector: it finds the cycle P1 to P2 to P4 to P1 in the wait-for graph, kills P4 and warns about starvation",
+"format": "terminal",
+"bg": "#e9e4f2",
+"fs": 34,
+"caption": "deadlock detection, 3 am edition",
+"lines": [
+"❯ ./detect --wait-for-graph",
+"P1 → P2   (waits for lock B)",
+"P2 → P4   (waits for lock C)",
+"P4 → P1   (waits for lock A)",
+"! cycle: P1 → P2 → P4 → P1",
+"# victim: P4 (least work lost)",
+"❯ kill -9 4",
+"+ cycle broken. P1, P2 resume.",
+"# P4 restarts. pray it's not picked again."
+]
+}
+]

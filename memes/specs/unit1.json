@@ -1,0 +1,728 @@
+[
+{
+"id": "u1-01",
+"hall": "Is this a system call?",
+"alt": "Trideep on stage points at printf() and asks if it is a system call; a small label says it is a library function that calls write()",
+"format": "stage",
+"img": "stage-9",
+"top": "student, pointing at printf():",
+"bottom": "is this a system call?",
+"fs": 76,
+"labels": [
+{
+"text": "printf()",
+"x": 84,
+"y": 42,
+"kind": "tag",
+"rot": -5,
+"size": 40
+},
+{
+"text": "no. it's a **libc** function.\nthe real syscall is `write()`",
+"x": 66,
+"y": 65,
+"kind": "mono",
+"rot": 3,
+"w": 470
+}
+]
+},
+{
+"id": "u1-02",
+"hall": "Why printf needs permission",
+"alt": "Trideep explaining with open hands under a white caption about printf needing the kernel to print hello",
+"format": "stage",
+"img": "stage-10",
+"style": "band",
+"top": "me explaining why `printf(\"hi\")` needs a **trap**, a **mode switch** and the **kernel's** permission just to print two letters"
+},
+{
+"id": "u1-03",
+"hall": "TRAP: the movie",
+"alt": "Movie poster with Trideep at the lectern titled Trap, about a user program switching into kernel mode",
+"format": "poster",
+"size": "tall",
+"img": "stage-9",
+"focus": "60% 50%",
+"kicker": "when user code can't touch hardware",
+"tagline": "He asked for one file.\nHe got a mode switch.",
+"title": "Trap",
+"fs": 220,
+"credits": "a kernel production · starring read() as syscall 0 · with the mode bit as itself · syscall table by the kernel · stunts by the interrupt handler",
+"rating": "RATED K — KERNEL MODE ONLY"
+},
+{
+"id": "u1-04",
+"hall": "Leaving the monolith",
+"alt": "Social post where Trideep announces he is leaving a monolithic kernel to join a microkernel and now everything is a message",
+"format": "post",
+"img": "face-9",
+"name": "Trideep Sasmal",
+"handle": "Kernel architect (self-appointed) · 1h",
+"badge": "#NewBeginnings",
+"text": "After years in a **monolithic kernel**, I'm moving on. 🚀\n\nI've joined a **microkernel**. Drivers now live in **user space**. Every request is a **message**. It is a little slower.\n\nBut when the WiFi driver crashes, it crashes **alone**. Growth. 🙏\n\n#MessagePassing #Isolation #OpenToRestart",
+"stats": "👍 2,048   💬 256   📨 1M messages passed",
+"fs": 40
+},
+{
+"id": "u1-05",
+"hall": "Wanted: kernel-mode driver",
+"alt": "Wanted poster with Trideep's face, wanted for running a buggy driver in kernel mode and crashing the whole system",
+"format": "wanted",
+"size": "tall",
+"img": "face-6",
+"name": "\"Ring 0\" Trideep",
+"sub": "dead or alive (preferably in user mode)",
+"crime": "for loading a buggy driver into **kernel mode** and taking the whole OS down with it",
+"reward": "1 REBOOT"
+},
+{
+"id": "u1-06",
+"hall": "Hypervisor card",
+"alt": "Collectible card of Trideep as a Type 1 hypervisor with moves Spawn VM and Trap and Emulate",
+"format": "card",
+"size": "tall",
+"img": "stage-6-blank",
+"focus": "50% 38%",
+"kind": "Hypervisor · Type 1 · bare metal",
+"name": "Trideep",
+"hp": "64",
+"color": "#9fc3f0",
+"moves": [
+[
+"Spawn VM",
+"40",
+"Make 4 guest OSes. Each thinks it owns the hardware."
+],
+[
+"Trap and Emulate",
+"80",
+"Guest runs a privileged instruction. Catch it, fake the result."
+]
+],
+"weakness": "nested VMs",
+"resist": "guest crashes",
+"flavor": "Hand raised to show how tall the guest OS thinks the hardware is. It is not.",
+"photo_h": 700
+},
+{
+"id": "u1-07",
+"hall": "Presenting: the layered OS",
+"alt": "Trideep presenting a slide about the layered OS structure, with his raised hand labelled as the user layer",
+"format": "slide",
+"size": "slide",
+"kicker": "UNIT 1 · OS STRUCTURES",
+"title": "The layered OS",
+"fs": 60,
+"bullets": [
+"layer N calls **only** layer N−1",
+"test one layer at a time",
+"every request takes **all** the stairs"
+],
+"labels": [
+{
+"text": "layer N: you\n(it's a long way down)",
+"x": 79,
+"y": 13,
+"kind": "hand",
+"size": 36
+},
+{
+"text": "layer 0: hardware",
+"x": 70,
+"y": 88,
+"kind": "tag",
+"size": 28
+}
+],
+"bfs": 29,
+"tw": 29
+},
+{
+"id": "u1-08",
+"hall": "Monolithic vs microkernel",
+"alt": "Two rows: Trideep rejects a monolithic kernel where one driver bug crashes everything, approves a microkernel where the driver restarts alone",
+"format": "duo",
+"fs": 42,
+"rows": [
+{
+"img": "stage-9",
+"focus": "58% 46%",
+"text": "**Monolithic**: one bug in the WiFi driver, the **whole OS** goes down"
+},
+{
+"img": "stage-10",
+"focus": "48% 46%",
+"text": "**Microkernel**: the driver dies in **user space**. restart it, carry on"
+}
+]
+},
+{
+"id": "u1-09",
+"hall": "Sticker: the gatekeeper",
+"alt": "Cutout sticker of Trideep at the lectern as the kernel telling user programs to make a system call first",
+"format": "sticker",
+"img": "cut-10",
+"side": "right",
+"img_h": 72,
+"bg": "radial-gradient(circle at 60% 70%,#9fd0ff,#3a6fd8)",
+"top": "user programs:\n\"can I touch the disk?\"",
+"bottom": "system call first.",
+"fs": 60,
+"labels": [
+{
+"text": "I am the **kernel**.\nwhat's your **syscall number**?",
+"x": 28,
+"y": 50,
+"kind": "bubble",
+"rot": -3
+}
+]
+},
+{
+"id": "u1-10",
+"hall": "fork() then exec()",
+"alt": "Claude-Code-style terminal running fork then exec, with a spinner saying Trapping into kernel mode and Trideep's cutout in the corner",
+"format": "spinner",
+"caption": "how every command in your shell actually starts",
+"prompt": "run `ls` for me",
+"lines": [
+"⏺ fork()",
+"  ⎿  child PID 4097: an exact copy of the shell",
+"⏺ execve(\"/bin/ls\")",
+"  ⎿  child replaced itself with ls",
+"⏺ wait()",
+"  ⎿  shell waits for the child to finish"
+],
+"verb": "Trapping into kernel mode",
+"meta": "3 syscalls · 0 hardware touched",
+"tip": "fork() returns twice (0 = child)",
+"img": "cut-9",
+"img_h": 34
+},
+{
+"id": "u1-11",
+"hall": "Everything is a file",
+"alt": "Inspirational quote with Trideep: in UNIX everything is a file, your keyboard, your printer, your excuses go to /dev/null",
+"format": "quote",
+"img": "stage-9",
+"focus": "15% 52%",
+"quote": "In UNIX, everything is a file. Your keyboard is a file. Your printer is a file. Your excuses go to `/dev/null`.",
+"by": "Trideep, on UNIX",
+"fs": 48,
+"qw": 480
+},
+{
+"id": "u1-12",
+"hall": "The Daily Interrupt",
+"alt": "Newspaper front page: program caught touching hardware in user mode, CPU traps it; photo of Trideep raising his hand",
+"format": "headline",
+"size": "tall",
+"img": "stage-6-blank",
+"focus": "60% 35%",
+"paper": "The Daily Interrupt",
+"date": "Monday · Unit 1 · Vol. 0x80",
+"headline": "Program caught touching hardware in user mode",
+"sub": "CPU traps it in one instruction. Kernel calls it \"a general protection fault\".",
+"caption": "Trideep shows the guilty process how high Ring 0 is.",
+"body": "A user program tried to run a privileged instruction. The mode bit was 1, so the CPU trapped to the kernel, which ended the process. \"It could have used a system call,\" said the syscall table.",
+"img_h": 600
+},
+{
+"id": "u1-13",
+"hall": "Batch OS group chat",
+"alt": "Class group chat where Trideep explains that in a batch system your job waits in a queue with no interaction, and time-sharing fixed it",
+"format": "chat",
+"title": "OS sem 3 🔥 (no spam)",
+"messages": [
+[
+"sys",
+"Today"
+],
+[
+"Kabir",
+"submitted my program on punch cards 🃏"
+],
+[
+"me",
+"nice. output tomorrow"
+],
+[
+"Kabir",
+"TOMORROW??"
+],
+[
+"me",
+"it's a **batch system**. your job waits in the queue with 59 others"
+],
+[
+"Kabir",
+"can I at least type something while it runs"
+],
+[
+"me",
+"no **interaction** in batch. **time-sharing** fixed that in the 60s"
+],
+[
+"Riya",
+"Kabir is living in the 2nd generation 💀"
+],
+[
+"sys",
+"Kabir's job is position 47 in the input queue"
+]
+]
+},
+{
+"id": "u1-14",
+"hall": "Everything is a file, really",
+"alt": "A shell session showing devices as files in /dev and /proc, ending with cat /dev/motivation: no such file",
+"format": "terminal",
+"caption": "UNIX: \"everything is a **file**\"",
+"fs": 30,
+"lines": [
+"+ $ ls /dev | head -3",
+"null  sda  tty",
+"# the disk is a file. so is the terminal.",
+"+ $ head -1 /proc/cpuinfo",
+"processor : 0",
+"# even the CPU info is a file",
+"+ $ echo \"my doubts\" > /dev/null",
+"# gone. forever.",
+"+ $ cat /dev/motivation",
+"! cat: /dev/motivation: No such file or directory"
+]
+},
+{
+"id": "u1-15",
+"hall": "Deadline tier list",
+"alt": "Tier list of OS types ranked by how much they respect deadlines, from hard real-time to students",
+"format": "tierlist",
+"title": "OS types ranked by deadlines",
+"tiers": [
+[
+"S",
+[
+"**hard real-time**: airbag, pacemaker"
+]
+],
+[
+"A",
+[
+"**soft real-time**: video call",
+"game at 60 fps"
+]
+],
+[
+"B",
+[
+"**time-sharing**: your laptop",
+"\"responds eventually\""
+]
+],
+[
+"C",
+[
+"**batch**: \"results tomorrow\""
+]
+],
+[
+"F",
+[
+"students vs assignment deadlines"
+]
+]
+]
+},
+{
+"id": "u1-16",
+"hall": "The system call iceberg",
+"alt": "Iceberg chart from printf at the surface down to the syscall table, copy_from_user and vDSO in the abyss",
+"format": "iceberg",
+"size": "tall",
+"title": "What happens when you call printf()",
+"fs": 29,
+"levels": [
+[
+"the surface",
+[
+"`printf(\"hi\")`",
+"\"it just prints\""
+]
+],
+[
+"slightly wet",
+[
+"libc buffers it",
+"`write(1, buf, 2)`",
+"user mode → kernel mode"
+]
+],
+[
+"getting cold",
+[
+"**trap** instruction",
+"syscall **number** in a register",
+"mode bit flips to 0"
+]
+],
+[
+"deep",
+[
+"the **syscall table** lookup",
+"copy_from_user()",
+"return value back in a register"
+]
+],
+[
+"abyss",
+[
+"vDSO: some calls never enter the kernel",
+"errno is per thread"
+]
+]
+]
+},
+{
+"id": "u1-17",
+"hall": "Galaxy brain: reading a file",
+"alt": "Four levels from dumb to enlightened ways to read a file, from poking the disk yourself to mmap",
+"format": "brain",
+"fs": 36,
+"rows": [
+"talk to the disk controller yourself\n(CPU **traps**: privileged instruction)",
+"`fread()`: libc buffers and calls `read()` for you",
+"`read(fd, buf, n)`:\na real **system call**",
+"`mmap()` the file and let **page faults** do the reading"
+]
+},
+{
+"id": "u1-18",
+"hall": "CPU idle through the ages",
+"alt": "Hand-drawn bar chart of CPU idle time across OS generations: high with plugboards, low with multiprogramming, very high on your PC",
+"format": "chart",
+"title": "how much the CPU sits idle, by generation",
+"xlabel": "",
+"ylabel": "CPU idle time",
+"bars": [
+[
+"plugboard",
+0.85
+],
+[
+"batch",
+0.6
+],
+[
+"multiprog",
+0.2
+],
+[
+"time-share",
+0.15
+],
+[
+"your PC",
+0.95
+]
+],
+"notes": [
+{
+"x": 0.5,
+"y": 0.2,
+"text": "**multiprogramming**: while one job waits for I/O, run another",
+"dx": -40,
+"dy": -330,
+"w": 300
+},
+{
+"x": 0.9,
+"y": 0.95,
+"text": "waiting for you to type",
+"dx": -330,
+"dy": -10,
+"w": 250
+}
+]
+},
+{
+"id": "u1-19",
+"hall": "Receipt: OS services",
+"alt": "Receipt from Kernel Services listing the OS services: program execution, I/O, files, communication, error detection, resources, accounting, protection",
+"format": "receipt",
+"caption": "what your OS does for you (itemised)",
+"shop": "KERNEL SERVICES LTD.",
+"sub": "Ring 0, behind the syscall table",
+"top": 130,
+"items": [
+[
+"program execution",
+"free*"
+],
+[
+"I/O operations",
+"free*"
+],
+[
+"file-system work",
+"free*"
+],
+[
+"communication (IPC)",
+"free*"
+],
+[
+"error detection",
+"free*"
+],
+[
+"resource allocation",
+"free*"
+],
+[
+"accounting",
+"free*"
+],
+[
+"protection & security",
+"free*"
+]
+],
+"total": "₹0",
+"foot": "*paid in system calls. no direct hardware access, no refunds"
+},
+{
+"id": "u1-20",
+"hall": "The blue screen experience",
+"alt": "A retro error box on a blue background: a driver in kernel mode divided by zero and the whole OS is going down",
+"format": "dialog",
+"bg": "#1546b0",
+"icon": "error",
+"caption": "when the driver runs in kernel mode",
+"title": "kernel panic",
+"top": 58,
+"message": "A **driver** in **kernel mode** divided by zero.\nThe whole OS is going down with it.\n\n(This is why **microkernels** exist.)",
+"buttons": [
+"Reboot",
+"Reboot angrily"
+]
+},
+{
+"id": "u1-21",
+"hall": "Nutrition facts: monolithic kernel",
+"alt": "Nutrition facts label for one monolithic kernel: all drivers in kernel space, fast, zero isolation, one point of failure",
+"format": "label",
+"name": "One monolithic kernel, explained by Trideep",
+"serving": "1 big binary",
+"calories": "fast",
+"rows": [
+[
+"Drivers",
+"all of them",
+"in kernel"
+],
+[
+"  File system",
+"in kernel",
+""
+],
+[
+"  Scheduler",
+"in kernel",
+""
+],
+[
+"Speed",
+"direct calls",
+"100%"
+],
+[
+"Isolation",
+"0 g",
+"0%"
+],
+[
+"Points of failure",
+"1",
+"(all)"
+],
+[
+"Message passing",
+"0 g",
+"0%"
+]
+],
+"note": "* A microkernel keeps ~5% of this and passes messages for the rest. May contain loadable modules.",
+"img": "face-10"
+},
+{
+"id": "u1-22",
+"hall": "Generations of OS notes",
+"alt": "Handwritten notebook page listing five generations of operating systems from plugboards to distributed systems",
+"format": "notebook",
+"title": "Generations of OS",
+"sub": "my notes, written at 8:59 am",
+"big_w": 150,
+"big_fs": 72,
+"label_fs": 34,
+"row_h": 140,
+"rows": [
+[
+"1st",
+"**vacuum tubes**, plugboards. no OS. **you** are the OS."
+],
+[
+"2nd",
+"**batch**: hand in punch cards, come back tomorrow"
+],
+[
+"3rd",
+"**multiprogramming** + **time-sharing**: CPU never naps"
+],
+[
+"4th",
+"**personal** computers: one user, CPU naps 95%"
+],
+[
+"5th",
+"**distributed**: 1000 machines pretend to be one"
+]
+],
+"foot": "exam tip: each generation fixed the one before it",
+"title_fs": 84
+},
+{
+"id": "u1-23",
+"hall": "Certificate of privilege",
+"alt": "Hand-drawn scroll certifying that the bearer runs in Ring 0 and may disable interrupts and crash everything",
+"format": "scroll",
+"title": "Licence to\nRun in Ring 0",
+"body": "the bearer may run **privileged instructions**,\nturn off interrupts, talk to any device…\nand crash the entire machine.",
+"sign": "Trideep, keeper of the mode bit",
+"seal": "RING 0"
+},
+{
+"id": "u1-24",
+"hall": "Virtual machines in one line",
+"alt": "Big typography: your OS thinks it owns the hardware, it is renting; a footnote explains type 1 and type 2 hypervisors",
+"format": "big",
+"theme": "blue",
+"kicker": "virtual machines, in one line",
+"text": "your OS thinks it owns the hardware.\nit's ==renting.==",
+"fs": 108,
+"foot": "Type 1 hypervisor: the landlord lives on bare metal.\nType 2: the landlord rents from a host OS too."
+},
+{
+"id": "u1-25",
+"hall": "Embedded OS starter pack",
+"alt": "Starter pack for an embedded OS: lives in a washing machine, 64 KB RAM, no screen, hard deadlines, long battery, one job forever",
+"format": "starter",
+"title": "Embedded OS starter pack",
+"emoji_fs": 100,
+"items": [
+[
+"🧺",
+"lives inside a washing machine"
+],
+[
+"💾",
+"64 KB of RAM, and grateful"
+],
+[
+"🙈",
+"no screen, no shell, no problem"
+],
+[
+"⏱️",
+"real-time deadlines (an airbag can't buffer)"
+],
+[
+"🔋",
+"10 years on one battery"
+],
+[
+"🔁",
+"does ONE job. forever."
+]
+]
+},
+{
+"id": "u1-26",
+"hall": "UNIX vs Windows chat",
+"alt": "Group chat comparing UNIX config files in /etc with the Windows registry and the hybrid NT kernel",
+"format": "chat",
+"title": "OS sem 3 🔥 (no spam)",
+"messages": [
+[
+"Sneha",
+"where does UNIX keep its settings?"
+],
+[
+"me",
+"plain **text files** in `/etc`. open with any editor"
+],
+[
+"Arjun",
+"and Windows?"
+],
+[
+"me",
+"the **registry**: one big database of keys and values"
+],
+[
+"Arjun",
+"can I open it with notepad"
+],
+[
+"me",
+"no 🙂"
+],
+[
+"Meera",
+"is the **NT kernel** monolithic or micro?"
+],
+[
+"me",
+"**hybrid**: microkernel design, but most services run in kernel space for speed"
+],
+[
+"Meera",
+"so it's both"
+],
+[
+"me",
+"it's the \"it's complicated\" of kernels"
+]
+]
+},
+{
+"id": "u1-27",
+"hall": "printf vs strace",
+"alt": "A shell running strace on a hello program, showing execve, write and exit_group system calls behind one printf",
+"format": "terminal",
+"caption": "you wrote `printf(\"hello\\n\")`.\nthe kernel saw this:",
+"fs": 34,
+"lines": [
+"+ $ strace ./hello",
+"execve(\"./hello\", [\"./hello\"], ...) = 0",
+"brk(NULL)                  = 0x55d0c000",
+"mmap(NULL, 8192, ...)      = 0x7f3a...",
+"# ~30 more lines of loading libc",
+"write(1, \"hello\\n\", 6)     = 6",
+"exit_group(0)              = ?",
+"+ +++ exited with 0 +++",
+"# your one line of code: 1 write()"
+]
+},
+{
+"id": "u1-28",
+"hall": "Mobile OS feature",
+"alt": "Big typography: a mobile OS kills your app to save memory and calls it a feature",
+"format": "big",
+"theme": "claude",
+"kicker": "types of OS: mobile",
+"text": "the only OS that kills your app to save ==memory== and calls it a feature.",
+"fs": 96,
+"foot": "low-memory killer: background apps go first. your half-typed message goes with them."
+}
+]

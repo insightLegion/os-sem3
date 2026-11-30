@@ -1,5 +1,365 @@
 [
 {
+"id": "c-01",
+"group": "collage",
+"title": "A note from the scheduler",
+"alt": "Ransom note made of cut-out magazine letters: we have your CPU, release the lock or the process gets it",
+"src": "memes/collage/c-01.webp",
+"w": 1080,
+"h": 1080,
+"format": "ransom"
+},
+{
+"id": "c-02",
+"group": "collage",
+"title": "Ransom: give back my frame",
+"alt": "Ransom note: return frame 7 by midnight or the page gets swapped out",
+"src": "memes/collage/c-02.webp",
+"w": 1080,
+"h": 1080,
+"format": "ransom"
+},
+{
+"id": "c-03",
+"group": "collage",
+"title": "Wanted: one semaphore",
+"alt": "Ransom-style letters on paper: lost semaphore, last seen at wait(), reward one signal()",
+"src": "memes/collage/c-03.webp",
+"w": 1080,
+"h": 1080,
+"format": "ransom"
+},
+{
+"id": "c-04",
+"group": "collage",
+"title": "Zine: the lecture tour",
+"alt": "Zine collage with a torn stage photo of Trideep, tape and handwritten notes about the scheduler world tour",
+"src": "memes/collage/c-04.webp",
+"w": 1080,
+"h": 1080,
+"format": "zine"
+},
+{
+"id": "c-05",
+"group": "collage",
+"title": "Zine: how high",
+"alt": "Zine collage: torn photo of Trideep with his hand raised flat, notes say heap grows up to here, stack grows down",
+"src": "memes/collage/c-05.webp",
+"w": 1080,
+"h": 1080,
+"format": "zine"
+},
+{
+"id": "c-06",
+"group": "collage",
+"title": "Zine: is this a thread?",
+"alt": "Zine collage with Trideep pointing at a cut-out label that asks: is this a thread?",
+"src": "memes/collage/c-06.webp",
+"w": 1080,
+"h": 1080,
+"format": "zine"
+},
+{
+"id": "g-01",
+"group": "general",
+"title": "Lazy loading, not lazy",
+"alt": "Orange typography poster: I don't procrastinate, I use demand paging, because pages load only when you touch them",
+"src": "memes/general/g-01.webp",
+"w": 1080,
+"h": 1080,
+"format": "big"
+},
+{
+"id": "g-02",
+"group": "general",
+"title": "The thrashing curve",
+"alt": "Hand-drawn chart: useful work rises with subjects studied at once, then crashes; the crash is labelled thrashing",
+"src": "memes/general/g-02.webp",
+"w": 1080,
+"h": 1080,
+"format": "chart"
+},
+{
+"id": "g-03",
+"group": "general",
+"title": "ps aux, hostel edition",
+"alt": "Terminal running ps on hostel wing B: one student running, one sleeping, one stuck on I/O, one zombie whose parent never called wait",
+"src": "memes/general/g-03.webp",
+"w": 1080,
+"h": 1080,
+"format": "terminal"
+},
+{
+"id": "g-04",
+"group": "general",
+"title": "Group project deadlock",
+"alt": "Group chat where each member waits for another member's part in a circle, and the senior points out the circular wait",
+"src": "memes/general/g-04.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "g-05",
+"group": "general",
+"title": "Attendance is a semaphore",
+"alt": "Trideep presenting a slide: attendance is a semaphore, each bunk is a wait, at zero the next wait blocks you",
+"src": "memes/general/g-05.webp",
+"w": 1200,
+"h": 900,
+"format": "slide"
+},
+{
+"id": "g-06",
+"group": "general",
+"title": "final_FINAL_v3.pdf",
+"alt": "Retro warning box: final_FINAL_v3.pdf was replaced by final_FINAL_v3.pdf, two uploads at 11:59:59 with no lock, a race condition",
+"src": "memes/general/g-06.webp",
+"w": 1080,
+"h": 1080,
+"format": "dialog"
+},
+{
+"id": "g-07",
+"group": "general",
+"title": "The viva is an interrupt",
+"alt": "Trideep with open hands; caption: the viva is an interrupt, save state, run the handler, return like nothing happened",
+"src": "memes/general/g-07.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "g-08",
+"group": "general",
+"title": "Shared memory, senior edition",
+"alt": "Social post by senior Trideep sharing his notes with juniors as shared memory, asking them not to edit at once because there is no mutex",
+"src": "memes/general/g-08.webp",
+"w": 1080,
+"h": 1080,
+"format": "post"
+},
+{
+"id": "g-09",
+"group": "general",
+"title": "Round-robin sleep",
+"alt": "Notebook page: my sleep schedule is round robin with a 20 minute quantum and 7 minute context switches, so 26 percent is overhead",
+"src": "memes/general/g-09.webp",
+"w": 1080,
+"h": 1080,
+"format": "notebook"
+},
+{
+"id": "g-10",
+"group": "general",
+"title": "Canteen convoy",
+"alt": "Receipt from the hostel canteen FCFS counter: one big order before your one chai makes you wait 24 minutes, the convoy effect",
+"src": "memes/general/g-10.webp",
+"w": 1080,
+"h": 1080,
+"format": "receipt"
+},
+{
+"id": "g-11",
+"group": "general",
+"title": "Swapping in the last bench",
+"alt": "Trideep pointing; caption: when the front benches do not know the answer and he looks at the last bench, a page fault loads the answer from swap",
+"src": "memes/general/g-11.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "g-12",
+"group": "general",
+"title": "Proxy: the security hole",
+"alt": "Ransom note in cut-out letters: say present for roll number 42 or else; note explains roll call has no authentication",
+"src": "memes/general/g-12.webp",
+"w": 1080,
+"h": 1080,
+"format": "ransom"
+},
+{
+"id": "g-13",
+"group": "general",
+"title": "Exam night starter pack",
+"alt": "Starter pack for exam night: chai, senior's notes, phone at 3 percent, one more video, unopened textbook, sleep never called",
+"src": "memes/general/g-13.webp",
+"w": 1080,
+"h": 1080,
+"format": "starter"
+},
+{
+"id": "g-14",
+"group": "general",
+"title": "Galaxy brain: waking up",
+"alt": "Four levels of waking up for class, from one ignored alarm to polling alarms, to an interrupt from the roommate, to sleeping in class",
+"src": "memes/general/g-14.webp",
+"w": 1080,
+"h": 1080,
+"format": "brain"
+},
+{
+"id": "g-15",
+"group": "general",
+"title": "Hostel resources tier list",
+"alt": "Tier list of hostel resources by contention: iron as a mutex, geyser starvation, washing machines as a semaphore of two",
+"src": "memes/general/g-15.webp",
+"w": 1080,
+"h": 1080,
+"format": "tierlist"
+},
+{
+"id": "g-16",
+"group": "general",
+"title": "Why I didn't submit",
+"alt": "Iceberg of excuses for not submitting an assignment, from forgot at the top to starvation and aging at the bottom",
+"src": "memes/general/g-16.webp",
+"w": 1080,
+"h": 1350,
+"format": "iceberg"
+},
+{
+"id": "g-17",
+"group": "general",
+"title": "Hostel deadlock law",
+"alt": "Hand-drawn scroll: hostel wing deadlock law, break any one of the four conditions and there is no deadlock",
+"src": "memes/general/g-17.webp",
+"w": 1080,
+"h": 1080,
+"format": "scroll"
+},
+{
+"id": "g-18",
+"group": "general",
+"title": "Nutrition facts: exam night",
+"alt": "Nutrition facts for one night-before-exam session: 11 percent useful work, 65 percent reloading state after 47 context switches to the phone",
+"src": "memes/general/g-18.webp",
+"w": 1080,
+"h": 1080,
+"format": "label"
+},
+{
+"id": "g-19",
+"group": "general",
+"title": "Hostel WiFi: blocked",
+"alt": "Terminal spinner: download the assignment PDF, process blocked waiting for I/O on hostel WiFi while the CPU is idle",
+"src": "memes/general/g-19.webp",
+"w": 1080,
+"h": 1080,
+"format": "spinner"
+},
+{
+"id": "g-20",
+"group": "general",
+"title": "OOM killer has chosen you",
+"alt": "Cutout of Trideep at the lectern pointing; caption: 37 Chrome tabs the night before the exam, the out-of-memory killer has chosen you",
+"src": "memes/general/g-20.webp",
+"w": 1080,
+"h": 1080,
+"format": "sticker"
+},
+{
+"id": "g-21",
+"group": "general",
+"title": "Starvation: the movie",
+"alt": "Movie poster with Trideep titled Starvation: short orders kept cutting in and the long order never reached the counter; sequel Aging",
+"src": "memes/general/g-21.webp",
+"w": 1080,
+"h": 1350,
+"format": "poster"
+},
+{
+"id": "g-22",
+"group": "general",
+"title": "Printer priority inversion",
+"alt": "Group chat: Riya needs the printer before her viva, Kabir holds it but is pulled away by Arjun's cricket match; the senior names it priority inversion",
+"src": "memes/general/g-22.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "g-23",
+"group": "general",
+"title": "One more episode",
+"alt": "Retro error box: stack overflow in study_plan, 'I'll start after one more episode' called itself 37 times with no base case",
+"src": "memes/general/g-23.webp",
+"w": 1080,
+"h": 1080,
+"format": "dialog"
+},
+{
+"id": "g-24",
+"group": "general",
+"title": "FIFO brain vs LRU brain",
+"alt": "Two rows with Trideep: an exam brain on FIFO forgets unit 1 first, rejected; on LRU it forgets semester 1 physics, approved",
+"src": "memes/general/g-24.webp",
+"w": 1080,
+"h": 1080,
+"format": "duo"
+},
+{
+"id": "g-25",
+"group": "general",
+"title": "uptime at 3:47 am",
+"alt": "Terminal at 3:47 am during exam week: load average 6 for six subjects, memory full, sleep 8 hours denied, 20 minute nap allowed",
+"src": "memes/general/g-25.webp",
+"w": 1080,
+"h": 1080,
+"format": "terminal"
+},
+{
+"id": "g-26",
+"group": "general",
+"title": "My day, as top sees it",
+"alt": "Hand-drawn bar chart of a student's day in top's CPU columns: user time studying, system time making a timetable, I/O wait on WiFi, idle sleep, steal time by the roommate",
+"src": "memes/general/g-26.webp",
+"w": 1080,
+"h": 1080,
+"format": "chart"
+},
+{
+"id": "g-27",
+"group": "general",
+"title": "Monday cold cache",
+"alt": "Blue typography poster: Monday 9 am, my brain has a cold cache, every thought is a cache miss",
+"src": "memes/general/g-27.webp",
+"w": 1080,
+"h": 1080,
+"format": "big"
+},
+{
+"id": "g-28",
+"group": "general",
+"title": "Fork bomb in the lab",
+"alt": "Terminal spinner: lab question asks for one child process, the student wrote while(1) fork() and the process count doubles until the lab PC freezes",
+"src": "memes/general/g-28.webp",
+"w": 1080,
+"h": 1080,
+"format": "spinner"
+},
+{
+"id": "g-29",
+"group": "general",
+"title": "Deadlines, real-time edition",
+"alt": "Notebook page sorting deadlines as hard, firm and soft real-time; my scheduler should be EDF but I run FCFS",
+"src": "memes/general/g-29.webp",
+"w": 1080,
+"h": 1080,
+"format": "notebook"
+},
+{
+"id": "g-30",
+"group": "general",
+"title": "Copy-on-write notes",
+"alt": "Zine collage of Trideep with his hand raised: senior's notes are copy-on-write, all juniors share one copy until someone scribbles, then they get their own",
+"src": "memes/general/g-30.webp",
+"w": 1080,
+"h": 1080,
+"format": "zine"
+},
+{
 "id": "me-01",
 "group": "me",
 "title": "Kill -9 energy",
@@ -238,5 +598,2205 @@
 "w": 1080,
 "h": 1080,
 "format": "notebook"
+},
+{
+"id": "me-25",
+"group": "me2",
+"title": "Is this a system call?",
+"alt": "Trideep at the lectern points at a printf() tag and asks if it is a system call; a caption says no, printf is a library function that calls write(), which is the system call",
+"src": "memes/me2/me-25.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "me-26",
+"group": "me2",
+"title": "Five-year plan: ring 0",
+"alt": "Tweet-style caption over Trideep shrugging: an interviewer asks where he sees himself in five years and he says in kernel mode, running privileged instructions",
+"src": "memes/me2/me-26.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "me-27",
+"group": "me2",
+"title": "This far and no further",
+"alt": "Trideep raises his hand flat to show how far a process may go; caption says one byte past the limit register traps and gives a segfault",
+"src": "memes/me2/me-27.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "me-28",
+"group": "me2",
+"title": "Do you remember me?",
+"alt": "Trideep shrugs while a student asks if he remembers them from last week; a spinner says Looking up page table, page not present, fetching from disk",
+"src": "memes/me2/me-28.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "me-29",
+"group": "me2",
+"title": "Introducing fork() Pro",
+"alt": "Trideep presents a keynote slide introducing fork() Pro: one call that returns twice, parent gets the child's PID, child gets 0, exec sold separately",
+"src": "memes/me2/me-29.webp",
+"w": 1200,
+"h": 900,
+"format": "slide"
+},
+{
+"id": "me-30",
+"group": "me2",
+"title": "The MMU. It just translates.",
+"alt": "Trideep presents the MMU like a product launch: every address a program sees is virtual and the hardware turns it into a physical one",
+"src": "memes/me2/me-30.webp",
+"w": 1200,
+"h": 900,
+"format": "slide"
+},
+{
+"id": "me-31",
+"group": "me2",
+"title": "Live like a microkernel",
+"alt": "Trideep gives life advice on a slide: live like a microkernel, keep only the essentials in kernel mode and move drivers and file systems to user space",
+"src": "memes/me2/me-31.webp",
+"w": 1200,
+"h": 900,
+"format": "slide"
+},
+{
+"id": "me-32",
+"group": "me2",
+"title": "Series A in semaphores",
+"alt": "Trideep pitches a startup slide: we raised a Series A in semaphores, three permits, the fourth investor calls wait and sleeps",
+"src": "memes/me2/me-32.webp",
+"w": 1200,
+"h": 900,
+"format": "slide"
+},
+{
+"id": "me-33",
+"group": "me2",
+"title": "Kernel Panic: the movie",
+"alt": "Horror movie poster of Trideep shrugging, titled Kernel Panic: in ring 0 nobody can catch your exception",
+"src": "memes/me2/me-33.webp",
+"w": 1080,
+"h": 1350,
+"format": "poster"
+},
+{
+"id": "me-34",
+"group": "me2",
+"title": "Deadlock: the movie",
+"alt": "Action movie poster of Trideep pointing, titled Deadlock, listing the four conditions and saying he only has to break one",
+"src": "memes/me2/me-34.webp",
+"w": 1080,
+"h": 1350,
+"format": "poster"
+},
+{
+"id": "me-35",
+"group": "me2",
+"title": "The Elevator (SCAN)",
+"alt": "Thriller poster of Trideep titled The Elevator, about the SCAN disk scheduling algorithm: the arm goes to the last cylinder, then turns around",
+"src": "memes/me2/me-35.webp",
+"w": 1080,
+"h": 1350,
+"format": "poster"
+},
+{
+"id": "me-36",
+"group": "me2",
+"title": "Card: Trideep, Ring 0",
+"alt": "Collectible card of Trideep in kernel mode with moves Privileged Instruction and Return to User Mode",
+"src": "memes/me2/me-36.webp",
+"w": 1080,
+"h": 1350,
+"format": "card"
+},
+{
+"id": "me-37",
+"group": "me2",
+"title": "Card: LRU Trideep",
+"alt": "Collectible card of Trideep as the LRU page replacement algorithm, immune to Belady's anomaly",
+"src": "memes/me2/me-37.webp",
+"w": 1080,
+"h": 1350,
+"format": "card"
+},
+{
+"id": "me-38",
+"group": "me2",
+"title": "Card: DMA Trideep",
+"alt": "Collectible card of Trideep as a DMA controller that copies whole blocks to RAM while the CPU keeps working",
+"src": "memes/me2/me-38.webp",
+"w": 1080,
+"h": 1350,
+"format": "card"
+},
+{
+"id": "me-39",
+"group": "me2",
+"title": "Hot take: FCFS is fair",
+"alt": "A social post where Trideep says First-Come First-Served is the fairest scheduler, then shows 40 short jobs stuck behind one 3-hour job: the convoy effect",
+"src": "memes/me2/me-39.webp",
+"w": 1080,
+"h": 1080,
+"format": "post"
+},
+{
+"id": "me-40",
+"group": "me2",
+"title": "Hustle or thrashing?",
+"alt": "An influencer-style post by Trideep: he worked 18 hours a day but 17 were spent swapping pages; that is thrashing, keep your working set smaller than RAM",
+"src": "memes/me2/me-40.webp",
+"w": 1080,
+"h": 1080,
+"format": "post"
+},
+{
+"id": "me-41",
+"group": "me2",
+"title": "/dev/trideep",
+"alt": "A conference-speaker post by Trideep: in Unix everything is a file, so he is now /dev/trideep; you can cat him, please don't rm him",
+"src": "memes/me2/me-41.webp",
+"w": 1080,
+"h": 1080,
+"format": "post"
+},
+{
+"id": "me-42",
+"group": "me2",
+"title": "Be like a page",
+"alt": "Inspirational quote over Trideep on stage: be like a page, same size as everyone, fits in any free frame, no external fragmentation in your life",
+"src": "memes/me2/me-42.webp",
+"w": 1080,
+"h": 1080,
+"format": "quote"
+},
+{
+"id": "me-43",
+"group": "me2",
+"title": "Life is linked allocation",
+"alt": "Light inspirational quote over Trideep: life is linked allocation, every block points to the next, lose one pointer and the rest of the file is gone",
+"src": "memes/me2/me-43.webp",
+"w": 1080,
+"h": 1080,
+"format": "quote"
+},
+{
+"id": "me-44",
+"group": "me2",
+"title": "The interrupt it needs",
+"alt": "Movie-hero quote over Trideep raising his hand: I'm not the hero this OS deserves, I'm the timer interrupt it needs, taking the CPU back from your infinite loop",
+"src": "memes/me2/me-44.webp",
+"w": 1080,
+"h": 1080,
+"format": "quote"
+},
+{
+"id": "me-45",
+"group": "me2",
+"title": "The ostrich algorithm",
+"alt": "Sticker of Trideep shrugging: how real operating systems handle deadlock, ignore it and reboot, officially called the ostrich algorithm",
+"src": "memes/me2/me-45.webp",
+"w": 1080,
+"h": 1080,
+"format": "sticker"
+},
+{
+"id": "me-46",
+"group": "me2",
+"title": "You. New thread.",
+"alt": "Sticker of Trideep pointing at a new thread: share my code, heap and open files, but get your own stack and registers",
+"src": "memes/me2/me-46.webp",
+"w": 1080,
+"h": 1080,
+"format": "sticker"
+},
+{
+"id": "me-47",
+"group": "me2",
+"title": "Producer-consumer, chai edition",
+"alt": "Sticker of Trideep with notes: the chai seller is the producer, Trideep is the consumer, the tray holds five cups, and three semaphores empty, full and mutex keep it safe",
+"src": "memes/me2/me-47.webp",
+"w": 1080,
+"h": 1080,
+"format": "sticker"
+},
+{
+"id": "me-48",
+"group": "me2",
+"title": "Wanted: priority inversion",
+"alt": "Wanted poster of Trideep for priority inversion: he held a lock a high-priority task needed while a medium task hogged the CPU; reward: priority inheritance",
+"src": "memes/me2/me-48.webp",
+"w": 1080,
+"h": 1350,
+"format": "wanted"
+},
+{
+"id": "me-49",
+"group": "me2",
+"title": "Wanted: 0x0",
+"alt": "Wanted poster of Trideep for dereferencing a NULL pointer; last seen as Segmentation fault (core dumped); reward: one core dump",
+"src": "memes/me2/me-49.webp",
+"w": 1080,
+"h": 1350,
+"format": "wanted"
+},
+{
+"id": "me-50",
+"group": "me2",
+"title": "More RAM, more faults",
+"alt": "Newspaper front page: keynote speaker adds RAM and page faults go up; with FIFO, three frames give 9 faults and four frames give 10, Belady's anomaly",
+"src": "memes/me2/me-50.webp",
+"w": 1080,
+"h": 1350,
+"format": "headline"
+},
+{
+"id": "me-51",
+"group": "me2",
+"title": "The Daily Fork",
+"alt": "Newspaper front page: student calls fork() in a loop and the city runs out of PIDs; after 10 loops there are 1,024 processes",
+"src": "memes/me2/me-51.webp",
+"w": 1080,
+"h": 1350,
+"format": "headline"
+},
+{
+"id": "me-52",
+"group": "me2",
+"title": "Privileged instruction denied",
+"alt": "A retro error box over Trideep pointing: process trideep tried to run a privileged instruction in user mode and the CPU raised a trap",
+"src": "memes/me2/me-52.webp",
+"w": 1080,
+"h": 1080,
+"format": "dialog"
+},
+{
+"id": "me-53",
+"group": "me2",
+"title": "Banker's algorithm at the canteen",
+"alt": "A retro error box over Trideep shrugging: request denied, two more chai would leave the system in an unsafe state with no safe sequence",
+"src": "memes/me2/me-53.webp",
+"w": 1080,
+"h": 1080,
+"format": "dialog"
+},
+{
+"id": "me-54",
+"group": "me2",
+"title": "Remove without ejecting",
+"alt": "A retro error box over Trideep: he pulled out the pen drive without ejecting and 3 MB of buffered writes never reached the disk",
+"src": "memes/me2/me-54.webp",
+"w": 1080,
+"h": 1080,
+"format": "dialog"
+},
+{
+"id": "me-55",
+"group": "me2",
+"title": "Teaching hold and wait",
+"alt": "Two panels of Trideep: reject explaining deadlock with a diagram; approve holding the mic and refusing to give it back until he gets the clicker, which is hold and wait",
+"src": "memes/me2/me-55.webp",
+"w": 1080,
+"h": 1080,
+"format": "duo"
+},
+{
+"id": "me-56",
+"group": "me2",
+"title": "rm is not forever",
+"alt": "Two panels of Trideep: reject thinking rm deletes a file forever; approve knowing rm only removes the directory entry and marks blocks free, so data stays until overwritten",
+"src": "memes/me2/me-56.webp",
+"w": 1080,
+"h": 1080,
+"format": "duo"
+},
+{
+"id": "me-57",
+"group": "me2",
+"title": "Aging the nap",
+"alt": "A Claude-Code-style terminal schedules Trideep's day with priority scheduling; the nap has waited since 2nd semester, so the spinner says Aging the nap",
+"src": "memes/me2/me-57.webp",
+"w": 1080,
+"h": 1080,
+"format": "spinner"
+},
+{
+"id": "me-58",
+"group": "me2",
+"title": "Group project deadlock",
+"alt": "A Claude-Code-style terminal builds a wait-for graph of a group project, finds the cycle Riya to Aman to Kabir to Riya, and picks a victim",
+"src": "memes/me2/me-58.webp",
+"w": 1080,
+"h": 1080,
+"format": "spinner"
+},
+{
+"id": "me-59",
+"group": "me2",
+"title": "Booting the keynote",
+"alt": "A Claude-Code-style terminal boots Trideep before a keynote: firmware self-test, bootloader, kernel, init as PID 1, then mounting the root filesystem",
+"src": "memes/me2/me-59.webp",
+"w": 1080,
+"h": 1080,
+"format": "spinner"
+},
+{
+"id": "me-60",
+"group": "me2",
+"title": "Copy-on-write assignment",
+"alt": "Group chat: Riya asks to copy Trideep's assignment and he explains copy-on-write: they share pages until she changes one word",
+"src": "memes/me2/me-60.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "me-61",
+"group": "me2",
+"title": "Readers-writers in the group doc",
+"alt": "Group chat: many readers keep the project doc open, Meera wants to edit, and Trideep explains this is writer starvation from the readers-writers problem",
+"src": "memes/me2/me-61.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "me-62",
+"group": "me2",
+"title": "Pipes are passing chits",
+"alt": "Group chat: Arjun asks how to send one command's output to another and Trideep explains the pipe, a one-way IPC buffer kept by the kernel",
+"src": "memes/me2/me-62.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "me-63",
+"group": "me2",
+"title": "Kernel god starter pack",
+"alt": "Starter pack for a kernel god with ring 0 access, printk instead of printf, a timer interrupt alarm, memorised page tables, kernel panic risk, and a sticker of Trideep",
+"src": "memes/me2/me-63.webp",
+"w": 1080,
+"h": 1080,
+"format": "starter"
+},
+{
+"id": "me-64",
+"group": "me2",
+"title": "CEO of PID 1 starter pack",
+"alt": "Starter pack for the tech-bro CEO of PID 1: single-threaded wardrobe, scaling with fork, a one-slide keynote, synergy meaning shared memory, non-preemptible chai, and a sticker of Trideep",
+"src": "memes/me2/me-64.webp",
+"w": 1080,
+"h": 1080,
+"format": "starter"
+},
+{
+"id": "me-65",
+"group": "me2",
+"title": "Nutrition facts: one page fault",
+"alt": "Nutrition facts label for one page fault served by Trideep: a trap, one disk read about 80,000 times slower than RAM, a free frame or a victim, a page table update and a restarted instruction",
+"src": "memes/me2/me-65.webp",
+"w": 1080,
+"h": 1080,
+"format": "label"
+},
+{
+"id": "me-66",
+"group": "me2",
+"title": "Nutrition facts: one system call",
+"alt": "Nutrition facts label for one read() system call: two mode switches, one trap, a syscall number in a register, and zero privileged work done by your own program",
+"src": "memes/me2/me-66.webp",
+"w": 1080,
+"h": 1080,
+"format": "label"
+},
+{
+"id": "me-67",
+"group": "me2",
+"title": "I am PID 1. Bow.",
+"alt": "Ransom note in cut-out letters: I am PID 1, bow; the note says every orphan process ends up with init and if it dies the kernel panics, signed init (Trideep), with his photo taped on",
+"src": "memes/me2/me-67.webp",
+"w": 1080,
+"h": 1080,
+"format": "ransom"
+},
+{
+"id": "me-68",
+"group": "me2",
+"title": "I know where your inode lives",
+"alt": "Ransom note in cut-out letters: I know where your inode lives; the note threatens to set the file's link count to 0, signed root (Trideep)",
+"src": "memes/me2/me-68.webp",
+"w": 1080,
+"h": 1080,
+"format": "ransom"
+},
+{
+"id": "me-69",
+"group": "me2",
+"title": "Scheduler of the universe",
+"alt": "Zine collage of Trideep pointing at the audience, titled Scheduler of the Universe, with handwritten notes giving people the states running, ready and waiting, and a Preempted stamp",
+"src": "memes/me2/me-69.webp",
+"w": 1080,
+"h": 1080,
+"format": "zine"
+},
+{
+"id": "me-70",
+"group": "me2",
+"title": "Chai-powered interrupts",
+"alt": "Zine collage of Trideep explaining, titled Chai-Powered Kernel, with notes: the kettle whistle is a hardware interrupt, save state, run the handler by pouring chai, then return and resume the lecture",
+"src": "memes/me2/me-70.webp",
+"w": 1080,
+"h": 1080,
+"format": "zine"
+},
+{
+"id": "u1-01",
+"group": "unit1",
+"title": "Is this a system call?",
+"alt": "Trideep on stage points at printf() and asks if it is a system call; a small label says it is a library function that calls write()",
+"src": "memes/unit1/u1-01.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "u1-02",
+"group": "unit1",
+"title": "Why printf needs permission",
+"alt": "Trideep explaining with open hands under a white caption about printf needing the kernel to print hello",
+"src": "memes/unit1/u1-02.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "u1-03",
+"group": "unit1",
+"title": "TRAP: the movie",
+"alt": "Movie poster with Trideep at the lectern titled Trap, about a user program switching into kernel mode",
+"src": "memes/unit1/u1-03.webp",
+"w": 1080,
+"h": 1350,
+"format": "poster"
+},
+{
+"id": "u1-04",
+"group": "unit1",
+"title": "Leaving the monolith",
+"alt": "Social post where Trideep announces he is leaving a monolithic kernel to join a microkernel and now everything is a message",
+"src": "memes/unit1/u1-04.webp",
+"w": 1080,
+"h": 1080,
+"format": "post"
+},
+{
+"id": "u1-05",
+"group": "unit1",
+"title": "Wanted: kernel-mode driver",
+"alt": "Wanted poster with Trideep's face, wanted for running a buggy driver in kernel mode and crashing the whole system",
+"src": "memes/unit1/u1-05.webp",
+"w": 1080,
+"h": 1350,
+"format": "wanted"
+},
+{
+"id": "u1-06",
+"group": "unit1",
+"title": "Hypervisor card",
+"alt": "Collectible card of Trideep as a Type 1 hypervisor with moves Spawn VM and Trap and Emulate",
+"src": "memes/unit1/u1-06.webp",
+"w": 1080,
+"h": 1350,
+"format": "card"
+},
+{
+"id": "u1-07",
+"group": "unit1",
+"title": "Presenting: the layered OS",
+"alt": "Trideep presenting a slide about the layered OS structure, with his raised hand labelled as the user layer",
+"src": "memes/unit1/u1-07.webp",
+"w": 1200,
+"h": 900,
+"format": "slide"
+},
+{
+"id": "u1-08",
+"group": "unit1",
+"title": "Monolithic vs microkernel",
+"alt": "Two rows: Trideep rejects a monolithic kernel where one driver bug crashes everything, approves a microkernel where the driver restarts alone",
+"src": "memes/unit1/u1-08.webp",
+"w": 1080,
+"h": 1080,
+"format": "duo"
+},
+{
+"id": "u1-09",
+"group": "unit1",
+"title": "Sticker: the gatekeeper",
+"alt": "Cutout sticker of Trideep at the lectern as the kernel telling user programs to make a system call first",
+"src": "memes/unit1/u1-09.webp",
+"w": 1080,
+"h": 1080,
+"format": "sticker"
+},
+{
+"id": "u1-10",
+"group": "unit1",
+"title": "fork() then exec()",
+"alt": "Claude-Code-style terminal running fork then exec, with a spinner saying Trapping into kernel mode and Trideep's cutout in the corner",
+"src": "memes/unit1/u1-10.webp",
+"w": 1080,
+"h": 1080,
+"format": "spinner"
+},
+{
+"id": "u1-11",
+"group": "unit1",
+"title": "Everything is a file",
+"alt": "Inspirational quote with Trideep: in UNIX everything is a file, your keyboard, your printer, your excuses go to /dev/null",
+"src": "memes/unit1/u1-11.webp",
+"w": 1080,
+"h": 1080,
+"format": "quote"
+},
+{
+"id": "u1-12",
+"group": "unit1",
+"title": "The Daily Interrupt",
+"alt": "Newspaper front page: program caught touching hardware in user mode, CPU traps it; photo of Trideep raising his hand",
+"src": "memes/unit1/u1-12.webp",
+"w": 1080,
+"h": 1350,
+"format": "headline"
+},
+{
+"id": "u1-13",
+"group": "unit1",
+"title": "Batch OS group chat",
+"alt": "Class group chat where Trideep explains that in a batch system your job waits in a queue with no interaction, and time-sharing fixed it",
+"src": "memes/unit1/u1-13.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "u1-14",
+"group": "unit1",
+"title": "Everything is a file, really",
+"alt": "A shell session showing devices as files in /dev and /proc, ending with cat /dev/motivation: no such file",
+"src": "memes/unit1/u1-14.webp",
+"w": 1080,
+"h": 1080,
+"format": "terminal"
+},
+{
+"id": "u1-15",
+"group": "unit1",
+"title": "Deadline tier list",
+"alt": "Tier list of OS types ranked by how much they respect deadlines, from hard real-time to students",
+"src": "memes/unit1/u1-15.webp",
+"w": 1080,
+"h": 1080,
+"format": "tierlist"
+},
+{
+"id": "u1-16",
+"group": "unit1",
+"title": "The system call iceberg",
+"alt": "Iceberg chart from printf at the surface down to the syscall table, copy_from_user and vDSO in the abyss",
+"src": "memes/unit1/u1-16.webp",
+"w": 1080,
+"h": 1350,
+"format": "iceberg"
+},
+{
+"id": "u1-17",
+"group": "unit1",
+"title": "Galaxy brain: reading a file",
+"alt": "Four levels from dumb to enlightened ways to read a file, from poking the disk yourself to mmap",
+"src": "memes/unit1/u1-17.webp",
+"w": 1080,
+"h": 1080,
+"format": "brain"
+},
+{
+"id": "u1-18",
+"group": "unit1",
+"title": "CPU idle through the ages",
+"alt": "Hand-drawn bar chart of CPU idle time across OS generations: high with plugboards, low with multiprogramming, very high on your PC",
+"src": "memes/unit1/u1-18.webp",
+"w": 1080,
+"h": 1080,
+"format": "chart"
+},
+{
+"id": "u1-19",
+"group": "unit1",
+"title": "Receipt: OS services",
+"alt": "Receipt from Kernel Services listing the OS services: program execution, I/O, files, communication, error detection, resources, accounting, protection",
+"src": "memes/unit1/u1-19.webp",
+"w": 1080,
+"h": 1080,
+"format": "receipt"
+},
+{
+"id": "u1-20",
+"group": "unit1",
+"title": "The blue screen experience",
+"alt": "A retro error box on a blue background: a driver in kernel mode divided by zero and the whole OS is going down",
+"src": "memes/unit1/u1-20.webp",
+"w": 1080,
+"h": 1080,
+"format": "dialog"
+},
+{
+"id": "u1-21",
+"group": "unit1",
+"title": "Nutrition facts: monolithic kernel",
+"alt": "Nutrition facts label for one monolithic kernel: all drivers in kernel space, fast, zero isolation, one point of failure",
+"src": "memes/unit1/u1-21.webp",
+"w": 1080,
+"h": 1080,
+"format": "label"
+},
+{
+"id": "u1-22",
+"group": "unit1",
+"title": "Generations of OS notes",
+"alt": "Handwritten notebook page listing five generations of operating systems from plugboards to distributed systems",
+"src": "memes/unit1/u1-22.webp",
+"w": 1080,
+"h": 1080,
+"format": "notebook"
+},
+{
+"id": "u1-23",
+"group": "unit1",
+"title": "Certificate of privilege",
+"alt": "Hand-drawn scroll certifying that the bearer runs in Ring 0 and may disable interrupts and crash everything",
+"src": "memes/unit1/u1-23.webp",
+"w": 1080,
+"h": 1080,
+"format": "scroll"
+},
+{
+"id": "u1-24",
+"group": "unit1",
+"title": "Virtual machines in one line",
+"alt": "Big typography: your OS thinks it owns the hardware, it is renting; a footnote explains type 1 and type 2 hypervisors",
+"src": "memes/unit1/u1-24.webp",
+"w": 1080,
+"h": 1080,
+"format": "big"
+},
+{
+"id": "u1-25",
+"group": "unit1",
+"title": "Embedded OS starter pack",
+"alt": "Starter pack for an embedded OS: lives in a washing machine, 64 KB RAM, no screen, hard deadlines, long battery, one job forever",
+"src": "memes/unit1/u1-25.webp",
+"w": 1080,
+"h": 1080,
+"format": "starter"
+},
+{
+"id": "u1-26",
+"group": "unit1",
+"title": "UNIX vs Windows chat",
+"alt": "Group chat comparing UNIX config files in /etc with the Windows registry and the hybrid NT kernel",
+"src": "memes/unit1/u1-26.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "u1-27",
+"group": "unit1",
+"title": "printf vs strace",
+"alt": "A shell running strace on a hello program, showing execve, write and exit_group system calls behind one printf",
+"src": "memes/unit1/u1-27.webp",
+"w": 1080,
+"h": 1080,
+"format": "terminal"
+},
+{
+"id": "u1-28",
+"group": "unit1",
+"title": "Mobile OS feature",
+"alt": "Big typography: a mobile OS kills your app to save memory and calls it a feature",
+"src": "memes/unit1/u1-28.webp",
+"w": 1080,
+"h": 1080,
+"format": "big"
+},
+{
+"id": "u2-01",
+"group": "unit2",
+"title": "Is this a blocked process?",
+"alt": "Trideep on stage points at a student who will not move until chai arrives and asks: is this a blocked process?",
+"src": "memes/unit2/u2-01.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "u2-02",
+"group": "unit2",
+"title": "Threads are roommates",
+"alt": "Big blue typography poster: threads are roommates; they share code, heap and open files but each has its own stack and registers",
+"src": "memes/unit2/u2-02.webp",
+"w": 1080,
+"h": 1080,
+"format": "big"
+},
+{
+"id": "u2-03",
+"group": "unit2",
+"title": "FCFS at the canteen",
+"alt": "A terminal draws an ASCII Gantt chart: under FCFS a 24 ms job makes two 3 ms jobs wait, average waiting 17 ms; SJF on the same jobs gives 3 ms",
+"src": "memes/unit2/u2-03.webp",
+"w": 1080,
+"h": 1080,
+"format": "terminal"
+},
+{
+"id": "u2-04",
+"group": "unit2",
+"title": "Round robin, q = 1 hour",
+"alt": "Trideep presents a slide titled time quantum equals 1 hour, with his hand raised to show how big the quantum is",
+"src": "memes/unit2/u2-04.webp",
+"w": 1200,
+"h": 900,
+"format": "slide"
+},
+{
+"id": "u2-05",
+"group": "unit2",
+"title": "Process states, by my morning",
+"alt": "Handwritten notebook page mapping the five process states to a student's morning: alarm, waiting for the bathroom, in the bathroom, waiting for chai, back in bed",
+"src": "memes/unit2/u2-05.webp",
+"w": 1080,
+"h": 1080,
+"format": "notebook"
+},
+{
+"id": "u2-06",
+"group": "unit2",
+"title": "Priority 7 wants to present",
+"alt": "Class chat: Aman at priority 7 wants to present before Riya at priority 2; Trideep explains lower number means higher priority and applies aging",
+"src": "memes/unit2/u2-06.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "u2-07",
+"group": "unit2",
+"title": "Starvation: the movie",
+"alt": "Movie poster with Trideep raising his hand on stage, titled Starvation: a low-priority process ready since 1967 that never ran",
+"src": "memes/unit2/u2-07.webp",
+"w": 1080,
+"h": 1350,
+"format": "poster"
+},
+{
+"id": "u2-08",
+"group": "unit2",
+"title": "The bill for a context switch",
+"alt": "A receipt for one context switch: save registers, change state, pick the next process, load its PCB, cold cache; useful work done: zero",
+"src": "memes/unit2/u2-08.webp",
+"w": 1080,
+"h": 1080,
+"format": "receipt"
+},
+{
+"id": "u2-09",
+"group": "unit2",
+"title": "Nutrition facts: one PCB",
+"alt": "Nutrition facts label for a process control block listing state, program counter, registers, scheduling, memory and I/O information",
+"src": "memes/unit2/u2-09.webp",
+"w": 1080,
+"h": 1080,
+"format": "label"
+},
+{
+"id": "u2-10",
+"group": "unit2",
+"title": "Proud parent of PID 4097",
+"alt": "Social post by Trideep: thrilled to share I called fork and became a parent; fork returned the child PID to me and 0 to my kid",
+"src": "memes/unit2/u2-10.webp",
+"w": 1080,
+"h": 1080,
+"format": "post"
+},
+{
+"id": "u2-11",
+"group": "unit2",
+"title": "How many times does it print hi?",
+"alt": "Terminal: a program with three fork calls prints hi 8 times; the student wrote 3 in the exam",
+"src": "memes/unit2/u2-11.webp",
+"w": 1080,
+"h": 1080,
+"format": "terminal"
+},
+{
+"id": "u2-12",
+"group": "unit2",
+"title": "Fork bomb ransom note",
+"alt": "Ransom note in cut-out magazine letters: while(1) fork(); we have your process table",
+"src": "memes/unit2/u2-12.webp",
+"w": 1080,
+"h": 1080,
+"format": "ransom"
+},
+{
+"id": "u2-13",
+"group": "unit2",
+"title": "Orphans adopted by PID 1",
+"alt": "Newspaper front page: parent process exits, three orphans adopted by PID 1, with a photo of Trideep pointing on stage",
+"src": "memes/unit2/u2-13.webp",
+"w": 1080,
+"h": 1350,
+"format": "headline"
+},
+{
+"id": "u2-14",
+"group": "unit2",
+"title": "You can't kill a zombie",
+"alt": "Terminal: kill -9 does not remove a zombie process; killing its parent lets init adopt it and reap it",
+"src": "memes/unit2/u2-14.webp",
+"w": 1080,
+"h": 1080,
+"format": "terminal"
+},
+{
+"id": "u2-15",
+"group": "unit2",
+"title": "Many-to-one vs one-to-one",
+"alt": "Two rows: Trideep rejects the many-to-one thread model where one blocking call blocks everyone, and approves one-to-one where siblings keep running",
+"src": "memes/unit2/u2-15.webp",
+"w": 1080,
+"h": 1080,
+"format": "duo"
+},
+{
+"id": "u2-16",
+"group": "unit2",
+"title": "Galaxy brain: 1000 users",
+"alt": "Four levels from dumb to enlightened ways to serve 1000 users: one by one, a process per user, a thread per user, a thread pool",
+"src": "memes/unit2/u2-16.webp",
+"w": 1080,
+"h": 1080,
+"format": "brain"
+},
+{
+"id": "u2-17",
+"group": "unit2",
+"title": "Admission granted",
+"alt": "Hand-drawn scroll: admission letter from the long-term scheduler moving a process from New to Ready",
+"src": "memes/unit2/u2-17.webp",
+"w": 1080,
+"h": 1080,
+"format": "scroll"
+},
+{
+"id": "u2-18",
+"group": "unit2",
+"title": "How often schedulers wake up",
+"alt": "Hand-drawn bar chart: the long-term scheduler runs rarely, the medium-term sometimes, the short-term scheduler all the time",
+"src": "memes/unit2/u2-18.webp",
+"w": 1080,
+"h": 1080,
+"format": "chart"
+},
+{
+"id": "u2-19",
+"group": "unit2",
+"title": "Response vs turnaround",
+"alt": "Trideep with open hands on stage; response time is how fast he says great question, turnaround time is when he actually answers it",
+"src": "memes/unit2/u2-19.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "u2-20",
+"group": "unit2",
+"title": "Scheduling criteria at the canteen",
+"alt": "Handwritten notebook page explaining CPU utilization, throughput, turnaround, waiting and response time with a canteen",
+"src": "memes/unit2/u2-20.webp",
+"w": 1080,
+"h": 1080,
+"format": "notebook"
+},
+{
+"id": "u2-21",
+"group": "unit2",
+"title": "Wanted: Shortest Remaining",
+"alt": "Wanted poster with Trideep's face: wanted for preempting a long job with 2 ms left because a 1 ms job arrived (SRTF)",
+"src": "memes/unit2/u2-21.webp",
+"w": 1080,
+"h": 1350,
+"format": "wanted"
+},
+{
+"id": "u2-22",
+"group": "unit2",
+"title": "Predicting the future",
+"alt": "A Claude-Code-style terminal predicts the next CPU burst with exponential averaging, with Trideep as a sticker",
+"src": "memes/unit2/u2-22.webp",
+"w": 1080,
+"h": 1080,
+"format": "spinner"
+},
+{
+"id": "u2-23",
+"group": "unit2",
+"title": "After 32 hours of aging",
+"alt": "Cutout sticker of Trideep raising his hand high: a low-priority process after aging, which arrived at priority 127 and reached 0",
+"src": "memes/unit2/u2-23.webp",
+"w": 1080,
+"h": 1080,
+"format": "sticker"
+},
+{
+"id": "u2-24",
+"group": "unit2",
+"title": "Galaxy brain: time quantum",
+"alt": "Four levels from dumb to enlightened choices of the round robin time quantum",
+"src": "memes/unit2/u2-24.webp",
+"w": 1080,
+"h": 1080,
+"format": "brain"
+},
+{
+"id": "u2-25",
+"group": "unit2",
+"title": "Card: Round Robin",
+"alt": "Collectible card for the Round Robin scheduler with moves Time Slice and Timer Interrupt, weakness q too small",
+"src": "memes/unit2/u2-25.webp",
+"w": 1080,
+"h": 1350,
+"format": "card"
+},
+{
+"id": "u2-26",
+"group": "unit2",
+"title": "Multilevel queue tier list",
+"alt": "Tier list showing multilevel queue scheduling: system processes on top, interactive, batch, and student jobs that run only when every queue above is empty",
+"src": "memes/unit2/u2-26.webp",
+"w": 1080,
+"h": 1080,
+"format": "tierlist"
+},
+{
+"id": "u2-27",
+"group": "unit2",
+"title": "CPU-bound process starter pack",
+"alt": "Starter pack for a CPU-bound process: long bursts, ignores I/O, one core at 100%, hates the timer, demoted in MLFQ, causes the convoy effect",
+"src": "memes/unit2/u2-27.webp",
+"w": 1080,
+"h": 1080,
+"format": "starter"
+},
+{
+"id": "u2-28",
+"group": "unit2",
+"title": "attention.exe was preempted",
+"alt": "A retro error box over Trideep's stage photo: attention.exe was preempted because its time quantum of 8 minutes expired",
+"src": "memes/unit2/u2-28.webp",
+"w": 1080,
+"h": 1080,
+"format": "dialog"
+},
+{
+"id": "u2-29",
+"group": "unit2",
+"title": "Load balancer, Monday",
+"alt": "Retro dialog box: CPU 0 has 14 processes and CPU 3 has none; options push migration, pull migration or leave it for processor affinity",
+"src": "memes/unit2/u2-29.webp",
+"w": 1080,
+"h": 1080,
+"format": "dialog"
+},
+{
+"id": "u2-30",
+"group": "unit2",
+"title": "EDF vs rate monotonic",
+"alt": "Class chat: students choose between earliest deadline first and rate monotonic for their lab record, quiz and assignment",
+"src": "memes/unit2/u2-30.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "u2-31",
+"group": "unit2",
+"title": "The process iceberg",
+"alt": "Iceberg chart of process topics from the easy ones at the surface to zombies, orphans and PID 0 at the bottom",
+"src": "memes/unit2/u2-31.webp",
+"w": 1080,
+"h": 1350,
+"format": "iceberg"
+},
+{
+"id": "u2-32",
+"group": "unit2",
+"title": "Program vs process",
+"alt": "Inspirational quote with Trideep on stage: a program is a recipe, a process is me cooking it at 2 am with a program counter and a stack of plates",
+"src": "memes/unit2/u2-32.webp",
+"w": 1080,
+"h": 1080,
+"format": "quote"
+},
+{
+"id": "u3-01",
+"group": "unit3",
+"title": "Is this atomic?",
+"alt": "Trideep on stage points at a label that says count++ and asks: is this atomic? A note answers: no, it is load, add, store",
+"src": "memes/unit3/u3-01.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "u3-02",
+"group": "unit3",
+"title": "Same code, new answer",
+"alt": "A terminal where a two-thread counter program prints a different wrong total every time it runs",
+"src": "memes/unit3/u3-02.webp",
+"w": 1080,
+"h": 1080,
+"format": "terminal"
+},
+{
+"id": "u3-03",
+"group": "unit3",
+"title": "Where did ₹100 go?",
+"alt": "Group chat where two students add money to a shared fund at the same time and one deposit is lost, a race condition",
+"src": "memes/unit3/u3-03.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "u3-04",
+"group": "unit3",
+"title": "count++ as the CPU sees it",
+"alt": "Typography poster: count++ is load, add, then a context switch sneaks in, then store",
+"src": "memes/unit3/u3-04.webp",
+"w": 1080,
+"h": 1080,
+"format": "big"
+},
+{
+"id": "u3-05",
+"group": "unit3",
+"title": "Critical section tier list",
+"alt": "Tier list of ways to protect a critical section, from semaphores at the top to a plain lock variable at the bottom",
+"src": "memes/unit3/u3-05.webp",
+"w": 1080,
+"h": 1080,
+"format": "tierlist"
+},
+{
+"id": "u3-06",
+"group": "unit3",
+"title": "Galaxy brain: entering the CS",
+"alt": "Four levels of ways to enter a critical section, from a plain lock variable to a semaphore that sleeps",
+"src": "memes/unit3/u3-06.webp",
+"w": 1080,
+"h": 1080,
+"format": "brain"
+},
+{
+"id": "u3-07",
+"group": "unit3",
+"title": "Who may disable interrupts",
+"alt": "Two rows with Trideep: rejecting user programs that disable interrupts, approving the kernel doing it for a few instructions",
+"src": "memes/unit3/u3-07.webp",
+"w": 1080,
+"h": 1080,
+"format": "duo"
+},
+{
+"id": "u3-08",
+"group": "unit3",
+"title": "Presenting: Peterson",
+"alt": "Trideep presenting a slide on Peterson's solution: flag says I want in, turn says you go first",
+"src": "memes/unit3/u3-08.webp",
+"w": 1200,
+"h": 900,
+"format": "slide"
+},
+{
+"id": "u3-09",
+"group": "unit3",
+"title": "Semaphore card",
+"alt": "Collectible card for Trideep as a counting semaphore with moves wait and signal",
+"src": "memes/unit3/u3-09.webp",
+"w": 1080,
+"h": 1350,
+"format": "card"
+},
+{
+"id": "u3-10",
+"group": "unit3",
+"title": "Bounded buffer receipt",
+"alt": "Receipt for one producer insert into a bounded buffer: wait empty, wait mutex, insert, signal mutex, signal full",
+"src": "memes/unit3/u3-10.webp",
+"w": 1080,
+"h": 1080,
+"format": "receipt"
+},
+{
+"id": "u3-11",
+"group": "unit3",
+"title": "Producer: buffer full",
+"alt": "Retro error box: the buffer is full, the producer will sleep until a consumer signals empty",
+"src": "memes/unit3/u3-11.webp",
+"w": 1080,
+"h": 1080,
+"format": "dialog"
+},
+{
+"id": "u3-12",
+"group": "unit3",
+"title": "Nutrition facts: semaphore",
+"alt": "Nutrition facts label for a semaphore: one integer and one queue, zero busy waiting",
+"src": "memes/unit3/u3-12.webp",
+"w": 1080,
+"h": 1080,
+"format": "label"
+},
+{
+"id": "u3-13",
+"group": "unit3",
+"title": "I am the monitor",
+"alt": "Cutout sticker of Trideep at the lectern; caption: only one process inside the monitor at a time, the rest wait on a condition",
+"src": "memes/unit3/u3-13.webp",
+"w": 1080,
+"h": 1080,
+"format": "sticker"
+},
+{
+"id": "u3-14",
+"group": "unit3",
+"title": "Leadership lessons from philosophers",
+"alt": "Social post by Trideep: five leadership lessons from the dining philosophers, all of them real deadlock fixes",
+"src": "memes/unit3/u3-14.webp",
+"w": 1080,
+"h": 1080,
+"format": "post"
+},
+{
+"id": "u3-15",
+"group": "unit3",
+"title": "Wanted: the endless reader",
+"alt": "Wanted poster with Trideep's face: wanted for starving every writer by reading forever",
+"src": "memes/unit3/u3-15.webp",
+"w": 1080,
+"h": 1350,
+"format": "wanted"
+},
+{
+"id": "u3-16",
+"group": "unit3",
+"title": "The unit 3 iceberg",
+"alt": "Iceberg chart of synchronization topics from race conditions on top to spurious wakeups at the bottom",
+"src": "memes/unit3/u3-16.webp",
+"w": 1080,
+"h": 1350,
+"format": "iceberg"
+},
+{
+"id": "u3-17",
+"group": "unit3",
+"title": "CPU used while waiting",
+"alt": "Hand-drawn bar chart: a spinlock and a student refreshing the results page both burn CPU while waiting; a blocked semaphore uses almost none",
+"src": "memes/unit3/u3-17.webp",
+"w": 1080,
+"h": 1080,
+"format": "chart"
+},
+{
+"id": "u3-18",
+"group": "unit3",
+"title": "The sleeping barber's day",
+"alt": "Handwritten notebook page about the sleeping barber: he sleeps when no customers, a customer wakes him, a full shop sends people away",
+"src": "memes/unit3/u3-18.webp",
+"w": 1080,
+"h": 1080,
+"format": "notebook"
+},
+{
+"id": "u3-19",
+"group": "unit3",
+"title": "The three commandments",
+"alt": "Hand-drawn scroll listing the three rules of the critical section: mutual exclusion, progress, bounded waiting",
+"src": "memes/unit3/u3-19.webp",
+"w": 1080,
+"h": 1080,
+"format": "scroll"
+},
+{
+"id": "u3-20",
+"group": "unit3",
+"title": "The Kernel Times: philosophers",
+"alt": "Newspaper front page: five philosophers starve at a table full of spaghetti, each holding one fork",
+"src": "memes/unit3/u3-20.webp",
+"w": 1080,
+"h": 1350,
+"format": "headline"
+},
+{
+"id": "u3-21",
+"group": "unit3",
+"title": "Critical Section: the movie",
+"alt": "Movie poster with Trideep at the lectern, titled Critical Section, rated A for atomic",
+"src": "memes/unit3/u3-21.webp",
+"w": 1080,
+"h": 1350,
+"format": "poster"
+},
+{
+"id": "u3-22",
+"group": "unit3",
+"title": "Consumer, blocked",
+"alt": "Claude-Code style terminal: the consumer calls wait on full while the buffer is empty and the spinner says Blocking",
+"src": "memes/unit3/u3-22.webp",
+"w": 1080,
+"h": 1080,
+"format": "spinner"
+},
+{
+"id": "u3-23",
+"group": "unit3",
+"title": "Message passing starter pack",
+"alt": "Starter pack for message passing: mailbox, send, blocking receive, non-blocking receive, a bounded queue, works across machines",
+"src": "memes/unit3/u3-23.webp",
+"w": 1080,
+"h": 1080,
+"format": "starter"
+},
+{
+"id": "u3-24",
+"group": "unit3",
+"title": "Wise words: while, not if",
+"alt": "Inspirational quote with Trideep: use while, not if, because the condition may be false again when you wake up",
+"src": "memes/unit3/u3-24.webp",
+"w": 1080,
+"h": 1080,
+"format": "quote"
+},
+{
+"id": "u3-25",
+"group": "unit3",
+"title": "The message nobody received",
+"alt": "Trideep shrugging on stage; caption: why did my process miss the message? it used a non-blocking receive and left before you sent it",
+"src": "memes/unit3/u3-25.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "u3-26",
+"group": "unit3",
+"title": "Test and set, in one breath",
+"alt": "Typography poster: test-and-set checks and sets in one instruction because a context switch fits between two",
+"src": "memes/unit3/u3-26.webp",
+"w": 1080,
+"h": 1080,
+"format": "big"
+},
+{
+"id": "u3-27",
+"group": "unit3",
+"title": "Event counters at the canteen",
+"alt": "Terminal that explains event counters with a canteen token display: read, await until the counter reaches your token, advance",
+"src": "memes/unit3/u3-27.webp",
+"w": 1080,
+"h": 1080,
+"format": "terminal"
+},
+{
+"id": "u3-28",
+"group": "unit3",
+"title": "Writer starvation",
+"alt": "Group chat where a writer waits for days to edit the notice board because new readers keep arriving: writer starvation",
+"src": "memes/unit3/u3-28.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "u4-01",
+"group": "unit4",
+"title": "Is this a deadlock?",
+"alt": "Trideep at the lectern points at a cycle in a resource-allocation graph and asks if it is a deadlock; a note says only if each resource has one instance",
+"src": "memes/unit4/u4-01.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "u4-02",
+"group": "unit4",
+"title": "The ostrich algorithm",
+"alt": "Trideep shrugs at the lectern; caption: how most desktop operating systems handle deadlocks, labelled the ostrich algorithm",
+"src": "memes/unit4/u4-02.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "u4-03",
+"group": "unit4",
+"title": "Circular Wait: the movie",
+"alt": "Movie poster with Trideep at the lectern titled Circular Wait, starring the four Coffman conditions",
+"src": "memes/unit4/u4-03.webp",
+"w": 1080,
+"h": 1350,
+"format": "poster"
+},
+{
+"id": "u4-04",
+"group": "unit4",
+"title": "Wanted: hold and wait",
+"alt": "Wanted poster with Trideep's face, wanted for holding the projector remote while waiting for the HDMI cable",
+"src": "memes/unit4/u4-04.webp",
+"w": 1080,
+"h": 1350,
+"format": "wanted"
+},
+{
+"id": "u4-05",
+"group": "unit4",
+"title": "Announcing: a beautiful cycle",
+"alt": "Social post by Trideep: excited to share he has held the printer for six hours while waiting for the scanner, and P2 holds the scanner waiting for the printer",
+"src": "memes/unit4/u4-05.webp",
+"w": 1080,
+"h": 1080,
+"format": "post"
+},
+{
+"id": "u4-06",
+"group": "unit4",
+"title": "Presenting: Banker's algorithm",
+"alt": "Trideep presents a slide on Banker's algorithm with his hand raised to show the loan limit",
+"src": "memes/unit4/u4-06.webp",
+"w": 1200,
+"h": 900,
+"format": "slide"
+},
+{
+"id": "u4-07",
+"group": "unit4",
+"title": "Lock ordering",
+"alt": "Two rows: serious Trideep rejects taking locks in any order, happy Trideep approves numbering resources and requesting in increasing order",
+"src": "memes/unit4/u4-07.webp",
+"w": 1080,
+"h": 1080,
+"format": "duo"
+},
+{
+"id": "u4-08",
+"group": "unit4",
+"title": "Card: The Banker",
+"alt": "Collectible card for Trideep as the Banker, with moves Safety Check and Request Denied",
+"src": "memes/unit4/u4-08.webp",
+"w": 1080,
+"h": 1350,
+"format": "card"
+},
+{
+"id": "u4-09",
+"group": "unit4",
+"title": "Waiting… forever",
+"alt": "A terminal in the style of Claude Code: P1 took mutex A, then waits for mutex B held by P2, and the spinner says Waiting forever",
+"src": "memes/unit4/u4-09.webp",
+"w": 1080,
+"h": 1080,
+"format": "spinner"
+},
+{
+"id": "u4-10",
+"group": "unit4",
+"title": "My Max claim",
+"alt": "Cutout sticker of Trideep with his hand raised flat; caption: Banker's algorithm says declare your max need up front, me: about this much",
+"src": "memes/unit4/u4-10.webp",
+"w": 1080,
+"h": 1080,
+"format": "sticker"
+},
+{
+"id": "u4-11",
+"group": "unit4",
+"title": "The Daily Deadlock",
+"alt": "Newspaper front page: four processes wait in a perfect circle, nobody has moved since Tuesday",
+"src": "memes/unit4/u4-11.webp",
+"w": 1080,
+"h": 1350,
+"format": "headline"
+},
+{
+"id": "u4-12",
+"group": "unit4",
+"title": "Banker's: request denied",
+"alt": "Retro dialog box: your request for one printer was denied because granting it would leave the system in an unsafe state",
+"src": "memes/unit4/u4-12.webp",
+"w": 1080,
+"h": 1080,
+"format": "dialog"
+},
+{
+"id": "u4-13",
+"group": "unit4",
+"title": "The group project deadlock",
+"alt": "Group chat where three students each wait for another's part of the project, and Trideep points out the circular wait",
+"src": "memes/unit4/u4-13.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "u4-14",
+"group": "unit4",
+"title": "Deadlock strategies tier list",
+"alt": "Tier list of deadlock handling strategies with the ostrich algorithm in S tier because real operating systems use it",
+"src": "memes/unit4/u4-14.webp",
+"w": 1080,
+"h": 1080,
+"format": "tierlist"
+},
+{
+"id": "u4-15",
+"group": "unit4",
+"title": "The deadlock iceberg",
+"alt": "Iceberg chart of deadlock topics from doorway jokes at the top to the ostrich algorithm running your laptop at the bottom",
+"src": "memes/unit4/u4-15.webp",
+"w": 1080,
+"h": 1350,
+"format": "iceberg"
+},
+{
+"id": "u4-16",
+"group": "unit4",
+"title": "Galaxy brain: the doorway",
+"alt": "Four levels of getting through a doorway: deadlock, livelock, random back-off, and lower PID goes first",
+"src": "memes/unit4/u4-16.webp",
+"w": 1080,
+"h": 1080,
+"format": "brain"
+},
+{
+"id": "u4-17",
+"group": "unit4",
+"title": "Deadlock vs livelock",
+"alt": "Hand-drawn bar chart: in a deadlock CPU use and work done are both near zero; in a livelock CPU use is high but work done is still zero",
+"src": "memes/unit4/u4-17.webp",
+"w": 1080,
+"h": 1080,
+"format": "chart"
+},
+{
+"id": "u4-18",
+"group": "unit4",
+"title": "Banker's, live",
+"alt": "Terminal running a Banker's algorithm program: P1's request is granted with a safe sequence, P4's request is larger than Available and must wait",
+"src": "memes/unit4/u4-18.webp",
+"w": 1080,
+"h": 1080,
+"format": "terminal"
+},
+{
+"id": "u4-19",
+"group": "unit4",
+"title": "Recovery invoice",
+"alt": "Receipt from a deadlock recovery and towing company listing abort a process, rollback and starvation",
+"src": "memes/unit4/u4-19.webp",
+"w": 1080,
+"h": 1080,
+"format": "receipt"
+},
+{
+"id": "u4-20",
+"group": "unit4",
+"title": "Nutrition facts: one deadlock",
+"alt": "Nutrition facts label for one deadlock: four ingredients at 100 percent and zero progress",
+"src": "memes/unit4/u4-20.webp",
+"w": 1080,
+"h": 1080,
+"format": "label"
+},
+{
+"id": "u4-21",
+"group": "unit4",
+"title": "Need = Max − Allocation",
+"alt": "Handwritten notebook page computing the Need matrix of the textbook Banker's example, with Available 3 3 2 highlighted",
+"src": "memes/unit4/u4-21.webp",
+"w": 1080,
+"h": 1080,
+"format": "notebook"
+},
+{
+"id": "u4-22",
+"group": "unit4",
+"title": "The Resource Ordering Act",
+"alt": "Hand-drawn scroll: a royal decree that every resource gets a number and must be requested in increasing order, so circular wait is banished",
+"src": "memes/unit4/u4-22.webp",
+"w": 1080,
+"h": 1080,
+"format": "scroll"
+},
+{
+"id": "u4-23",
+"group": "unit4",
+"title": "Unsafe is not deadlock",
+"alt": "Big typography poster: an unsafe state is not a deadlock",
+"src": "memes/unit4/u4-23.webp",
+"w": 1080,
+"h": 1080,
+"format": "big"
+},
+{
+"id": "u4-24",
+"group": "unit4",
+"title": "Deadlock starter pack",
+"alt": "Starter pack of a deadlock: a lock, a raised hand, a no-snatching sign, a circle arrow, cars at a four-way stop and a doorway",
+"src": "memes/unit4/u4-24.webp",
+"w": 1080,
+"h": 1080,
+"format": "starter"
+},
+{
+"id": "u4-25",
+"group": "unit4",
+"title": "If you can't see it",
+"alt": "Big handwritten poster: if you can't see the deadlock, the deadlock can't see you, explaining the ostrich algorithm",
+"src": "memes/unit4/u4-25.webp",
+"w": 1080,
+"h": 1080,
+"format": "big"
+},
+{
+"id": "u4-26",
+"group": "unit4",
+"title": "Livelock, politely",
+"alt": "Retro dialog box titled doorway.exe saying after you, no after you, with buttons after you and no after you",
+"src": "memes/unit4/u4-26.webp",
+"w": 1080,
+"h": 1080,
+"format": "dialog"
+},
+{
+"id": "u4-27",
+"group": "unit4",
+"title": "Hold nothing",
+"alt": "Inspirational quote with Trideep: hold nothing while you wait and you will never be deadlocked",
+"src": "memes/unit4/u4-27.webp",
+"w": 1080,
+"h": 1080,
+"format": "quote"
+},
+{
+"id": "u4-28",
+"group": "unit4",
+"title": "Wait-for graph, found it",
+"alt": "Terminal runs a deadlock detector: it finds the cycle P1 to P2 to P4 to P1 in the wait-for graph, kills P4 and warns about starvation",
+"src": "memes/unit4/u4-28.webp",
+"w": 1080,
+"h": 1080,
+"format": "terminal"
+},
+{
+"id": "u5-01",
+"group": "unit5",
+"title": "The limit register",
+"alt": "Trideep holds his hand up flat at the lectern; caption: a process asks to read address 5000, the limit register says you may go this high and no higher",
+"src": "memes/unit5/u5-01.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "u5-02",
+"group": "unit5",
+"title": "Is this a page fault?",
+"alt": "Trideep points at a label that says TLB miss and asks if this is a page fault; a note says no, the page is in RAM, just walk the page table",
+"src": "memes/unit5/u5-02.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "u5-03",
+"group": "unit5",
+"title": "Every process lives at address 0",
+"alt": "A terminal spinner shows the MMU quietly adding the base register to every logical address while the process believes it is at address zero",
+"src": "memes/unit5/u5-03.webp",
+"w": 1080,
+"h": 1080,
+"format": "spinner"
+},
+{
+"id": "u5-04",
+"group": "unit5",
+"title": "Belady bought more RAM",
+"alt": "Trideep presents a slide on Belady's anomaly and raises his hand to show how high the page faults went after he added a frame",
+"src": "memes/unit5/u5-04.webp",
+"w": 1200,
+"h": 900,
+"format": "slide"
+},
+{
+"id": "u5-05",
+"group": "unit5",
+"title": "One more process, sir",
+"alt": "Trideep presents a slide on thrashing and holds his hand at the height where CPU use peaks before it collapses",
+"src": "memes/unit5/u5-05.webp",
+"w": 1200,
+"h": 900,
+"format": "slide"
+},
+{
+"id": "u5-06",
+"group": "unit5",
+"title": "PAGE FAULT: the movie",
+"alt": "Horror movie poster with Trideep at the lectern, titled Page Fault, tagline: in RAM, no one can hear you swap",
+"src": "memes/unit5/u5-06.webp",
+"w": 1080,
+"h": 1350,
+"format": "poster"
+},
+{
+"id": "u5-07",
+"group": "unit5",
+"title": "Evicted by LRU",
+"alt": "Social post by Trideep: thrilled to share I have been swapped out to disk because LRU said I was the least recently used page",
+"src": "memes/unit5/u5-07.webp",
+"w": 1080,
+"h": 1080,
+"format": "post"
+},
+{
+"id": "u5-08",
+"group": "unit5",
+"title": "Wanted: external fragmentation",
+"alt": "Wanted poster with Trideep's face, wanted for leaving forty small holes in memory so a 10 KB process could not fit",
+"src": "memes/unit5/u5-08.webp",
+"w": 1080,
+"h": 1350,
+"format": "wanted"
+},
+{
+"id": "u5-09",
+"group": "unit5",
+"title": "Compaction vs paging",
+"alt": "Two rows: Trideep rejects compaction, which moves every process, and approves paging, which never needs contiguous memory",
+"src": "memes/unit5/u5-09.webp",
+"w": 1080,
+"h": 1080,
+"format": "duo"
+},
+{
+"id": "u5-10",
+"group": "unit5",
+"title": "Stack meets heap",
+"alt": "Cutout sticker of Trideep raising his hand flat; caption: the heap grows up, the stack grows down, they meet this high and it is called a crash",
+"src": "memes/unit5/u5-10.webp",
+"w": 1080,
+"h": 1080,
+"format": "sticker"
+},
+{
+"id": "u5-11",
+"group": "unit5",
+"title": "Card: Page Fault Handler",
+"alt": "Collectible card for the page fault handler, with Trideep as the art and moves Swap In and Restart Instruction",
+"src": "memes/unit5/u5-11.webp",
+"w": 1080,
+"h": 1350,
+"format": "card"
+},
+{
+"id": "u5-12",
+"group": "unit5",
+"title": "Locality of reference",
+"alt": "Inspirational quote with Trideep: the code you ran a moment ago is the code you will run again, same with my mistakes",
+"src": "memes/unit5/u5-12.webp",
+"w": 1080,
+"h": 1080,
+"format": "quote"
+},
+{
+"id": "u5-13",
+"group": "unit5",
+"title": "The Daily Fault",
+"alt": "Newspaper front page: process restarted after page fault says it did not notice a thing",
+"src": "memes/unit5/u5-13.webp",
+"w": 1080,
+"h": 1350,
+"format": "headline"
+},
+{
+"id": "u5-14",
+"group": "unit5",
+"title": "Swapping in…",
+"alt": "A Claude-Code-style terminal checks the TLB, finds a miss, finds valid bit 0, and spins with the word Swapping in while it waits 8 ms for the disk",
+"src": "memes/unit5/u5-14.webp",
+"w": 1080,
+"h": 1080,
+"format": "spinner"
+},
+{
+"id": "u5-15",
+"group": "unit5",
+"title": "Shared page, read-only",
+"alt": "Retro error box: a process tried to write to a read-only shared code page used by 40 other processes",
+"src": "memes/unit5/u5-15.webp",
+"w": 1080,
+"h": 1080,
+"format": "dialog"
+},
+{
+"id": "u5-16",
+"group": "unit5",
+"title": "Canteen fragmentation",
+"alt": "Class group chat where friends cannot sit together because the free seats are spread out, and Trideep names it external fragmentation, compaction and paging",
+"src": "memes/unit5/u5-16.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "u5-17",
+"group": "unit5",
+"title": "Page replacement tier list",
+"alt": "Tier list of page replacement algorithms from Optimal at the top to FIFO at the bottom",
+"src": "memes/unit5/u5-17.webp",
+"w": 1080,
+"h": 1080,
+"format": "tierlist"
+},
+{
+"id": "u5-18",
+"group": "unit5",
+"title": "The paging iceberg",
+"alt": "Iceberg chart of paging facts from easy ones on top to cursed ones at the bottom",
+"src": "memes/unit5/u5-18.webp",
+"w": 1080,
+"h": 1350,
+"format": "iceberg"
+},
+{
+"id": "u5-19",
+"group": "unit5",
+"title": "Galaxy brain: finding a hole",
+"alt": "Four levels from simple to enlightened ways to place a process in memory: first fit, best fit, worst fit, paging",
+"src": "memes/unit5/u5-19.webp",
+"w": 1080,
+"h": 1080,
+"format": "brain"
+},
+{
+"id": "u5-20",
+"group": "unit5",
+"title": "Thrashing curve",
+"alt": "Hand-drawn chart of CPU use against number of processes, rising then falling off a cliff labelled thrashing",
+"src": "memes/unit5/u5-20.webp",
+"w": 1080,
+"h": 1080,
+"format": "chart"
+},
+{
+"id": "u5-21",
+"group": "unit5",
+"title": "Is the TLB worth it?",
+"alt": "Handwritten notebook page: with a 5 ns TLB, 50 ns memory and 90 percent hit ratio, the effective access time is 60 ns instead of 100 ns",
+"src": "memes/unit5/u5-21.webp",
+"w": 1080,
+"h": 1080,
+"format": "notebook"
+},
+{
+"id": "u5-22",
+"group": "unit5",
+"title": "I bought more RAM",
+"alt": "Terminal running FIFO with 3 and then 4 frames: more frames give more page faults; LRU with 4 frames gives 8",
+"src": "memes/unit5/u5-22.webp",
+"w": 1080,
+"h": 1080,
+"format": "terminal"
+},
+{
+"id": "u5-23",
+"group": "unit5",
+"title": "Internal fragmentation, itemised",
+"alt": "Receipt for a 10 KB process in 4 KB pages: 3 pages, 12 KB given, 2 KB wasted in the last page",
+"src": "memes/unit5/u5-23.webp",
+"w": 1080,
+"h": 1080,
+"format": "receipt"
+},
+{
+"id": "u5-24",
+"group": "unit5",
+"title": "Nutrition facts: one PTE",
+"alt": "Nutrition facts label for one page table entry: frame number, valid bit, protection bits, reference bit, dirty bit, and no page number",
+"src": "memes/unit5/u5-24.webp",
+"w": 1080,
+"h": 1080,
+"format": "label"
+},
+{
+"id": "u5-25",
+"group": "unit5",
+"title": "Royal decree of OPT",
+"alt": "Hand-drawn scroll: the decree of the Optimal algorithm, evict the page not used for the longest time in the future, requires a time machine",
+"src": "memes/unit5/u5-25.webp",
+"w": 1080,
+"h": 1080,
+"format": "scroll"
+},
+{
+"id": "u5-26",
+"group": "unit5",
+"title": "The dirty bit",
+"alt": "Big typography: clean page, just drop it; dirty page, write it back first",
+"src": "memes/unit5/u5-26.webp",
+"w": 1080,
+"h": 1080,
+"format": "big"
+},
+{
+"id": "u5-27",
+"group": "unit5",
+"title": "Thrashing starter pack",
+"alt": "Starter pack for thrashing: disk light always on, CPU at 3 percent, page in page out, the OS adding more processes",
+"src": "memes/unit5/u5-27.webp",
+"w": 1080,
+"h": 1080,
+"format": "starter"
+},
+{
+"id": "u5-28",
+"group": "unit5",
+"title": "Second chance",
+"alt": "Big typography in hand lettering: FIFO said goodbye, the reference bit said one more chance",
+"src": "memes/unit5/u5-28.webp",
+"w": 1080,
+"h": 1080,
+"format": "big"
+},
+{
+"id": "u5-29",
+"group": "unit5",
+"title": "NRU: the roommate classes",
+"alt": "Notebook page listing the four NRU classes by reference and modify bit as roommates, from easy to evict to untouchable",
+"src": "memes/unit5/u5-29.webp",
+"w": 1080,
+"h": 1080,
+"format": "notebook"
+},
+{
+"id": "u5-30",
+"group": "unit5",
+"title": "Demand paging for exams",
+"alt": "Group chat where a student studies only when a question needs a topic, Trideep calls it demand paging, and the student page-faults in the exam",
+"src": "memes/unit5/u5-30.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "u6-01",
+"group": "unit6",
+"title": "Is this a program?",
+"alt": "Trideep at the lectern points at a file renamed from notes.txt to notes.exe and asks: is this a program now? A file extension is only part of the name.",
+"src": "memes/unit6/u6-01.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "u6-02",
+"group": "unit6",
+"title": "Roll call access methods",
+"alt": "Trideep with open hands explains: roll call is sequential access, calling roll number 37 directly is direct access.",
+"src": "memes/unit6/u6-02.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "u6-03",
+"group": "unit6",
+"title": "Wanted: Shortest Seek",
+"alt": "Wanted poster with Trideep's face: Shortest Seek Trideep, wanted for serving the closest request and letting cylinder 199 starve.",
+"src": "memes/unit6/u6-03.webp",
+"w": 1080,
+"h": 1350,
+"format": "wanted"
+},
+{
+"id": "u6-04",
+"group": "unit6",
+"title": "SCAN vs LOOK: the hostel lift",
+"alt": "Two rows: serious Trideep rejects SCAN, a lift that goes to the top floor when nobody pressed it; happy Trideep approves LOOK, which turns at the last request.",
+"src": "memes/unit6/u6-04.webp",
+"w": 1080,
+"h": 1080,
+"format": "duo"
+},
+{
+"id": "u6-05",
+"group": "unit6",
+"title": "Finding final.pdf",
+"alt": "Hand-drawn bar chart: time to find final.pdf in a folder of 10,000 files. Linear list is slow, hash table is fast, me searching Downloads is slowest.",
+"src": "memes/unit6/u6-05.webp",
+"w": 1080,
+"h": 1080,
+"format": "chart"
+},
+{
+"id": "u6-06",
+"group": "unit6",
+"title": "Presenting: interrupts",
+"alt": "Trideep presents a slide on interrupt handling with his hand raised; the note says a raised hand is an interrupt, but he still finishes his sentence first.",
+"src": "memes/unit6/u6-06.webp",
+"w": 1200,
+"h": 900,
+"format": "slide"
+},
+{
+"id": "u6-07",
+"group": "unit6",
+"title": "DMA: waiting for one interrupt",
+"alt": "A Claude-Code-style terminal: copy a 4 GB file to RAM; the DMA controller copies it while the CPU runs other processes and waits for one interrupt.",
+"src": "memes/unit6/u6-07.webp",
+"w": 1080,
+"h": 1080,
+"format": "spinner"
+},
+{
+"id": "u6-08",
+"group": "unit6",
+"title": "I am now a file",
+"alt": "Social post by Trideep: big news, I am now a file at /dev/trideep; you can read and write me with the same calls as a disk, which is device-independent I/O.",
+"src": "memes/unit6/u6-08.webp",
+"w": 1080,
+"h": 1080,
+"format": "post"
+},
+{
+"id": "u6-09",
+"group": "unit6",
+"title": "I am block 0",
+"alt": "Zine collage of Trideep on stage titled I am block 0, with notes: a tiny bootstrap program in the boot block loads the kernel, then leaves.",
+"src": "memes/unit6/u6-09.webp",
+"w": 1080,
+"h": 1080,
+"format": "zine"
+},
+{
+"id": "u6-10",
+"group": "unit6",
+"title": "Double Buffer: the movie",
+"alt": "Movie poster with Trideep on stage titled Double Buffer: while one buffer fills, the other empties.",
+"src": "memes/unit6/u6-10.webp",
+"w": 1080,
+"h": 1350,
+"format": "poster"
+},
+{
+"id": "u6-11",
+"group": "unit6",
+"title": "Inode card",
+"alt": "Collectible card for The Inode with Trideep's photo: moves 12 direct pointers and triple indirect; it knows everything about a file except its name.",
+"src": "memes/unit6/u6-11.webp",
+"w": 1080,
+"h": 1350,
+"format": "card"
+},
+{
+"id": "u6-12",
+"group": "unit6",
+"title": "The Block Times",
+"alt": "Newspaper front page: file reaches block 50 after reading 49 others, about linked allocation and the FAT.",
+"src": "memes/unit6/u6-12.webp",
+"w": 1080,
+"h": 1350,
+"format": "headline"
+},
+{
+"id": "u6-13",
+"group": "unit6",
+"title": "I need 6 blocks in a row",
+"alt": "Cutout sticker of Trideep with his hand raised: contiguous allocation needs 6 blocks in a row, the disk has 40 free blocks but none together, which is external fragmentation.",
+"src": "memes/unit6/u6-13.webp",
+"w": 1080,
+"h": 1080,
+"format": "sticker"
+},
+{
+"id": "u6-14",
+"group": "unit6",
+"title": "I/O starter pack",
+"alt": "Starter pack of the I/O subsystem: keyboard, disk, printer with a spooler, interrupt bell, DMA delivery truck and device driver.",
+"src": "memes/unit6/u6-14.webp",
+"w": 1080,
+"h": 1080,
+"format": "starter"
+},
+{
+"id": "u6-15",
+"group": "unit6",
+"title": "Reached?",
+"alt": "Family chat where Mom asks reached? again and again; a note explains this is polling, and telling her once when you arrive is an interrupt.",
+"src": "memes/unit6/u6-15.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "u6-16",
+"group": "unit6",
+"title": "The lab printer queue",
+"alt": "Class chat: someone sent 87 pages to the lab printer and a one-page assignment waits behind it in the spooler queue on disk.",
+"src": "memes/unit6/u6-16.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "u6-17",
+"group": "unit6",
+"title": "Hard link vs soft link",
+"alt": "Terminal: a hard link still reads the data after the original file is removed, but the soft link breaks with No such file.",
+"src": "memes/unit6/u6-17.webp",
+"w": 1080,
+"h": 1080,
+"format": "terminal"
+},
+{
+"id": "u6-18",
+"group": "unit6",
+"title": "File in use",
+"alt": "Retro error box: cannot delete OS_assignment.docx because it is open in another program; the OS keeps an open count and it is still 1.",
+"src": "memes/unit6/u6-18.webp",
+"w": 1080,
+"h": 1080,
+"format": "dialog"
+},
+{
+"id": "u6-19",
+"group": "unit6",
+"title": "Ransom note from a bad block",
+"alt": "Ransom note in cut-out letters from sector 4096, a bad block; the typed note says the controller already moved the data to a spare sector.",
+"src": "memes/unit6/u6-19.webp",
+"w": 1080,
+"h": 1080,
+"format": "ransom"
+},
+{
+"id": "u6-20",
+"group": "unit6",
+"title": "Nutrition facts: one disk read",
+"alt": "Nutrition facts label for one random 4 KB disk read: 9 ms seek, 4.17 ms rotational latency, 0.05 ms transfer; almost all of it is waiting.",
+"src": "memes/unit6/u6-20.webp",
+"w": 1080,
+"h": 1080,
+"format": "label"
+},
+{
+"id": "u6-21",
+"group": "unit6",
+"title": "Disk anatomy",
+"alt": "Notebook page naming the parts of a hard disk: platter, track, sector, cylinder and head, with one line each.",
+"src": "memes/unit6/u6-21.webp",
+"w": 1080,
+"h": 1080,
+"format": "notebook"
+},
+{
+"id": "u6-22",
+"group": "unit6",
+"title": "Galaxy brain: directories",
+"alt": "Four levels of directory structure from single-level to acyclic graph, each more enlightened.",
+"src": "memes/unit6/u6-22.webp",
+"w": 1080,
+"h": 1080,
+"format": "brain"
+},
+{
+"id": "u6-23",
+"group": "unit6",
+"title": "Disk scheduling tier list",
+"alt": "Tier list of disk scheduling algorithms: LOOK and C-LOOK on top, SCAN and C-SCAN next, SSTF, then FCFS, and just buy an SSD at the bottom.",
+"src": "memes/unit6/u6-23.webp",
+"w": 1080,
+"h": 1080,
+"format": "tierlist"
+},
+{
+"id": "u6-24",
+"group": "unit6",
+"title": "The Unit 6 iceberg",
+"alt": "Iceberg chart of unit 6 topics from files have names at the top to Shift plus Delete does not erase the data at the bottom.",
+"src": "memes/unit6/u6-24.webp",
+"w": 1080,
+"h": 1350,
+"format": "iceberg"
+},
+{
+"id": "u6-25",
+"group": "unit6",
+"title": "RAID is not a backup",
+"alt": "Hand-drawn scroll decree: RAID is not a backup; RAID 1 mirrors every block, so an rm is deleted on both disks instantly.",
+"src": "memes/unit6/u6-25.webp",
+"w": 1080,
+"h": 1080,
+"format": "scroll"
+},
+{
+"id": "u6-26",
+"group": "unit6",
+"title": "Receipt: free space",
+"alt": "Receipt for tracking free blocks on a 1 TB disk: a bit vector costs 32 MB, a linked free list costs no extra space, grouping and counting shorten the list.",
+"src": "memes/unit6/u6-26.webp",
+"w": 1080,
+"h": 1080,
+"format": "receipt"
+},
+{
+"id": "u6-27",
+"group": "unit6",
+"title": "FCFS: shopping without a list",
+"alt": "Hand-drawn chart of the FCFS disk head path from cylinder 53 through 98, 183, 37, 122, 14, 124, 65 and 67, total 640 cylinders.",
+"src": "memes/unit6/u6-27.webp",
+"w": 1080,
+"h": 1080,
+"format": "chart"
+},
+{
+"id": "u6-28",
+"group": "unit6",
+"title": "Shift + Delete forgets",
+"alt": "Big typography on dark: Shift plus Delete doesn't erase, it forgets; the blocks go back to the free list and the data stays until overwritten.",
+"src": "memes/unit6/u6-28.webp",
+"w": 1080,
+"h": 1080,
+"format": "big"
 }
 ]

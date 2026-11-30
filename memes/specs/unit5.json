@@ -1,0 +1,797 @@
+[
+ {
+  "id": "u5-01",
+  "hall": "The limit register",
+  "alt": "Trideep holds his hand up flat at the lectern; caption: a process asks to read address 5000, the limit register says you may go this high and no higher",
+  "format": "stage",
+  "img": "stage-6",
+  "top": "process: can I read address 5000?",
+  "bottom": "limit register: THIS high. no higher.",
+  "fs": 66,
+  "labels": [
+   {
+    "text": "limit = 4096\n5000 ≥ limit → **trap**",
+    "x": 66,
+    "y": 30,
+    "kind": "mono",
+    "rot": -3
+   }
+  ]
+ },
+ {
+  "id": "u5-02",
+  "hall": "Is this a page fault?",
+  "alt": "Trideep points at a label that says TLB miss and asks if this is a page fault; a note says no, the page is in RAM, just walk the page table",
+  "format": "stage",
+  "img": "stage-9",
+  "top": "is this a page fault?",
+  "fs": 80,
+  "labels": [
+   {
+    "text": "TLB miss",
+    "x": 74,
+    "y": 36,
+    "kind": "mono",
+    "rot": -4,
+    "size": 44
+   },
+   {
+    "text": "no. the page is in RAM.\nTLB miss → walk the page table.\npage fault → go to the disk.",
+    "x": 30,
+    "y": 80,
+    "kind": "bubble",
+    "rot": -2,
+    "size": 30,
+    "w": 540
+   }
+  ]
+ },
+ {
+  "id": "u5-03",
+  "hall": "Every process lives at address 0",
+  "alt": "A terminal spinner shows the MMU quietly adding the base register to every logical address while the process believes it is at address zero",
+  "format": "spinner",
+  "caption": "every process: \"my code starts at **0**.\"\nthe **MMU**, on every access:",
+  "prompt": "load the value at address 0x0042",
+  "lines": [
+   "⏺ MMU(logical 0x0042)",
+   "  ⎿  relocation (base) register = 0x14000",
+   "  ⎿  physical = 0x14000 + 0x0042 = 0x14042",
+   "⏺ Tell the process",
+   "  ⎿  \"here is your 0x0042\" 🙂"
+  ],
+  "verb": "Relocating",
+  "meta": "every load · every store · esc to interrupt",
+  "tip": "the CPU only ever sees **logical** addresses.",
+  "window": "~/os-sem3 — mmu"
+ },
+ {
+  "id": "u5-04",
+  "hall": "Belady bought more RAM",
+  "alt": "Trideep presents a slide on Belady's anomaly and raises his hand to show how high the page faults went after he added a frame",
+  "format": "slide",
+  "size": "slide",
+  "kicker": "UNIT 5 · FIFO",
+  "title": "Belady's\nanomaly",
+  "bullets": [
+   "string: 1 2 3 4 1 2 5 1 2 3 4 5",
+   "3 frames → **9** faults",
+   "4 frames → **10** faults",
+   "FIFO: \"more RAM, more problems\""
+  ],
+  "bfs": 26,
+  "labels": [
+   {
+    "text": "page faults after\nI ADDED a frame",
+    "x": 70,
+    "y": 13,
+    "kind": "hand",
+    "size": 36
+   }
+  ]
+ },
+ {
+  "id": "u5-05",
+  "hall": "One more process, sir",
+  "alt": "Trideep presents a slide on thrashing and holds his hand at the height where CPU use peaks before it collapses",
+  "format": "slide",
+  "size": "slide",
+  "kicker": "UNIT 5 · VIRTUAL MEMORY",
+  "title": "Thrashing",
+  "bullets": [
+   "+1 process → CPU use up",
+   "+1 more → still up",
+   "+1 more → working sets > RAM",
+   "now everyone page-faults"
+  ],
+  "bfs": 26,
+  "labels": [
+   {
+    "text": "CPU use peaks here.\none more process → cliff",
+    "x": 66,
+    "y": 14,
+    "kind": "hand",
+    "size": 32
+   }
+  ]
+ },
+ {
+  "id": "u5-06",
+  "hall": "PAGE FAULT: the movie",
+  "alt": "Horror movie poster with Trideep at the lectern, titled Page Fault, tagline: in RAM, no one can hear you swap",
+  "format": "poster",
+  "size": "tall",
+  "img": "stage-10",
+  "focus": "48% 50%",
+  "kicker": "this fall, one page was not there",
+  "tagline": "In RAM, no one can hear you swap.",
+  "title": "Page\nFault",
+  "credits": "starring the valid-invalid bit · the disk as the 8 ms villain · the trap handler as itself · and introducing \"restart the instruction\"",
+  "rating": "RATED PG — PAGE GUARDED",
+  "tint": "#140806"
+ },
+ {
+  "id": "u5-07",
+  "hall": "Evicted by LRU",
+  "alt": "Social post by Trideep: thrilled to share I have been swapped out to disk because LRU said I was the least recently used page",
+  "format": "post",
+  "img": "face-10",
+  "name": "Trideep Sasmal",
+  "handle": "Page 7 · formerly at Frame 3 · 1h",
+  "badge": "#OpenToFrames",
+  "text": "Some personal news: after a great run in **Frame 3**, I have been **swapped out** to disk. 💽\n\n**LRU** looked at every page and found I was the one not used for the longest time. Fair.\n\nMy **dirty bit** was 1, so they wrote me back first. Respect. 🙏\n\nOpen to new frames. Will return on the next page fault. #LRU #SwapSpace",
+  "stats": "👍 4,096   💬 8 page faults   🔁 1 write-back"
+ },
+ {
+  "id": "u5-08",
+  "hall": "Wanted: external fragmentation",
+  "alt": "Wanted poster with Trideep's face, wanted for leaving forty small holes in memory so a 10 KB process could not fit",
+  "format": "wanted",
+  "size": "tall",
+  "img": "face-6",
+  "name": "\"First-Fit\" Trideep",
+  "crime": "for leaving 40 holes of 2 KB each. 80 KB free in total, and a 10 KB process still could not fit.",
+  "reward": "1 COMPACTION"
+ },
+ {
+  "id": "u5-09",
+  "hall": "Compaction vs paging",
+  "alt": "Two rows: Trideep rejects compaction, which moves every process, and approves paging, which never needs contiguous memory",
+  "format": "duo",
+  "rows": [
+   {
+    "img": "stage-9",
+    "focus": "58% 46%",
+    "text": "**compaction**: stop everything, slide every process down, fix every base register"
+   },
+   {
+    "img": "stage-10",
+    "focus": "48% 46%",
+    "text": "**paging**: a process never needs one big hole at all"
+   }
+  ],
+  "fs": 44
+ },
+ {
+  "id": "u5-10",
+  "hall": "Stack meets heap",
+  "alt": "Cutout sticker of Trideep raising his hand flat; caption: the heap grows up, the stack grows down, they meet this high and it is called a crash",
+  "format": "sticker",
+  "img": "cut-6",
+  "side": "right",
+  "img_h": 70,
+  "top": "the heap grows ==up==.\nthe stack grows ==down==.",
+  "bottom": "they meet THIS high.\nwe call it a crash.",
+  "fs": 60,
+  "labels": [
+   {
+    "text": "stack ↓",
+    "x": 14,
+    "y": 34,
+    "kind": "mono",
+    "rot": -4,
+    "size": 40
+   },
+   {
+    "text": "heap ↑",
+    "x": 14,
+    "y": 58,
+    "kind": "mono",
+    "rot": 3,
+    "size": 40
+   }
+  ]
+ },
+ {
+  "id": "u5-11",
+  "hall": "Card: Page Fault Handler",
+  "alt": "Collectible card for the page fault handler, with Trideep as the art and moves Swap In and Restart Instruction",
+  "format": "card",
+  "size": "tall",
+  "img": "stage-10",
+  "focus": "48% 40%",
+  "color": "#9ad0f5",
+  "kind": "Kernel routine · type: TRAP",
+  "name": "Page Fault Handler",
+  "hp": "8 ms",
+  "moves": [
+   [
+    "Swap In",
+    "90",
+    "Find a free frame. Read the page from disk. Set valid bit = 1."
+   ],
+   [
+    "Restart Instruction",
+    "60",
+    "The process runs the same instruction again and never knows."
+   ]
+  ],
+  "weakness": "thrashing",
+  "resist": "TLB hits",
+  "retreat": "💽💽",
+  "flavor": "Appears every time a process touches a page with valid bit = 0. Slow, but never late.",
+  "photo_h": 660
+ },
+ {
+  "id": "u5-12",
+  "hall": "Locality of reference",
+  "alt": "Inspirational quote with Trideep: the code you ran a moment ago is the code you will run again, same with my mistakes",
+  "format": "quote",
+  "img": "stage-9",
+  "focus": "70% 50%",
+  "quote": "The address you used a moment ago is the address you will use again. Same with my mistakes.",
+  "by": "Trideep, on locality of reference"
+ },
+ {
+  "id": "u5-13",
+  "hall": "The Daily Fault",
+  "alt": "Newspaper front page: process restarted after page fault says it did not notice a thing",
+  "format": "headline",
+  "size": "tall",
+  "img": "stage-10",
+  "focus": "48% 40%",
+  "paper": "The Daily Fault",
+  "date": "Wednesday · Unit 5 · Vol. 0x05",
+  "headline": "Process back from page fault: \"didn't notice a thing\"",
+  "sub": "Valid bit was 0. The OS found a free frame, read the page from disk, and ran the instruction again.",
+  "caption": "Trideep explains the six steps to reporters.",
+  "body": "The trouble began when process 42 touched page 7. The MMU found the valid bit was 0 and trapped to the OS. The OS checked the access was legal, found a free frame, and asked the disk for the page. The process waited 8 ms. The page table was updated, the valid bit set to 1, and the instruction restarted. \"From my side, the load just took a bit long,\" the process said.",
+  "zoom": 1,
+  "fs": 76
+ },
+ {
+  "id": "u5-14",
+  "hall": "Swapping in…",
+  "alt": "A Claude-Code-style terminal checks the TLB, finds a miss, finds valid bit 0, and spins with the word Swapping in while it waits 8 ms for the disk",
+  "format": "spinner",
+  "caption": "one page fault, in real time:",
+  "prompt": "read page 7",
+  "lines": [
+   "⏺ TLB(page 7)",
+   "  ⎿  miss",
+   "⏺ PageTable(page 7)",
+   "  ⎿  valid bit = 0 → **page fault**",
+   "⏺ Disk(read page 7 → frame 3)"
+  ],
+  "verb": "Swapping in",
+  "meta": "8 ms = 160,000 memory accesses · esc to interrupt",
+  "tip": "1 fault per 1000 accesses → memory **160×** slower.",
+  "window": "~/os-sem3 — page fault"
+ },
+ {
+  "id": "u5-15",
+  "hall": "Shared page, read-only",
+  "alt": "Retro error box: a process tried to write to a read-only shared code page used by 40 other processes",
+  "format": "dialog",
+  "bg": "#1f6f8b",
+  "title": "MMU",
+  "icon": "warn",
+  "message": "Process 42 tried to **write** to page 3.\nProtection bits: **R-X** (no W).\nPage 3 is **shared** code. 40 other processes run it.",
+  "buttons": [
+   "Trap",
+   "Trap harder"
+  ],
+  "caption": "one copy of the code, 40 processes, zero chances to edit it"
+ },
+ {
+  "id": "u5-16",
+  "hall": "Canteen fragmentation",
+  "alt": "Class group chat where friends cannot sit together because the free seats are spread out, and Trideep names it external fragmentation, compaction and paging",
+  "format": "chat",
+  "title": "OS sem 3 🔥 (no spam)",
+  "messages": [
+   [
+    "sys",
+    "Today, 1:10 pm"
+   ],
+   [
+    "Kabir",
+    "canteen has 12 free seats"
+   ],
+   [
+    "Sneha",
+    "so all 6 of us can sit??"
+   ],
+   [
+    "Kabir",
+    "no. 12 single seats at 12 different tables 💀"
+   ],
+   [
+    "me",
+    "**external fragmentation**: enough free space in total, none of it **contiguous**"
+   ],
+   [
+    "Arjun",
+    "just ask everyone to move to one side"
+   ],
+   [
+    "me",
+    "**compaction**. works, but everyone stops eating while you move them"
+   ],
+   [
+    "Sneha",
+    "or we split up, one per table?"
+   ],
+   [
+    "me",
+    "and that, class, is **paging** 📄"
+   ]
+  ]
+ },
+ {
+  "id": "u5-17",
+  "hall": "Page replacement tier list",
+  "alt": "Tier list of page replacement algorithms from Optimal at the top to FIFO at the bottom",
+  "format": "tierlist",
+  "title": "Page replacement algorithms, ranked",
+  "tiers": [
+   [
+    "S",
+    [
+     "Optimal (needs a time machine)"
+    ]
+   ],
+   [
+    "A",
+    [
+     "LRU (great, costly hardware)"
+    ]
+   ],
+   [
+    "B",
+    [
+     "Second Chance",
+     "Clock (same thing, round)"
+    ]
+   ],
+   [
+    "C",
+    [
+     "NRU (cheap, roughly right)"
+    ]
+   ],
+   [
+    "F",
+    [
+     "FIFO (Belady's anomaly)",
+     "evict the page you need next"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "u5-18",
+  "hall": "The paging iceberg",
+  "alt": "Iceberg chart of paging facts from easy ones on top to cursed ones at the bottom",
+  "format": "iceberg",
+  "size": "tall",
+  "title": "The paging iceberg",
+  "levels": [
+   [
+    "the surface",
+    [
+     "page = frame size",
+     "page number + offset"
+    ]
+   ],
+   [
+    "slightly wet",
+    [
+     "page table",
+     "TLB",
+     "valid-invalid bit"
+    ]
+   ],
+   [
+    "getting cold",
+    [
+     "2 memory accesses per load",
+     "internal fragmentation (last page)"
+    ]
+   ],
+   [
+    "deep",
+    [
+     "the page table eats RAM",
+     "shared pages need R-X"
+    ]
+   ],
+   [
+    "abyss",
+    [
+     "the page table is itself paged",
+     "a TLB miss is not a page fault"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "u5-19",
+  "hall": "Galaxy brain: finding a hole",
+  "alt": "Four levels from simple to enlightened ways to place a process in memory: first fit, best fit, worst fit, paging",
+  "format": "brain",
+  "rows": [
+   "**first fit**: take the first hole that fits",
+   "**best fit**: search every hole, take the smallest one (leave a crumb)",
+   "**worst fit**: take the BIGGEST hole, so the leftover is still useful",
+   "**paging**: what holes? 🙂"
+  ]
+ },
+ {
+  "id": "u5-20",
+  "hall": "Thrashing curve",
+  "alt": "Hand-drawn chart of CPU use against number of processes, rising then falling off a cliff labelled thrashing",
+  "format": "chart",
+  "title": "CPU use vs number of processes",
+  "xlabel": "degree of multiprogramming →",
+  "ylabel": "CPU use",
+  "points": [
+   [
+    0,
+    0.08
+   ],
+   [
+    0.15,
+    0.4
+   ],
+   [
+    0.3,
+    0.64
+   ],
+   [
+    0.45,
+    0.8
+   ],
+   [
+    0.55,
+    0.84
+   ],
+   [
+    0.64,
+    0.7
+   ],
+   [
+    0.74,
+    0.3
+   ],
+   [
+    0.86,
+    0.1
+   ],
+   [
+    1,
+    0.05
+   ]
+  ],
+  "notes": [
+   {
+    "x": 0.55,
+    "y": 0.84,
+    "text": "sweet spot",
+    "dx": -60,
+    "dy": -46,
+    "w": 220
+   },
+   {
+    "x": 0.74,
+    "y": 0.3,
+    "text": "thrashing: all paging, no computing",
+    "dx": 40,
+    "dy": -30,
+    "w": 260
+   },
+   {
+    "x": 0.92,
+    "y": 0.08,
+    "text": "OS: \"CPU idle? add more processes!\"",
+    "dx": -470,
+    "dy": -14,
+    "w": 330
+   }
+  ]
+ },
+ {
+  "id": "u5-21",
+  "hall": "Is the TLB worth it?",
+  "alt": "Handwritten notebook page: with a 5 ns TLB, 50 ns memory and 90 percent hit ratio, the effective access time is 60 ns instead of 100 ns",
+  "format": "notebook",
+  "title": "Is the TLB worth it?",
+  "sub": "EAT = h(t + m) + (1 − h)(t + 2m)",
+  "rows": [
+   [
+    "50",
+    "ns per RAM access (m)"
+   ],
+   [
+    "5",
+    "ns per TLB lookup (t)"
+   ],
+   [
+    "90%",
+    "TLB hit ratio (h)"
+   ],
+   [
+    "55",
+    "ns on a hit: t + m"
+   ],
+   [
+    "105",
+    "ns on a miss: t + 2m"
+   ]
+  ],
+  "hero": {
+   "kicker": "effective access time",
+   "value": "60 ns",
+   "strike": "100 ns",
+   "strike_label": "without a TLB"
+  },
+  "foot": "0.9 × 55 + 0.1 × 105 = 60. a tiny cache, a 40% speed-up.",
+  "title_fs": 80
+ },
+ {
+  "id": "u5-22",
+  "hall": "I bought more RAM",
+  "alt": "Terminal running FIFO with 3 and then 4 frames: more frames give more page faults; LRU with 4 frames gives 8",
+  "format": "terminal",
+  "caption": "Belady's anomaly, live:",
+  "lines": [
+   "# ref = 1 2 3 4 1 2 5 1 2 3 4 5",
+   "~$ ./fifo --frames 3 $ref",
+   "page faults: 9",
+   "~$ ./fifo --frames 4 $ref",
+   "! page faults: 10",
+   "# I added RAM. it got worse.",
+   "",
+   "~$ ./lru --frames 4 $ref",
+   "+ page faults: 8",
+   "# LRU and OPT are stack algorithms:",
+   "# more frames never hurt them."
+  ],
+  "fs": 32
+ },
+ {
+  "id": "u5-23",
+  "hall": "Internal fragmentation, itemised",
+  "alt": "Receipt for a 10 KB process in 4 KB pages: 3 pages, 12 KB given, 2 KB wasted in the last page",
+  "format": "receipt",
+  "caption": "internal fragmentation, itemised",
+  "shop": "PAGE FRAME MART",
+  "items": [
+   [
+    "process size",
+    "10 KB"
+   ],
+   [
+    "page size",
+    "4 KB"
+   ],
+   [
+    "pages: ⌈10 / 4⌉",
+    "3"
+   ],
+   [
+    "memory given",
+    "12 KB"
+   ],
+   [
+    "memory used",
+    "10 KB"
+   ],
+   [
+    "wasted in last page",
+    "2 KB"
+   ]
+  ],
+  "total": "2 KB internal frag.",
+  "foot": "no refunds. average waste: half a page per process."
+ },
+ {
+  "id": "u5-24",
+  "hall": "Nutrition facts: one PTE",
+  "alt": "Nutrition facts label for one page table entry: frame number, valid bit, protection bits, reference bit, dirty bit, and no page number",
+  "format": "label",
+  "name": "One page table entry (32-bit)",
+  "serving": "1 page",
+  "calories": "0",
+  "rows": [
+   [
+    "Frame number",
+    "20 bits",
+    ""
+   ],
+   [
+    "Valid-invalid bit",
+    "1 bit",
+    ""
+   ],
+   [
+    "Protection (R/W/X)",
+    "3 bits",
+    ""
+   ],
+   [
+    "Reference bit",
+    "1 bit",
+    "LRU-ish"
+   ],
+   [
+    "Modify (dirty) bit",
+    "1 bit",
+    "write-back"
+   ],
+   [
+    "Page number",
+    "0 bits",
+    "0%"
+   ],
+   [
+    "  (it is the index, not stored)",
+    "",
+    ""
+   ]
+  ],
+  "note": "* A PTE holds no data, only directions to it. Read it through the TLB for best results."
+ },
+ {
+  "id": "u5-25",
+  "hall": "Royal decree of OPT",
+  "alt": "Hand-drawn scroll: the decree of the Optimal algorithm, evict the page not used for the longest time in the future, requires a time machine",
+  "format": "scroll",
+  "title": "Royal Decree\nof OPT",
+  "body": "evict the page that will not be used\nfor the longest time in the future.\n(needs: a time machine. used to grade the others.)",
+  "sign": "— Trideep, Page Minister",
+  "seal": "OPT"
+ },
+ {
+  "id": "u5-26",
+  "hall": "The dirty bit",
+  "alt": "Big typography: clean page, just drop it; dirty page, write it back first",
+  "format": "big",
+  "theme": "paper",
+  "kicker": "page replacement, rule 1",
+  "text": "clean page?\njust drop it.\n==dirty page?==\nwrite it back.",
+  "fs": 128,
+  "foot": "the dirty (modify) bit saves a disk write for every clean victim"
+ },
+ {
+  "id": "u5-27",
+  "hall": "Thrashing starter pack",
+  "alt": "Starter pack for thrashing: disk light always on, CPU at 3 percent, page in page out, the OS adding more processes",
+  "format": "starter",
+  "title": "Thrashing starter pack",
+  "items": [
+   [
+    "💽",
+    "disk light: always on"
+   ],
+   [
+    "🐌",
+    "CPU use: 3%"
+   ],
+   [
+    "🔁",
+    "page in, page out, page in"
+   ],
+   [
+    "🧺",
+    "working set > frames"
+   ],
+   [
+    "➕",
+    "OS: \"CPU idle? add a process!\""
+   ],
+   [
+    "🫠",
+    "every access is a page fault"
+   ]
+  ]
+ },
+ {
+  "id": "u5-28",
+  "hall": "Second chance",
+  "alt": "Big typography in hand lettering: FIFO said goodbye, the reference bit said one more chance",
+  "format": "big",
+  "theme": "claude",
+  "font": "hand",
+  "kicker": "second chance (clock)",
+  "text": "FIFO: \"goodbye.\"\nthe ==reference bit==:\n\"one more chance.\"",
+  "fs": 104,
+  "foot": "R = 1? clear it to 0, skip the page, move the clock hand on."
+ },
+ {
+  "id": "u5-29",
+  "hall": "NRU: the roommate classes",
+  "alt": "Notebook page listing the four NRU classes by reference and modify bit as roommates, from easy to evict to untouchable",
+  "format": "notebook",
+  "title": "NRU: who gets evicted?",
+  "sub": "R = referenced lately, M = modified (dirty). Lowest class goes first.",
+  "rows": [
+   [
+    "0",
+    "R0 M0: never home, room clean → **out**"
+   ],
+   [
+    "1",
+    "R0 M1: never home, dishes in the sink"
+   ],
+   [
+    "2",
+    "R1 M0: always home, tidy"
+   ],
+   [
+    "3",
+    "R1 M1: always home, messy → **stays**"
+   ]
+  ],
+  "big_w": 120,
+  "foot": "the clock interrupt clears R. M stays until the page is written back.",
+  "row_h": 130,
+  "big_fs": 90,
+  "label_fs": 34
+ },
+ {
+  "id": "u5-30",
+  "hall": "Demand paging for exams",
+  "alt": "Group chat where a student studies only when a question needs a topic, Trideep calls it demand paging, and the student page-faults in the exam",
+  "format": "chat",
+  "title": "OS sem 3 🔥 (no spam)",
+  "messages": [
+   [
+    "sys",
+    "Exam day, 9:02 am"
+   ],
+   [
+    "Meera",
+    "how much did you study?"
+   ],
+   [
+    "Arjun",
+    "nothing. I load a topic only when a question needs it"
+   ],
+   [
+    "me",
+    "**demand paging** 👏 lazy, but legal"
+   ],
+   [
+    "Arjun",
+    "Q1: explain the working set"
+   ],
+   [
+    "Arjun",
+    "brb. page fault"
+   ],
+   [
+    "sys",
+    "Arjun is reading from disk (textbook)…"
+   ],
+   [
+    "Meera",
+    "the exam is 3 hours, you have no swap space"
+   ],
+   [
+    "me",
+    "and this is why we do **prepaging** 📚"
+   ]
+  ]
+ }
+]

@@ -344,7 +344,7 @@ const pages = {
   },
 };
 
-const GROUPS = { me: "Trideep larp", me2: "Trideep larp", unit1: "Unit 1", unit2: "Unit 2", unit3: "Unit 3", unit4: "Unit 4", unit5: "Unit 5", unit6: "Unit 6", general: "Student life" };
+const GROUPS = { me: "Trideep larp", me2: "Trideep larp", unit1: "Unit 1", unit2: "Unit 2", unit3: "Unit 3", unit4: "Unit 4", unit5: "Unit 5", unit6: "Unit 6", general: "Student life", collage: "Cut & paste" };
 async function hall() {
   const sig = { signal: pageCtl.signal };
   const grid = $("#hall"), status = $("#hall-status"), chips = $(".hall-bar .chips"), lb = $("#lb");

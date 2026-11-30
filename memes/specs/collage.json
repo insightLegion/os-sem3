@@ -1,0 +1,22 @@
+[
+{"id": "c-01", "hall": "A note from the scheduler", "alt": "Ransom note made of cut-out magazine letters: we have your CPU, release the lock or the process gets it", "format": "ransom",
+ "lines": ["WE HAVE", "YOUR CPU.", "release the lock"], "sub": "or PID 4096 gets pre-empted.\nno cops. no `kill -9`.\n— the scheduler", "img": "face-9", "img_w": 260},
+
+{"id": "c-02", "hall": "Ransom: give back my frame", "alt": "Ransom note: return frame 7 by midnight or the page gets swapped out", "format": "ransom", "bg": "dark",
+ "lines": ["RETURN", "FRAME 7", "BY MIDNIGHT"], "sub": "or the page gets **swapped out**.\nwe know where your dirty bit lives.", "fs": 96, "img": "cut-9", "img_w": 300},
+
+{"id": "c-03", "hall": "Wanted: one semaphore", "alt": "Ransom-style letters on paper: lost semaphore, last seen at wait(), reward one signal()", "format": "ransom", "bg": "paper",
+ "lines": ["LOST:", "1 semaphore"], "sub": "last seen inside `wait()`.\nanswers to \"mutex\". very binary.\nreward: one `signal()`. no questions asked.", "img": "cut-10", "img_side": "right", "img_w": 280},
+
+{"id": "c-04", "hall": "Zine: the lecture tour", "alt": "Zine collage with a torn stage photo of Trideep, tape and handwritten notes about the scheduler world tour", "format": "zine", "img": "stage-9", "focus": "60% 52%", "zoom": 1.6,
+ "title": "KERNEL WORLD TOUR", "notes": [{"text": "live at the lectern!", "x": 22, "y": 90, "rot": -6}, {"text": "tonight: Round Robin\n(10 ms per fan)", "x": 70, "y": 91, "rot": 4, "size": 34}],
+ "stamp": "SOLD OUT"},
+
+{"id": "c-05", "hall": "Zine: how high", "alt": "Zine collage: torn photo of Trideep with his hand raised flat, notes say heap grows up to here, stack grows down", "format": "zine", "img": "stage-6", "focus": "55% 40%",
+ "title": "MEMORY LAYOUT", "notes": [{"text": "heap: \"I'll grow up to here\"", "x": 68, "y": 22, "rot": 3, "size": 36}, {"text": "stack: grows ↓ to meet it", "x": 30, "y": 90, "rot": -4},
+ {"text": "if they meet: 💥", "x": 76, "y": 90, "rot": 6, "size": 34, "color": "#b3261e"}], "photo_box": [8, 28, 84, 54], "stamp": "SEGFAULT"},
+
+{"id": "c-06", "hall": "Zine: is this a thread?", "alt": "Zine collage with Trideep pointing at a cut-out label that asks: is this a thread?", "format": "zine", "img": "stage-9", "focus": "62% 50%", "zoom": 1.4,
+ "title": "IS THIS A THREAD?", "notes": [{"text": "shares the address space…", "x": 25, "y": 90, "rot": -3, "size": 34}, {"text": "own stack + registers", "x": 74, "y": 90, "rot": 3, "size": 34}],
+ "labels": [{"text": "lightweight\nprocess?", "x": 80, "y": 52, "kind": "tag", "rot": 6}], "stamp": "YES"}
+]

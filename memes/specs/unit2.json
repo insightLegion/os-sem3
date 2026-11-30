@@ -1,0 +1,793 @@
+[
+{
+"id": "u2-01",
+"hall": "Is this a blocked process?",
+"alt": "Trideep on stage points at a student who will not move until chai arrives and asks: is this a blocked process?",
+"format": "stage",
+"img": "stage-9",
+"top": "student who won't move\nuntil chai arrives",
+"bottom": "is this a ==blocked process==?",
+"fs": 68,
+"labels": [
+{
+"text": "state: WAITING\nevent: chai (I/O)",
+"x": 77,
+"y": 42,
+"kind": "mono",
+"rot": -4
+}
+]
+},
+{
+"id": "u2-02",
+"hall": "Threads are roommates",
+"alt": "Big blue typography poster: threads are roommates; they share code, heap and open files but each has its own stack and registers",
+"format": "big",
+"theme": "blue",
+"kicker": "threads, explained in one word",
+"text": "threads are\n==roommates.==",
+"fs": 150,
+"foot": "they share the house: **code, heap, open files**.\neach one keeps its own **stack, registers** and toothbrush."
+},
+{
+"id": "u2-03",
+"hall": "FCFS at the canteen",
+"alt": "A terminal draws an ASCII Gantt chart: under FCFS a 24 ms job makes two 3 ms jobs wait, average waiting 17 ms; SJF on the same jobs gives 3 ms",
+"format": "terminal",
+"fs": 31,
+"caption": "FCFS at the canteen: the first guy orders 24 samosas",
+"lines": [
+"# FCFS. queue: P1 (24 ms), P2 (3), P3 (3)",
+"|P1██████████████████████|P2█|P3█|",
+"0                       24   27  30",
+"! avg waiting = (0 + 24 + 27) / 3 = 17 ms",
+"",
+"# SJF, same three jobs:",
+"|P2█|P3█|P1██████████████████████|",
+"+ avg waiting = (0 + 3 + 6) / 3 = 3 ms",
+"",
+"# the convoy effect: small jobs stuck",
+"# behind one big job"
+]
+},
+{
+"id": "u2-04",
+"hall": "Round robin, q = 1 hour",
+"alt": "Trideep presents a slide titled time quantum equals 1 hour, with his hand raised to show how big the quantum is",
+"format": "slide",
+"size": "slide",
+"kicker": "UNIT 2 · ROUND ROBIN",
+"title": "Time quantum\n= 1 hour",
+"bullets": [
+"congrats, it's **FCFS** now",
+"too small: only **context switches**",
+"80% of bursts < q"
+],
+"labels": [
+{
+"text": "q = this much",
+"x": 79,
+"y": 14,
+"kind": "hand",
+"size": 44,
+"rot": -6
+}
+],
+"tw": 31
+},
+{
+"id": "u2-05",
+"hall": "Process states, by my morning",
+"alt": "Handwritten notebook page mapping the five process states to a student's morning: alarm, waiting for the bathroom, in the bathroom, waiting for chai, back in bed",
+"format": "notebook",
+"title": "process states, by my morning",
+"sub": "the 5-state diagram, measured on myself",
+"big_fs": 48,
+"big_w": 290,
+"row_h": 104,
+"rows": [
+[
+"new",
+"alarm rang, not admitted to the day yet"
+],
+[
+"ready",
+"dressed, waiting for the bathroom"
+],
+[
+"running",
+"in the bathroom (one core, one user)"
+],
+[
+"waiting",
+"waiting for chai: an **I/O event**"
+],
+[
+"terminated",
+"back in bed after the lecture"
+]
+],
+"foot": "chai arrives → back to READY, not RUNNING. the bathroom has a queue."
+},
+{
+"id": "u2-06",
+"hall": "Priority 7 wants to present",
+"alt": "Class chat: Aman at priority 7 wants to present before Riya at priority 2; Trideep explains lower number means higher priority and applies aging",
+"format": "chat",
+"title": "Project presentations 🎤",
+"messages": [
+[
+"Aman",
+"sir can I present now? 🙏"
+],
+[
+"me",
+"you're **priority 7**. Riya is **priority 2**."
+],
+[
+"Aman",
+"but 7 is bigger 😤"
+],
+[
+"me",
+"lower number = higher priority. it's on the slide."
+],
+[
+"Aman",
+"I've been waiting since Monday"
+],
+[
+"me",
+"fine. **aging**: one level up for every day you wait. you're **priority 3** now."
+],
+[
+"Riya",
+"wait, that's legal??"
+],
+[
+"me",
+"it's how we stop **starvation** 👍"
+],
+[
+"sys",
+"Aman moved up the ready queue"
+]
+]
+},
+{
+"id": "u2-07",
+"hall": "Starvation: the movie",
+"alt": "Movie poster with Trideep raising his hand on stage, titled Starvation: a low-priority process ready since 1967 that never ran",
+"format": "poster",
+"size": "tall",
+"img": "stage-6-blank",
+"focus": "50% 40%",
+"kicker": "a priority scheduler production",
+"tagline": "Ready since 1967. Never ran.\nBased on a true rumor.",
+"title": "Starvation",
+"credits": "starring process 7 (priority 127) · with high-priority jobs as themselves · special thanks to the long queue · no aging was used in the making of this film",
+"rating": "RATED P — FOR PREEMPTION"
+},
+{
+"id": "u2-08",
+"hall": "The bill for a context switch",
+"alt": "A receipt for one context switch: save registers, change state, pick the next process, load its PCB, cold cache; useful work done: zero",
+"format": "receipt",
+"caption": "the bill for one context switch",
+"shop": "CONTEXT SWITCH & CO.",
+"items": [
+[
+"save registers → PCB",
+"1 µs"
+],
+[
+"save program counter",
+"incl."
+],
+[
+"Running → Ready",
+"0.1 µs"
+],
+[
+"scheduler picks next",
+"0.5 µs"
+],
+[
+"load next PCB",
+"1 µs"
+],
+[
+"cold cache, TLB misses",
+"later"
+],
+[
+"useful work done",
+"0.00"
+]
+],
+"total": "pure overhead",
+"foot": "this is why q ≫ switch time.\nthank you, come again in 10 ms"
+},
+{
+"id": "u2-09",
+"hall": "Nutrition facts: one PCB",
+"alt": "Nutrition facts label for a process control block listing state, program counter, registers, scheduling, memory and I/O information",
+"format": "label",
+"left": 90,
+"name": "Process Control Block (one per process)",
+"serving": "1 process",
+"rows": [
+[
+"Process state",
+"running",
+""
+],
+[
+"Program counter",
+"0x4005d0",
+""
+],
+[
+"CPU registers",
+"all of them",
+"100%"
+],
+[
+"Scheduling info",
+"priority 7",
+""
+],
+[
+"  of which: CPU time used",
+"3 ms",
+""
+],
+[
+"Memory info",
+"page tables",
+""
+],
+[
+"Accounting",
+"PID 4096",
+""
+],
+[
+"I/O status",
+"3 open files",
+""
+]
+],
+"note": "* Lives in kernel memory. Saved and loaded on every context switch.",
+"img": "face-10",
+"labels": [
+{
+"text": "the ready queue is just a linked list of these",
+"x": 84,
+"y": 72,
+"kind": "sticky",
+"rot": 5
+}
+]
+},
+{
+"id": "u2-10",
+"hall": "Proud parent of PID 4097",
+"alt": "Social post by Trideep: thrilled to share I called fork and became a parent; fork returned the child PID to me and 0 to my kid",
+"format": "post",
+"img": "face-9",
+"name": "Trideep Sasmal",
+"handle": "Parent process · PID 4096 · 1h",
+"badge": "#ProudParent",
+"fs": 31,
+"text": "Thrilled to share that I just called **fork()** and became a parent 👶\n\nSame code. Same open files. Different PID. fork() returned **4097** to me and **0** to my kid. That's how we tell each other apart.\n\nI promise to call **wait()**, so they never become a zombie. #Parenting #ProcessTree",
+"media": "stage-10",
+"media_h": 330,
+"stats": "👍 4,097   💬 2 return values   🔁 1 fork"
+},
+{
+"id": "u2-11",
+"hall": "How many times does it print hi?",
+"alt": "Terminal: a program with three fork calls prints hi 8 times; the student wrote 3 in the exam",
+"format": "terminal",
+"caption": "exam: how many times does this print \"hi\"?",
+"lines": [
+"$ cat q.c",
+"fork();",
+"fork();",
+"fork();",
+"printf(\"hi\\n\");",
+"$ ./q | wc -l",
+"8",
+"! me in the exam: 3",
+"# each fork() doubles the processes:",
+"# 1 → 2 → 4 → 8. every one prints once."
+]
+},
+{
+"id": "u2-12",
+"hall": "Fork bomb ransom note",
+"alt": "Ransom note in cut-out magazine letters: while(1) fork(); we have your process table",
+"format": "ransom",
+"kicker": "do not run this in the lab",
+"bg": "dark",
+"lines": [
+"WE HAVE YOUR",
+"PROCESS TABLE",
+"while(1)",
+"fork();"
+],
+"fs": 88,
+"sub": "1 → 2 → 4 → 8 → … the **fork bomb** doubles\nevery loop. no free PIDs, no new terminal.\ndo not run this in the lab."
+},
+{
+"id": "u2-13",
+"hall": "Orphans adopted by PID 1",
+"alt": "Newspaper front page: parent process exits, three orphans adopted by PID 1, with a photo of Trideep pointing on stage",
+"format": "headline",
+"size": "tall",
+"img": "stage-9",
+"focus": "60% 45%",
+"img_h": 610,
+"paper": "The Kernel Times",
+"date": "Thursday · Unit 2 · Vol. 0x02",
+"headline": "Parent process exits; three orphans adopted by PID 1",
+"sub": "\"init takes every orphan,\" says a source close to the kernel.",
+"caption": "PID 1 points at the next orphan in the process tree.",
+"body": "In a sudden exit on Thursday, process 4096 terminated without waiting for its three children. The kernel re-parented all three to init, PID 1, within microseconds. Init now calls wait() on each child when it ends, so none of them can stay a zombie. Neighbouring processes called the parent \"always busy\" and \"never really there\". The children are still running and doing fine. Their PPID now reads 1."
+},
+{
+"id": "u2-14",
+"hall": "You can't kill a zombie",
+"alt": "Terminal: kill -9 does not remove a zombie process; killing its parent lets init adopt it and reap it",
+"format": "terminal",
+"fs": 28,
+"caption": "trying to kill a zombie with kill -9",
+"lines": [
+"$ ps -o pid,ppid,stat,cmd",
+"  PID  PPID STAT CMD",
+" 4097  4096 Z    [a.out] <defunct>",
+"$ kill -9 4097",
+"$ ps | grep defunct",
+" 4097 Z    [a.out] <defunct>",
+"! it's already dead. you can't kill it again.",
+"# its parent never called wait().",
+"$ kill 4096",
+"+ init (PID 1) adopts 4097, calls wait(). gone."
+]
+},
+{
+"id": "u2-15",
+"hall": "Many-to-one vs one-to-one",
+"alt": "Two rows: Trideep rejects the many-to-one thread model where one blocking call blocks everyone, and approves one-to-one where siblings keep running",
+"format": "duo",
+"fs": 42,
+"rows": [
+{
+"img": "stage-9",
+"focus": "58% 46%",
+"text": "**many-to-one**:\none thread calls `read()`,\nthe whole process blocks"
+},
+{
+"img": "stage-10",
+"focus": "48% 46%",
+"text": "**one-to-one**:\none thread blocks,\nits siblings keep running"
+}
+]
+},
+{
+"id": "u2-16",
+"hall": "Galaxy brain: 1000 users",
+"alt": "Four levels from dumb to enlightened ways to serve 1000 users: one by one, a process per user, a thread per user, a thread pool",
+"format": "brain",
+"fs": 38,
+"rows": [
+"serve 1000 users one by one\n(user 1000 waits a week)",
+"`fork()` a process per user\n(a new address space every time)",
+"a **thread** per user\n(shares memory, cheap to create)",
+"a **thread pool**: 16 threads already waiting, reused forever"
+]
+},
+{
+"id": "u2-17",
+"hall": "Admission granted",
+"alt": "Hand-drawn scroll: admission letter from the long-term scheduler moving a process from New to Ready",
+"format": "scroll",
+"title": "Admission\nGranted",
+"body": "the **long-term scheduler** admits you\nfrom **New** to the **Ready** queue.\nplease bring a healthy mix of\nCPU bursts and I/O bursts.",
+"sign": "long-term scheduler (runs rarely)",
+"seal": "NEW → READY"
+},
+{
+"id": "u2-18",
+"hall": "How often schedulers wake up",
+"alt": "Hand-drawn bar chart: the long-term scheduler runs rarely, the medium-term sometimes, the short-term scheduler all the time",
+"format": "chart",
+"title": "how often each scheduler wakes up",
+"ylabel": "runs per minute",
+"xlabel": "",
+"bars": [
+[
+"long-term",
+0.06
+],
+[
+"medium-term",
+0.35
+],
+[
+"short-term",
+0.95
+]
+],
+"notes": [
+{
+"x": 0.167,
+"y": 0.06,
+"text": "minutes apart.\npicks who gets in.",
+"dx": -110,
+"dy": -150,
+"w": 260
+},
+{
+"x": 0.5,
+"y": 0.35,
+"text": "swaps you out to disk when RAM is tight",
+"dx": -130,
+"dy": -170,
+"w": 270
+},
+{
+"x": 0.833,
+"y": 0.95,
+"text": "every ~100 ms.\npicks who runs next.\nmust be FAST.",
+"dx": -370,
+"dy": 20,
+"w": 300
+}
+]
+},
+{
+"id": "u2-19",
+"hall": "Response vs turnaround",
+"alt": "Trideep with open hands on stage; response time is how fast he says great question, turnaround time is when he actually answers it",
+"format": "stage",
+"img": "stage-10",
+"fs": 60,
+"top": "**response time**: how fast\nI say \"great question!\"",
+"bottom": "**turnaround time**: when I\nactually answer it"
+},
+{
+"id": "u2-20",
+"hall": "Scheduling criteria at the canteen",
+"alt": "Handwritten notebook page explaining CPU utilization, throughput, turnaround, waiting and response time with a canteen",
+"format": "notebook",
+"title": "scheduling criteria, at the canteen",
+"title_fs": 80,
+"sub": "↑ = we want more · ↓ = we want less",
+"big_w": 110,
+"rows": [
+[
+"↑",
+"**CPU utilization**: the cook is never idle"
+],
+[
+"↑",
+"**throughput**: plates served per hour"
+],
+[
+"↓",
+"**turnaround**: order → samosa in hand"
+],
+[
+"↓",
+"**waiting**: time standing in the queue"
+],
+[
+"↓",
+"**response**: time till he says \"haan, 2 min\""
+]
+],
+"foot": "waiting time counts only the time in the queue, not the cooking.",
+"label_fs": 36,
+"big_fs": 90,
+"row_h": 128
+},
+{
+"id": "u2-21",
+"hall": "Wanted: Shortest Remaining",
+"alt": "Wanted poster with Trideep's face: wanted for preempting a long job with 2 ms left because a 1 ms job arrived (SRTF)",
+"format": "wanted",
+"size": "tall",
+"img": "face-6",
+"sub": "for starving long jobs (SRTF)",
+"name": "\"Shortest Remaining\" Trideep",
+"crime": "for **preempting** a 40 ms job with 2 ms left, because a 1 ms job walked in",
+"reward": "1 ms of CPU"
+},
+{
+"id": "u2-22",
+"hall": "Predicting the future",
+"alt": "A Claude-Code-style terminal predicts the next CPU burst with exponential averaging, with Trideep as a sticker",
+"format": "spinner",
+"caption": "SJF, before every single decision",
+"prompt": "how long will this process's next CPU burst be?",
+"lines": [
+"⏺ Read(burst_history.log)",
+"  ⎿  last bursts: 6, 4, 6, 4, 13 ms",
+"⏺ Math(τ(n+1) = α·t(n) + (1−α)·τ(n), α = ½)",
+"  ⎿  next burst ≈ 9 ms. probably."
+],
+"verb": "Predicting the future",
+"meta": "exponential averaging · esc to give up",
+"tip": "SJF is optimal. it just needs a time machine.",
+"img": "cut-10",
+"img_h": 40
+},
+{
+"id": "u2-23",
+"hall": "After 32 hours of aging",
+"alt": "Cutout sticker of Trideep raising his hand high: a low-priority process after aging, which arrived at priority 127 and reached 0",
+"format": "sticker",
+"img": "cut-6",
+"side": "right",
+"img_h": 72,
+"top": "my priority after\n32 hours of **aging**:",
+"bottom": "arrived at 127. now at 0.",
+"fs": 60,
+"labels": [
+{
+"text": "THIS important",
+"x": 46,
+"y": 24,
+"kind": "bubble",
+"rot": -4,
+"size": 38
+}
+]
+},
+{
+"id": "u2-24",
+"hall": "Galaxy brain: time quantum",
+"alt": "Four levels from dumb to enlightened choices of the round robin time quantum",
+"format": "brain",
+"fs": 38,
+"rows": [
+"q = 1 hour\n(congrats, it's FCFS)",
+"q = 1 µs\n(the CPU only does **context switches**)",
+"q = 10–100 ms\n(a switch costs ~10 µs)",
+"pick **q** so ~80% of CPU bursts finish inside one slice"
+]
+},
+{
+"id": "u2-25",
+"hall": "Card: Round Robin",
+"alt": "Collectible card for the Round Robin scheduler with moves Time Slice and Timer Interrupt, weakness q too small",
+"format": "card",
+"size": "tall",
+"img": "stage-9",
+"focus": "58% 45%",
+"photo_h": 660,
+"kind": "Scheduler · preemptive",
+"name": "Round Robin",
+"hp": "100",
+"moves": [
+[
+"Time Slice",
+"q",
+"Every process gets **q** ms, then goes to the back of the queue."
+],
+[
+"Timer Interrupt",
+"10",
+"Kicks the running process back to **Ready**. Cannot be blocked."
+]
+],
+"weakness": "q too small",
+"resist": "starvation",
+"retreat": "1 switch",
+"flavor": "Fair to everyone, best friend of no one. Average waiting time is often longer than SJF."
+},
+{
+"id": "u2-26",
+"hall": "Multilevel queue tier list",
+"alt": "Tier list showing multilevel queue scheduling: system processes on top, interactive, batch, and student jobs that run only when every queue above is empty",
+"format": "tierlist",
+"title": "multilevel queue = a tier list",
+"tiers": [
+[
+"S",
+[
+"system processes"
+]
+],
+[
+"A",
+[
+"interactive: editor, music (RR)"
+]
+],
+[
+"B",
+[
+"batch jobs (FCFS)"
+]
+],
+[
+"F",
+[
+"student jobs: run only when every queue above is **empty**",
+"no promotion. ever."
+]
+]
+]
+},
+{
+"id": "u2-27",
+"hall": "CPU-bound process starter pack",
+"alt": "Starter pack for a CPU-bound process: long bursts, ignores I/O, one core at 100%, hates the timer, demoted in MLFQ, causes the convoy effect",
+"format": "starter",
+"title": "CPU-bound process starter pack",
+"items": [
+[
+"🧮",
+"CPU bursts longer than the lecture"
+],
+[
+"🙉",
+"ignores I/O for hours"
+],
+[
+"🔥",
+"one core at 100%"
+],
+[
+"⏰",
+"hates the timer interrupt"
+],
+[
+"📉",
+"demoted to the bottom queue in **MLFQ**"
+],
+[
+"🐢",
+"makes the I/O-bound kids wait (**convoy**)"
+]
+]
+},
+{
+"id": "u2-28",
+"hall": "attention.exe was preempted",
+"alt": "A retro error box over Trideep's stage photo: attention.exe was preempted because its time quantum of 8 minutes expired",
+"format": "dialog",
+"img": "stage-10",
+"top": 74,
+"caption": "every lecture, minute 8:",
+"title": "attention.exe",
+"icon": "warn",
+"message": "Process **attention.exe** was preempted.\nReason: **time quantum** expired (8 min).\nState: Running → **Ready**.",
+"buttons": [
+"Back of queue",
+"Raise priority"
+]
+},
+{
+"id": "u2-29",
+"hall": "Load balancer, Monday",
+"alt": "Retro dialog box: CPU 0 has 14 processes and CPU 3 has none; options push migration, pull migration or leave it for processor affinity",
+"format": "dialog",
+"bg": "#2f6f8f",
+"top": 58,
+"caption": "a 4-core CPU, every monday:",
+"title": "Load Balancer",
+"icon": "question",
+"message": "CPU 0 has **14** processes in its queue.\nCPU 3 has **0**.\nMove some? They lose their warm cache\n(**processor affinity**).",
+"buttons": [
+"Push migration",
+"Pull migration",
+"Leave it"
+]
+},
+{
+"id": "u2-30",
+"hall": "EDF vs rate monotonic",
+"alt": "Class chat: students choose between earliest deadline first and rate monotonic for their lab record, quiz and assignment",
+"format": "chat",
+"title": "Sem 3 survivors 📚",
+"messages": [
+[
+"sys",
+"Sunday 11:48 pm"
+],
+[
+"Riya",
+"lab record Monday, quiz Tuesday, assignment Friday. where do I start"
+],
+[
+"me",
+"**EDF**: earliest deadline first. lab record. now."
+],
+[
+"Aman",
+"I use **rate monotonic**. the quiz comes every 7 days, the assignment every 30. shorter period = higher priority, forever"
+],
+[
+"Riya",
+"can EDF fit all three?"
+],
+[
+"me",
+"if total load ≤ 100%, EDF meets every deadline"
+],
+[
+"Riya",
+"my load is 140%"
+],
+[
+"sys",
+"Riya is now a soft real-time system"
+]
+]
+},
+{
+"id": "u2-31",
+"hall": "The process iceberg",
+"alt": "Iceberg chart of process topics from the easy ones at the surface to zombies, orphans and PID 0 at the bottom",
+"format": "iceberg",
+"size": "tall",
+"title": "The process iceberg",
+"levels": [
+[
+"the surface",
+[
+"\"a program that is running\"",
+"PID",
+"ps"
+]
+],
+[
+"slightly wet",
+[
+"ready vs running vs waiting",
+"the PCB",
+"context switch"
+]
+],
+[
+"getting cold",
+[
+"fork() returns twice",
+"exec() replaces you",
+"copy-on-write"
+]
+],
+[
+"deep",
+[
+"zombies (exited, not reaped)",
+"orphans adopted by PID 1",
+"medium-term scheduler swaps you out"
+]
+],
+[
+"abyss",
+[
+"the ready queue is a linked list of PCBs",
+"PID 0: the idle task that runs when nobody is ready"
+]
+]
+],
+"fs": 34
+},
+{
+"id": "u2-32",
+"hall": "Program vs process",
+"alt": "Inspirational quote with Trideep on stage: a program is a recipe, a process is me cooking it at 2 am with a program counter and a stack of plates",
+"format": "quote",
+"img": "stage-9",
+"focus": "70% 50%",
+"fs": 52,
+"quote": "A program is a recipe. A **process** is me cooking it at 2 am: program counter on step 4, stack full of dirty plates.",
+"by": "Trideep, keynote, ring 0"
+}
+]
