@@ -122,6 +122,14 @@ const files = (n) => ({ pdf: `slides/unit${n}.pdf`, pptx: `slides/unit${n}.pptx`
 // The "made by" meme: cutout photo + hand-drawn stack (SVG, wobbled by a turbulence filter).
 // Shown directly only on the home page; elsewhere it opens when the name in the footer is hovered or tapped.
 const SITE = "https://trideep.vercel.app/";
+// Claude-style spark: twelve rounded rays of uneven length around one centre (drawn, not the real logo file)
+function spark(cx, cy, r) {
+  const wob = [0.05, -0.07, 0.03, 0.08, -0.04, 0.06, -0.08, 0.02, 0.07, -0.05, 0.04, -0.03];
+  return wob.map((w, i) => {
+    const a = (i * Math.PI) / 6 + w, l = r * (i % 2 ? 0.68 : 0.96) * (1 + w);
+    return `M${cx} ${cy}L${(cx + l * Math.cos(a)).toFixed(1)} ${(cy + l * Math.sin(a)).toFixed(1)}`;
+  }).join("");
+}
 function selfMeme(id) {
   const frames = ["main()", "attend_lecture()", "explain_paging()", "draw_this_stack()", "chai_break()"];
   const bw = 210, bh = 46, bx = 470, base = 452;
@@ -135,7 +143,7 @@ function selfMeme(id) {
   <figure class="self-meme">
     <svg viewBox="0 0 720 600" role="img" aria-labelledby="${id}-t">
       <title id="${id}-t">Trideep Sasmal at a lectern with one hand raised flat, next to a hand-drawn call stack of five frames.
-        Text: the stack grows up to here (it actually grows down). An orange starburst says thinking.</title>
+        Text: the stack grows up to here (it actually grows down). An orange spark says Lecturing… (esc to interrupt).</title>
       <defs><filter id="${id}-rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
         <feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>
       <image href="img/trideep-cutout.webp" x="0" y="72" width="430" height="352"/>
@@ -146,11 +154,12 @@ function selfMeme(id) {
         <path d="M455 ${topY + 6} L 455 ${base - 8}" class="hd-line"/>
         <path d="M447 ${base - 20} l 8 12 l 8 -12" class="hd-line"/>
         <path d="M${bx - 6} ${base + 4} q ${bw / 2 + 6} 10 ${bw + 12} 0" class="hd-line"/>
-        <path d="M86 486 l 0 -28 M86 514 l 0 28 M58 500 l -28 0 M114 500 l 28 0 M66 480 l -18 -18 M106 480 l 18 -18 M66 520 l -18 18 M106 520 l 18 18" class="hd-spark"/>
       </g>
-      <text x="318" y="54" class="hd-h">the stack grows up to here</text>
-      <text x="420" y="${base + 40}" class="hd-s">(it actually grows down ↓)</text>
-      <text x="150" y="${base + 50}" class="hd-s spark">thinking…</text>
+      <text x="312" y="54" class="hd-h">the stack grows up to here</text>
+      <text x="436" y="${base + 38}" class="hd-s">(it actually grows down ↓)</text>
+      <a href="#/core-dump" class="dump" aria-label="Lecturing… (a hidden page)">
+        <path d="${spark(52, 548, 30)}" class="hd-spark"/>
+        <text x="94" y="556" class="hd-spin">Lecturing… <tspan class="sp-meta">(esc to interrupt)</tspan></text></a>
     </svg>
     <figcaption><a class="hand-link" href="${SITE}" target="_blank" rel="noopener">trideep.vercel.app ↗</a>
       <span class="who-line">Trideep Sasmal (InsightLegion) made these slides</span></figcaption>
@@ -306,9 +315,101 @@ const pages = {
   },
 
   notfound() {
-    return `<h1>Page not found</h1><p><a href="#/">Back to the course home</a>.</p>`;
+    return `<h1>Page not found</h1><p><code>Segmentation fault</code>: this address is not mapped. <a href="#/">Back to the course home</a>.</p>
+      <p class="note">Some pages are not in any menu. A superuser would know the magic word.</p>`;
+  },
+
+  // Hidden page (no menu link): reached by typing "sudo", or by clicking the "Lecturing…" spark in the home-page meme.
+  "core-dump"() {
+    return {
+      html: `
+      <h1>Hall of memes</h1>
+      <p class="lede"><code>Segmentation fault (core dumped)</code>. You are now reading memory nobody was supposed to read.
+      Every meme has its number in the corner, like <code>#u3-07</code>.</p>
+      <div class="hall-bar"><div class="chips" role="group" aria-label="Show memes from"></div>
+        <button type="button" class="btn btn-sm ghost" id="hall-shuffle">Shuffle</button></div>
+      <p class="status" id="hall-status">Loading the core dump…</p>
+      <div class="hall" id="hall"></div>
+      <dialog class="lb" id="lb" aria-label="Meme">
+        <figure><img alt=""><figcaption><span class="lb-t"></span><span class="lb-n"></span></figcaption></figure>
+        <div class="lb-bar">
+          <button type="button" class="btn btn-sm ghost" data-lb="-1" aria-label="Previous meme">←</button>
+          <a class="btn btn-sm yellow" download>Download</a>
+          <button type="button" class="btn btn-sm ghost" data-lb="1" aria-label="Next meme">→</button>
+          <button type="button" class="btn btn-sm grey" data-lb="x">Close</button>
+        </div>
+      </dialog>`,
+      after: hall,
+    };
   },
 };
+
+const GROUPS = { me: "Trideep larp", me2: "Trideep larp", unit1: "Unit 1", unit2: "Unit 2", unit3: "Unit 3", unit4: "Unit 4", unit5: "Unit 5", unit6: "Unit 6", general: "Student life" };
+async function hall() {
+  const sig = { signal: pageCtl.signal };
+  const grid = $("#hall"), status = $("#hall-status"), chips = $(".hall-bar .chips"), lb = $("#lb");
+  let all;
+  try {
+    all = await (await fetch("memes/index.json", sig)).json();
+  } catch (e) {
+    if (e.name !== "AbortError") status.textContent = "Could not read the core dump. Try reloading.";
+    return;
+  }
+  const labels = [...new Set(all.map((m) => GROUPS[m.group] || m.group))];
+  let list = all, pick = "All", at = 0;
+  chips.innerHTML = ["All", ...labels].map((l) => {
+    const n = l === "All" ? all.length : all.filter((m) => (GROUPS[m.group] || m.group) === l).length;
+    return `<button type="button" class="chip" aria-pressed="${l === "All"}">${esc(l)} <span>${n}</span></button>`;
+  }).join("");
+  function show() {
+    list = pick === "All" ? all : all.filter((m) => (GROUPS[m.group] || m.group) === pick);
+    status.textContent = `${list.length} memes. Tap one to open it.`;
+    grid.innerHTML = list.map((m, i) => `<button type="button" class="mm" data-i="${i}">
+      <img src="${m.src}" width="${m.w}" height="${m.h}" loading="lazy" alt="${esc(m.alt)}">
+      <span><b>#${esc(m.id)}</b> ${esc(m.title)}</span></button>`).join("");
+  }
+  function open(i) {
+    at = (i + list.length) % list.length;
+    const m = list[at], im = $("img", lb);
+    im.src = m.src; im.alt = m.alt; im.width = m.w; im.height = m.h;
+    $(".lb-t", lb).textContent = m.title;
+    $(".lb-n", lb).textContent = `#${m.id}`;
+    const a = $("a[download]", lb);
+    a.href = m.src; a.setAttribute("download", `${m.id}.webp`);
+    if (!lb.open) lb.showModal();
+  }
+  chips.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    chips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
+    pick = b.firstChild.textContent.trim();
+    show();
+  });
+  $("#hall-shuffle").addEventListener("click", () => {
+    all = all.map((m) => [Math.random(), m]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    show();
+  });
+  grid.addEventListener("click", (e) => { const b = e.target.closest(".mm"); if (b) open(+b.dataset.i); });
+  lb.addEventListener("click", (e) => {
+    const k = e.target.closest("[data-lb]")?.dataset.lb;
+    if (k === "x" || e.target === lb) lb.close();
+    else if (k) open(at + +k);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!lb.open) return;
+    if (e.key === "ArrowRight") open(at + 1);
+    if (e.key === "ArrowLeft") open(at - 1);
+  }, sig);
+  show();
+}
+
+// typing "sudo" anywhere (outside form fields) opens the hidden page
+let typed = "";
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.key.length !== 1) return;
+  typed = (typed + e.key.toLowerCase()).slice(-4);
+  if (typed === "sudo") { typed = ""; location.hash = "#/core-dump"; }
+});
 
 /* ---------- menu (bottom sheet on phones) ---------- */
 const side = $("#side"), fab = $("#fab"), scrim = $("#scrim");

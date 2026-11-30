@@ -1,0 +1,92 @@
+[
+{"id": "me-01", "hall": "Kill -9 energy", "alt": "Trideep at the lectern pointing at the audience; caption: when one process uses 100% CPU for three hours", "format": "stage", "img": "stage-9",
+ "top": "you. yes, you.\nPID 4096.", "bottom": "100% CPU for 3 hours?", "fs": 82,
+ "labels": [{"text": "sudo kill -9 4096", "x": 74, "y": 44, "kind": "mono", "rot": -4}]},
+
+{"id": "me-02", "hall": "Let me explain", "alt": "Trideep with hands open explaining; caption: it's not a bug, it's a race condition", "format": "stage", "img": "stage-10",
+ "top": "\"it's not a bug\"", "bottom": "\"it's a race condition\"", "fs": 84},
+
+{"id": "me-03", "hall": "Lecturing… (esc to interrupt)", "alt": "A terminal in the style of Claude Code shows the prompt 'explain paging to 60 students at 9 am' and a spinner that says Lecturing", "format": "spinner",
+ "caption": "me at 9:00 am, booting up for the OS lecture", "prompt": "explain paging to 60 students who just woke up",
+ "lines": ["⏺ Read(unit5.pdf)", "  ⎿  Read 49 slides", "⏺ Bash(make chai --strong)", "  ⎿  chai ready. caffeine level: 92%"],
+ "verb": "Lecturing", "meta": "47m 12s · ↓ 3 chai · esc to interrupt", "tip": "students can't press esc. they tried.", "img": "cut-10", "img_h": 46},
+
+{"id": "me-04", "hall": "The context switch: the movie", "alt": "Movie poster with Trideep at the lectern, titled The Context Switch", "format": "poster", "size": "tall", "img": "stage-9", "focus": "60% 50%",
+ "kicker": "this summer, one process will be interrupted", "tagline": "He saved the registers.\nHe saved the day.", "title": "The Context\nSwitch",
+ "credits": "a scheduler production · starring PID 1 · with Timer Interrupt as itself · music by the cooling fan · PCB design by the kernel", "rating": "RATED R — FOR RING 0"},
+
+{"id": "me-05", "hall": "Nutrition facts: one OS lecture", "alt": "Nutrition facts label for one OS lecture by Trideep", "format": "label", "img": "face-10",
+ "name": "One OS lecture, by Trideep (InsightLegion)", "serving": "50 min", "calories": "0",
+ "rows": [["Chai", "2 cups", "180%"], ["Page faults", "14", ""], ["  of which: in students' brains", "14", ""], ["Context switches", "∞", "∞%"], ["Bad jokes", "7 g", "350%"], ["Deadlocks", "1", "(resolved)"], ["Sleep", "0 g", "0%"]],
+ "note": "* Percent Daily Values are based on a 2 GHz brain. May contain traces of Banker's algorithm. Not a substitute for reading Galvin."},
+
+{"id": "me-06", "hall": "Process card: Trideep", "alt": "Collectible card for Trideep as a process with HP and moves", "format": "card", "size": "tall", "img": "stage-6", "focus": "50% 38%",
+ "kind": "Process · state: RUNNING", "name": "Trideep", "hp": "120",
+ "moves": [["Context Switch", "60", "Save all registers. Opponent forgets what they were doing."], ["Explain Paging", "90", "Flip 3 page tables. Hits the whole class."]],
+ "weakness": "8 am slots", "resist": "deadlocks", "retreat": "☕☕", "flavor": "Seen at the lectern measuring how high the stack grows. It actually grows down."},
+
+{"id": "me-07", "hall": "trideep.exe has stopped responding", "alt": "A retro error box over Trideep's stage photo: trideep.exe has stopped responding, reason: student asked when the exam is", "format": "dialog", "img": "stage-10",
+ "title": "trideep.exe", "icon": "error", "message": "trideep.exe has stopped responding.\nReason: a student asked **\"is this in the exam?\"**",
+ "buttons": ["Wait for it", "End task", "Core dump"], "top": 70},
+
+{"id": "me-08", "hall": "Promoted from Ready to Running", "alt": "Social post: Thrilled to announce I've been promoted from Ready to Running", "format": "post", "img": "face-9",
+ "name": "Trideep Sasmal", "handle": "PID 1 · Process at InsightLegion · 2h", "badge": "#OpenToWork",
+ "text": "Thrilled to announce that after 3 years in the **ready queue**, I have been promoted to **Running** 🚀\n\nGrateful to the scheduler for believing in me. Huge thanks to the timer interrupt for keeping me humble.\n\nBack to Ready in 10 ms. #RoundRobin #Grateful",
+ "media": "stage-9", "media_h": 360, "stats": "👍 4,096   💬 512   🔁 64 context switches"},
+
+{"id": "me-09", "hall": "Certificate of surviving deadlocks", "alt": "Hand-drawn scroll on orange: certificate that the holder survived unit 4 deadlocks", "format": "scroll",
+ "title": "Certified\nDeadlock Survivor", "body": "held a resource, waited for another,\nno pre-emption, circular wait…\nand still made it to unit 5.", "sign": "Trideep, chief kernel officer", "seal": "RING 0"},
+
+{"id": "me-10", "hall": "Galaxy brain: waiting", "alt": "Four levels from dumb to enlightened ways of waiting for a lock", "format": "brain",
+ "rows": ["`while(lock);`\n(burn the CPU)", "`sleep(1)` and check again", "**semaphore**: sleep till someone signals", "explain all three from a lectern with a mic, like it's a TED talk"]},
+
+{"id": "me-11", "hall": "Understanding vs time", "alt": "Hand-drawn line chart of student understanding over the semester with dips at Banker's algorithm and paging", "format": "chart",
+ "title": "class understanding over the semester", "xlabel": "weeks →", "ylabel": "understanding",
+ "points": [[0, 0.2], [0.12, 0.45], [0.25, 0.62], [0.38, 0.58], [0.48, 0.12], [0.56, 0.4], [0.7, 0.66], [0.78, 0.08], [0.88, 0.5], [1, 0.95]],
+ "notes": [{"x": 0.48, "y": 0.12, "text": "Banker's algorithm", "dx": -150, "dy": 16, "w": 280}, {"x": 0.78, "y": 0.08, "text": "\"the TLB is a cache of the page table\"", "dx": -30, "dy": 16, "w": 260}, {"x": 1, "y": 0.95, "text": "night before the exam", "dx": -330, "dy": -20, "w": 300}]},
+
+{"id": "me-12", "hall": "The Kernel Times", "alt": "Newspaper front page: Local student explains virtual memory, nobody's RAM is safe", "format": "headline", "size": "tall", "img": "stage-6", "focus": "50% 40%",
+ "paper": "The Kernel Times", "date": "Tuesday · Semester 3 · Vol. 0x1F", "headline": "Local student explains virtual memory; nobody's RAM is safe",
+ "sub": "Witnesses say he raised his hand \"this high\" to show where the stack ends. It grows down.", "caption": "Trideep, seen measuring the stack by hand.",
+ "body": "In a stunning lecture on Tuesday, a third-semester student told 60 people that every program thinks it owns all the memory. \"They are all lying to each other, and the OS lets them,\" he said. Page tables were drawn. A TLB was mentioned. One student reportedly understood thrashing by experiencing it. When asked for comment, the CPU said it was busy."},
+
+{"id": "me-13", "hall": "Wise words", "alt": "Inspirational quote with Trideep: there is no such thing as a free lunch, only a free frame list", "format": "quote", "img": "stage-9", "focus": "70% 50%",
+ "quote": "There is no such thing as free memory. There is only a free-frame list.", "by": "Trideep, on stage, probably"},
+
+{"id": "me-14", "hall": "Class group chat", "alt": "Class group chat where students ask about the exam and Trideep replies about deadlocks", "format": "chat", "title": "OS sem 3 🔥 (no spam)",
+ "messages": [["sys", "Today"], ["Riya", "is unit 4 in the exam??"], ["Aman", "bro which unit is deadlock"], ["me", "unit 4 is deadlock"], ["Aman", "ok so is unit 4 in the exam"], ["Riya", "wait for him to answer first"], ["Aman", "no YOU wait for him"], ["me", "congratulations, you two are now a **deadlock** 🙏"], ["sys", "Riya and Aman left the group"]]},
+
+{"id": "me-15", "hall": "Lectern tier list", "alt": "Tier list of things that happen during an OS lecture", "format": "tierlist", "title": "Things that happen in my OS lecture",
+ "tiers": [["S", ["chai", "Gantt chart drawn live", "\"it grows DOWN\""]], ["A", ["Banker's algorithm", "dining philosophers"]], ["B", ["round robin", "the mic works"]], ["C", ["projector warming up", "\"is this in the exam?\""]], ["F", ["8 am slot", "WiFi"]]]},
+
+{"id": "me-16", "hall": "OS lecturer starter pack", "alt": "Starter pack: chai, whiteboard marker, laptop with htop, a lectern photo of Trideep", "format": "starter", "title": "OS lecturer starter pack", "img": "cut-9",
+ "items": [["☕", "chai #2 (the first one is for booting)"], ["🖊️", "marker that only works for the word 'kernel'"], ["💻", "htop open \"for vibes\""], ["🍝", "spaghetti code example"], ["🔒", "a lock nobody released"]]},
+
+{"id": "me-17", "hall": "Presenting: paging", "alt": "Trideep presenting a slide titled Page tables and frames, with his hand at the top of the slide", "format": "slide", "size": "slide",
+ "kicker": "UNIT 5 · LECTURE 21", "title": "Page tables &\nframes", "bullets": ["your program: \"I own all the memory\"", "the OS: \"sure you do, buddy\""],
+ "labels": [{"text": "how high the stack grows\n(it grows down)", "x": 78, "y": 15, "kind": "hand", "size": 34}]},
+
+{"id": "me-18", "hall": "The iceberg", "alt": "Iceberg chart of OS topics from easy on top to cursed at the bottom", "format": "iceberg", "size": "tall", "title": "The OS course iceberg",
+ "levels": [["the surface", ["\"an OS manages hardware\"", "processes", "FCFS"]], ["slightly wet", ["round robin", "semaphores", "paging"]], ["getting cold", ["Banker's algorithm", "Belady's anomaly", "TLB shootdown"]], ["deep", ["priority inversion on Mars", "the dirty bit", "C-LOOK"]], ["abyss", ["\"it grows down\"", "zombie processes adopted by init", "the 8 am lecture"]]]},
+
+{"id": "me-19", "hall": "Wanted: zombie process", "alt": "Wanted poster with Trideep's face: wanted for leaving zombie processes", "format": "wanted", "size": "tall", "img": "face-9",
+ "name": "\"Trideep\" Sasmal", "crime": "for forking 40 children and never calling `wait()`", "reward": "1 PCB"},
+
+{"id": "me-20", "hall": "Receipt: one lecture", "alt": "Receipt for one OS lecture listing chai, page faults and context switches", "format": "receipt", "caption": "the real cost of one OS lecture",
+ "shop": "KERNEL CHAI & CO.", "items": [["chai x2", "₹40"], ["whiteboard marker (dead)", "₹30"], ["page faults x14", "free*"], ["context switches", "₹0.0001 ea"], ["dignity", "-₹∞"], ["1 student who got it", "priceless"]],
+ "total": "₹70 + sanity", "foot": "*paid in disk time. thank you, come again (at 9 am)"},
+
+{"id": "me-21", "hall": "It grows down", "alt": "Big typography poster: the stack grows down", "format": "big", "theme": "yellow", "kicker": "a reminder from the lectern", "text": "the stack\ngrows\n==down.==", "fs": 170, "foot": "— Trideep, every lecture, while pointing up"},
+
+{"id": "me-22", "hall": "Sticker: I am the scheduler", "alt": "Cutout sticker of Trideep at the lectern with the caption I am the scheduler", "format": "sticker", "img": "cut-9", "side": "center", "img_h": 70,
+ "top": "you get a time slice.\nyou get a time slice.", "bottom": "everyone gets 10 ms"},
+
+{"id": "me-23", "hall": "Busy waiting vs sleeping", "alt": "Two rows: serious Trideep rejects busy waiting, happy Trideep approves semaphores", "format": "duo",
+ "rows": [{"img": "stage-9", "focus": "58% 46%", "text": "`while (!ready) ;`\nspinning at 100% CPU"}, {"img": "stage-10", "focus": "48% 46%", "text": "`sem_wait(&ready);`\nsleep until someone wakes you"}]},
+
+{"id": "me-24", "hall": "So what did this lecture cost?", "alt": "Handwritten notebook page: so what did this lecture cost, 50 minutes, 2 chai, 14 page faults, cost zero rupees", "format": "notebook",
+ "title": "So what did this lecture cost?", "sub": "Measured from my own brain's log, not estimated.",
+ "rows": [["50m", "one lecture → one confused class"], ["2", "chai"], ["14", "page faults (students)"], ["3", "context switches to Instagram"], ["1", "student who got paging"]],
+ "hero": {"kicker": "fees · per student", "value": "₹0.00", "strike": "₹14,010", "strike_label": "without the free notes"},
+ "foot": "Priced per lecture: 1 chai input · 2 doubts output · ∞ cache misses"}
+]

@@ -1,0 +1,242 @@
+[
+{
+"id": "me-01",
+"group": "me",
+"title": "Kill -9 energy",
+"alt": "Trideep at the lectern pointing at the audience; caption: when one process uses 100% CPU for three hours",
+"src": "memes/me/me-01.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "me-02",
+"group": "me",
+"title": "Let me explain",
+"alt": "Trideep with hands open explaining; caption: it's not a bug, it's a race condition",
+"src": "memes/me/me-02.webp",
+"w": 1080,
+"h": 1080,
+"format": "stage"
+},
+{
+"id": "me-03",
+"group": "me",
+"title": "Lecturing… (esc to interrupt)",
+"alt": "A terminal in the style of Claude Code shows the prompt 'explain paging to 60 students at 9 am' and a spinner that says Lecturing",
+"src": "memes/me/me-03.webp",
+"w": 1080,
+"h": 1080,
+"format": "spinner"
+},
+{
+"id": "me-04",
+"group": "me",
+"title": "The context switch: the movie",
+"alt": "Movie poster with Trideep at the lectern, titled The Context Switch",
+"src": "memes/me/me-04.webp",
+"w": 1080,
+"h": 1350,
+"format": "poster"
+},
+{
+"id": "me-05",
+"group": "me",
+"title": "Nutrition facts: one OS lecture",
+"alt": "Nutrition facts label for one OS lecture by Trideep",
+"src": "memes/me/me-05.webp",
+"w": 1080,
+"h": 1080,
+"format": "label"
+},
+{
+"id": "me-06",
+"group": "me",
+"title": "Process card: Trideep",
+"alt": "Collectible card for Trideep as a process with HP and moves",
+"src": "memes/me/me-06.webp",
+"w": 1080,
+"h": 1350,
+"format": "card"
+},
+{
+"id": "me-07",
+"group": "me",
+"title": "trideep.exe has stopped responding",
+"alt": "A retro error box over Trideep's stage photo: trideep.exe has stopped responding, reason: student asked when the exam is",
+"src": "memes/me/me-07.webp",
+"w": 1080,
+"h": 1080,
+"format": "dialog"
+},
+{
+"id": "me-08",
+"group": "me",
+"title": "Promoted from Ready to Running",
+"alt": "Social post: Thrilled to announce I've been promoted from Ready to Running",
+"src": "memes/me/me-08.webp",
+"w": 1080,
+"h": 1080,
+"format": "post"
+},
+{
+"id": "me-09",
+"group": "me",
+"title": "Certificate of surviving deadlocks",
+"alt": "Hand-drawn scroll on orange: certificate that the holder survived unit 4 deadlocks",
+"src": "memes/me/me-09.webp",
+"w": 1080,
+"h": 1080,
+"format": "scroll"
+},
+{
+"id": "me-10",
+"group": "me",
+"title": "Galaxy brain: waiting",
+"alt": "Four levels from dumb to enlightened ways of waiting for a lock",
+"src": "memes/me/me-10.webp",
+"w": 1080,
+"h": 1080,
+"format": "brain"
+},
+{
+"id": "me-11",
+"group": "me",
+"title": "Understanding vs time",
+"alt": "Hand-drawn line chart of student understanding over the semester with dips at Banker's algorithm and paging",
+"src": "memes/me/me-11.webp",
+"w": 1080,
+"h": 1080,
+"format": "chart"
+},
+{
+"id": "me-12",
+"group": "me",
+"title": "The Kernel Times",
+"alt": "Newspaper front page: Local student explains virtual memory, nobody's RAM is safe",
+"src": "memes/me/me-12.webp",
+"w": 1080,
+"h": 1350,
+"format": "headline"
+},
+{
+"id": "me-13",
+"group": "me",
+"title": "Wise words",
+"alt": "Inspirational quote with Trideep: there is no such thing as a free lunch, only a free frame list",
+"src": "memes/me/me-13.webp",
+"w": 1080,
+"h": 1080,
+"format": "quote"
+},
+{
+"id": "me-14",
+"group": "me",
+"title": "Class group chat",
+"alt": "Class group chat where students ask about the exam and Trideep replies about deadlocks",
+"src": "memes/me/me-14.webp",
+"w": 1080,
+"h": 1080,
+"format": "chat"
+},
+{
+"id": "me-15",
+"group": "me",
+"title": "Lectern tier list",
+"alt": "Tier list of things that happen during an OS lecture",
+"src": "memes/me/me-15.webp",
+"w": 1080,
+"h": 1080,
+"format": "tierlist"
+},
+{
+"id": "me-16",
+"group": "me",
+"title": "OS lecturer starter pack",
+"alt": "Starter pack: chai, whiteboard marker, laptop with htop, a lectern photo of Trideep",
+"src": "memes/me/me-16.webp",
+"w": 1080,
+"h": 1080,
+"format": "starter"
+},
+{
+"id": "me-17",
+"group": "me",
+"title": "Presenting: paging",
+"alt": "Trideep presenting a slide titled Page tables and frames, with his hand at the top of the slide",
+"src": "memes/me/me-17.webp",
+"w": 1200,
+"h": 900,
+"format": "slide"
+},
+{
+"id": "me-18",
+"group": "me",
+"title": "The iceberg",
+"alt": "Iceberg chart of OS topics from easy on top to cursed at the bottom",
+"src": "memes/me/me-18.webp",
+"w": 1080,
+"h": 1350,
+"format": "iceberg"
+},
+{
+"id": "me-19",
+"group": "me",
+"title": "Wanted: zombie process",
+"alt": "Wanted poster with Trideep's face: wanted for leaving zombie processes",
+"src": "memes/me/me-19.webp",
+"w": 1080,
+"h": 1350,
+"format": "wanted"
+},
+{
+"id": "me-20",
+"group": "me",
+"title": "Receipt: one lecture",
+"alt": "Receipt for one OS lecture listing chai, page faults and context switches",
+"src": "memes/me/me-20.webp",
+"w": 1080,
+"h": 1080,
+"format": "receipt"
+},
+{
+"id": "me-21",
+"group": "me",
+"title": "It grows down",
+"alt": "Big typography poster: the stack grows down",
+"src": "memes/me/me-21.webp",
+"w": 1080,
+"h": 1080,
+"format": "big"
+},
+{
+"id": "me-22",
+"group": "me",
+"title": "Sticker: I am the scheduler",
+"alt": "Cutout sticker of Trideep at the lectern with the caption I am the scheduler",
+"src": "memes/me/me-22.webp",
+"w": 1080,
+"h": 1080,
+"format": "sticker"
+},
+{
+"id": "me-23",
+"group": "me",
+"title": "Busy waiting vs sleeping",
+"alt": "Two rows: serious Trideep rejects busy waiting, happy Trideep approves semaphores",
+"src": "memes/me/me-23.webp",
+"w": 1080,
+"h": 1080,
+"format": "duo"
+},
+{
+"id": "me-24",
+"group": "me",
+"title": "So what did this lecture cost?",
+"alt": "Handwritten notebook page: so what did this lecture cost, 50 minutes, 2 chai, 14 page faults, cost zero rupees",
+"src": "memes/me/me-24.webp",
+"w": 1080,
+"h": 1080,
+"format": "notebook"
+}
+]
