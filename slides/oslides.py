@@ -389,7 +389,9 @@ class Deck:
         p = OUT / f"unit{self.unit}.pptx"
         self.prs.save(p)
         if pdf:
-            subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(OUT), str(p)],
+            # own profile per unit: parallel soffice runs on one profile fail silently
+            prof = f"-env:UserInstallation=file:///tmp/claude-1001/lo-unit{self.unit}"
+            subprocess.run(["soffice", prof, "--headless", "--convert-to", "pdf", "--outdir", str(OUT), str(p)],
                            check=True, capture_output=True)
         print(f"{p.name}: {len(self.prs.slides)} slides")
         return p
@@ -427,3 +429,27 @@ def credit_and_path(deck, filename, width=1600):
     path, cr = commons(filename, width)
     deck.credits.append(cr)
     return path, "Image: " + cr
+
+
+def sheet(unit, dpi=40, cols=4, per=16):
+    """Render decks/unitN.pdf to contact sheets (16 slides each) for a visual check; returns the PNG paths."""
+    import glob, tempfile
+    from PIL import Image
+    tmp = Path(tempfile.mkdtemp(prefix=f"sheet{unit}-", dir="/tmp/claude-1001"))
+    subprocess.run(["pdftoppm", "-r", str(dpi), "-png", str(OUT / f"unit{unit}.pdf"), str(tmp / "p")], check=True)
+    fs = sorted(glob.glob(str(tmp / "p-*.png")))
+    outs = []
+    for k in range(0, len(fs), per):
+        ims = [Image.open(f) for f in fs[k:k + per]]
+        w, h = ims[0].size
+        rows = (len(ims) + cols - 1) // cols
+        m = Image.new("RGB", (w * cols + 6 * (cols - 1), h * rows + 6 * (rows - 1)), "#666")
+        for i, im in enumerate(ims):
+            m.paste(im, ((i % cols) * (w + 6), (i // cols) * (h + 6)))
+        o = tmp / f"sheet-{k // per + 1}.png"
+        m.save(o); outs.append(str(o))
+    return outs
+
+
+if __name__ == "__main__" and len(sys.argv) > 1:  # python oslides.py N -> print contact-sheet paths
+    print("\n".join(sheet(int(sys.argv[1]))))
