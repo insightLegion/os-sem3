@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 import markdown
 
-CREDIT = "Course instructor: Prof. Sayani Manna &nbsp;|&nbsp; Prepared by Trideep Sasmal (InsightLegion)"
+CREDIT = "Course instructor: Prof. Sayani Manna"
 CSS = """
 @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
 body { font-family: Arial, 'Liberation Sans', sans-serif; font-size: 10.5pt; line-height: 1.45; color: #111; }

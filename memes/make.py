@@ -5,6 +5,7 @@
 
 Each spec file is a JSON list. The file name is the group (unit1 .. unit6, me, general).
 Every meme: {"id": "u3-07", "hall": "short title for the hall page", "alt": "what the image shows, for screen readers", "format": "<name>", ...fields}.
+Tags for the hall are worked out from the text (CONCEPTS below); add "tags": [..] to a meme to add your own.
 Optional on every meme: "size": "sq" (1080x1080, default) | "tall" (1080x1350) | "wide" (1200x675) | "slide" (1200x900).
 Text fields take light markup: **bold**, ==highlight==, ~~strike~~, `code`, and "\n" for a line break.
 
@@ -605,6 +606,44 @@ def page(m):
             f'<body><div class="meme" style="width:{w}px;height:{h}px">{inner}</div></body></html>'), w, h
 
 
+# Tags for the hall page: OS concepts found in the meme text, plus a style tag and "trideep" when his photo is in it.
+CONCEPTS = [
+    ("system calls", r"syscall|system call|\btrap|strace|mode bit|kernel mode|user mode|ring 0|privileged"),
+    ("kernel design", r"monolithic|microkernel|layered|hybrid|loadable module"),
+    ("security", r"security|authenticat|proxy|permission|password"),
+    ("virtual machines", r"hypervisor|virtual machine|\bvms?\b|guest os"),
+    ("types of OS", r"\bbatch\b|time-sharing|real-time|embedded|generation|mobile os|distributed"),
+    ("processes", r"kill|stopped responding|process state|\bpcb\b|context switch|fork|zombie|orphan|exec|\bpid\b|ready queue"),
+    ("threads", r"thread"),
+    ("CPU scheduling", r"schedul|migration|load balanc|processor affinity|fcfs|\bsjf\b|srtf|round robin|quantum|convoy|aging|starv|\bedf\b|rate monotonic|gantt|mlfq|multilevel|turnaround|response time|time slice"),
+    ("race conditions", r"race condition|count\+\+|critical section|atomic|lost update"),
+    ("locks & semaphores", r"semaphore|mutex|\blocks?\b|test-and-set|peterson|spinlock|busy.wait|\bmonitor|condition variable|wait\(\)|signal\(\)"),
+    ("classic sync problems", r"producer|consumer|bounded buffer|readers|writers|philosopher|barber"),
+    ("message passing", r"message passing|mailbox|send\(|receive|\bpipe|\bipc\b"),
+    ("deadlock", r"deadlock|beautiful cycle|coffman|circular wait|hold and wait|banker|safe state|unsafe|wait-for|livelock|ostrich"),
+    ("memory", r"address|segmentation fault|null pointer|stack overflow|cache miss|cold cache|\bmmu\b|limit register|base register|fragmentation|compaction|first.fit|best.fit|worst.fit|heap|stack grows|out of memory|oom"),
+    ("paging", r"\bpages?\b|page fault|page table|\btlb\b|\bframes?\b|virtual memory|thrash|working set|dirty|belady|\blru\b|\bfifo\b|second chance|\bnru\b|swap|copy-on-write|demand paging"),
+    ("I/O", r"interrupt|polling|\bdma\b|driver|spool|i/o"),
+    ("disks", r"\bdisk|seek|sstf|\bscan\b|c-scan|c-look|look algorithm|cylinder|raid|bad block|boot block|sector"),
+    ("file systems", r"access method|sequential access|direct access|\bfiles?\b|inode|director|\bfat\b|hard link|soft link|symlink|bit vector|allocation|/dev"),
+]
+STYLE = {"stage": "photo caption", "poster": "movie poster", "card": "trading card", "wanted": "wanted poster", "headline": "newspaper",
+         "quote": "quote", "sticker": "sticker", "slide": "keynote", "duo": "nah / yeah", "post": "social post", "zine": "cut & paste",
+         "ransom": "cut & paste", "chat": "group chat", "terminal": "terminal", "spinner": "terminal", "notebook": "handwritten",
+         "scroll": "handwritten", "chart": "graph", "big": "typography", "label": "parody", "receipt": "parody", "dialog": "error box",
+         "tierlist": "tier list", "iceberg": "iceberg", "brain": "galaxy brain", "starter": "starter pack"}
+
+
+def tags_for(m):
+    text = json.dumps({k: v for k, v in m.items() if k not in ("id", "format", "group", "img", "media", "_wh")}, ensure_ascii=False).lower()
+    hits = sorted(((len(re.findall(rx, text)), t) for t, rx in CONCEPTS), reverse=True)
+    out = [t for n, t in hits if n][:3]
+    out += m.get("tags", [])  # a spec may add its own
+    out.append(STYLE.get(m["format"], m["format"]))
+    if re.search(r'"(stage|cut|face)-', json.dumps(m)): out.append("trideep")
+    return list(dict.fromkeys(out))
+
+
 def main(prefixes):
     from playwright.sync_api import sync_playwright
     from PIL import Image
@@ -651,8 +690,8 @@ def main(prefixes):
         if f.exists():
             w, h = SIZES[m.get("size", "sq")]
             index.append({"id": m["id"], "group": m["group"], "title": m["hall"], "alt": m.get("alt", m["hall"]),
-                          "src": f"memes/{m['group']}/{m['id']}.webp", "w": w, "h": h, "format": m["format"]})
-    (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=0))
+                          "src": f"memes/{m['group']}/{m['id']}.webp", "w": w, "h": h, "format": m["format"], "tags": tags_for(m)})
+    (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
     print(f"{len(todo) - len(bad)} rendered, {len(index)} in index")
     for i, e in bad: print("FAILED", i, e)
 

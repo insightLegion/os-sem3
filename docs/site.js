@@ -203,9 +203,9 @@ const pages = {
       <h1>Unit ${u.n}: ${esc(u.title)}</h1>
       <div class="meta"><span><b>${u.lectures}</b> lectures</span><span><b>${u.slides}</b> slides</span><span><b>${u.questions}</b> questions</span></div>
       <div class="actions">
-        <a class="btn yellow" href="${f.pdf}" target="_blank" rel="noopener">${icon("book")}<span>Slides <span class="long">(PDF)</span></span></a>
-        <a class="btn blue" href="${f.pptx}" download>${icon("download")}<span><span class="long">Download </span>PPTX</span></a>
-        <a class="btn grey" href="${f.asg}" target="_blank" rel="noopener">${icon("clip")}<span>Assignment</span></a>
+        <a class="btn yellow" href="${f.pdf}" target="_blank" rel="noopener">${icon("book")}<span>Slides.pdf</span></a>
+        <a class="btn blue" href="${f.pptx}" download>${icon("download")}<span>Slides.pptx</span></a>
+        <a class="btn grey" href="${f.asg}" target="_blank" rel="noopener">${icon("clip")}<span>Assignment.pdf</span></a>
       </div>
       <div class="viewer" id="viewer"></div>
       <h2>About this unit</h2>
@@ -219,8 +219,8 @@ const pages = {
       ${meme(u.meme)}
       ${n < 6 ? `<p><a class="btn yellow" href="#/unit-${n + 1}">Next: Unit ${n + 1} ${icon("arrow")}</a></p>` : ""}`,
       after: () => viewer($("#viewer"), [
-        { label: "Slides", url: f.pdf, download: f.pptx, dl: "Download PPTX", jump: u.summary, jumpLabel: "Skip to summary" },
-        { label: "Assignment", url: f.asg, download: f.asg, dl: "Download PDF", jump: u.partC, jumpLabel: "Skip to Part C" },
+        { label: "Slides", url: f.pdf, download: f.pdf, dl: "Download slides (PDF)", jump: u.summary, jumpLabel: "Skip to summary" },
+        { label: "Assignment", url: f.asg, download: f.asg, dl: "Download assignment (PDF)", jump: u.partC, jumpLabel: "Skip to Part C" },
       ]),
     };
   },
@@ -281,7 +281,7 @@ const pages = {
       </ul>
       <span class="tag">Presenting or editing</span>
       <ul>
-        <li><strong>Download PPTX</strong> gives the editable deck. It opens in PowerPoint, Google Slides, Keynote and LibreOffice Impress.</li>
+        <li><strong>Slides.pptx</strong> gives the editable deck; the download button inside the viewer saves the PDF you are reading. It opens in PowerPoint, Google Slides, Keynote and LibreOffice Impress.</li>
         <li>Slides fade in by themselves when you present; the PDF shows the final state of each slide.</li>
         <li>Speaker notes in the PPTX hold extra explanation and the answers to the Test yourself questions.</li>
         <li>In the viewer: arrow keys or Page Up / Page Down move between pages; Full screen works on phones too.</li>
@@ -302,7 +302,7 @@ const pages = {
         <li>Tanenbaum, Bos: <em>Modern Operating Systems</em>, 4th ed., Pearson.</li>
       </ol>
       <h2>Credits</h2>
-      <p>Course instructor: Prof. Sayani Manna. Slides, assignments and this site: Trideep Sasmal (InsightLegion).</p>
+      <p>Course instructor, course content and assignments: Prof. Sayani Manna. Slides and design: Trideep Sasmal (InsightLegion).</p>
       <p>The slide design takes its cue from MIT 6.033 lecture slides (MIT OpenCourseWare). Photos and some diagrams in the
       slides come from Wikimedia Commons under public-domain or Creative Commons licences; each one is credited on its slide and
       on the last slide of each deck.</p>
@@ -328,6 +328,8 @@ const pages = {
       Every meme has its number in the corner, like <code>#u3-07</code>.</p>
       <div class="hall-bar"><div class="chips" role="group" aria-label="Show memes from"></div>
         <button type="button" class="btn btn-sm ghost" id="hall-shuffle">Shuffle</button></div>
+      <div class="hall-find"><input type="search" id="hall-q" placeholder="Search: deadlock, paging, group chat, trideep…" aria-label="Search memes by tag or words">
+        <div class="tags" id="hall-tags" role="group" aria-label="Topics"></div></div>
       <p class="status" id="hall-status">Loading the core dump…</p>
       <div class="hall" id="hall"></div>
       <dialog class="lb" id="lb" aria-label="Meme">
@@ -359,23 +361,32 @@ async function hall() {
   all.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)); // Trideep first, then units, then the rest
   const labels = [...new Set(all.map((m) => GROUPS[m.group] || m.group))];
   let list = all, pick = "All", at = 0;
+  const q = $("#hall-q"), cloud = $("#hall-tags");
+  const count = {};
+  all.forEach((m) => m.tags.forEach((t) => { count[t] = (count[t] || 0) + 1; }));
+  cloud.innerHTML = Object.keys(count).sort((a, b) => count[b] - count[a]).slice(0, 22)
+    .map((t) => `<button type="button" class="tg">${esc(t)}</button>`).join("");
   chips.innerHTML = ["All", ...labels].map((l) => {
     const n = l === "All" ? all.length : all.filter((m) => (GROUPS[m.group] || m.group) === l).length;
     return `<button type="button" class="chip" aria-pressed="${l === "All"}">${esc(l)} <span>${n}</span></button>`;
   }).join("");
   function show() {
-    list = pick === "All" ? all : all.filter((m) => (GROUPS[m.group] || m.group) === pick);
-    status.textContent = `${list.length} memes. Tap one to open it.`;
-    grid.innerHTML = list.map((m, i) => `<button type="button" class="mm" data-i="${i}">
+    const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    list = all.filter((m) => (pick === "All" || (GROUPS[m.group] || m.group) === pick) &&
+      words.every((w) => `${m.id} ${m.title} ${m.alt} ${m.tags.join(" ")}`.toLowerCase().includes(w)));
+    status.textContent = list.length ? `${list.length} memes. Tap one to open it.` : "No memes match. Try another tag.";
+    cloud.querySelectorAll(".tg").forEach((b) => b.setAttribute("aria-pressed", String(q.value === b.textContent)));
+    grid.innerHTML = list.map((m, i) => `<figure class="mm"><button type="button" class="mm-open" data-i="${i}">
       <img src="${m.src}" width="${m.w}" height="${m.h}" loading="lazy" alt="${esc(m.alt)}">
-      <span><b>#${esc(m.id)}</b> ${esc(m.title)}</span></button>`).join("");
+      <span><b>#${esc(m.id)}</b> ${esc(m.title)}</span></button>
+      <div class="tags">${m.tags.map((t) => `<button type="button" class="tg">${esc(t)}</button>`).join("")}</div></figure>`).join("");
   }
   function open(i) {
     at = (i + list.length) % list.length;
     const m = list[at], im = $("img", lb);
     im.src = m.src; im.alt = m.alt; im.width = m.w; im.height = m.h;
     $(".lb-t", lb).textContent = m.title;
-    $(".lb-n", lb).textContent = `#${m.id}`;
+    $(".lb-n", lb).textContent = `#${m.id} · ${m.tags.join(" · ")}`;
     const a = $("a[download]", lb);
     a.href = m.src; a.setAttribute("download", `${m.id}.webp`);
     if (!lb.open) lb.showModal();
@@ -391,7 +402,16 @@ async function hall() {
     all = all.map((m) => [Math.random(), m]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
     show();
   });
-  grid.addEventListener("click", (e) => { const b = e.target.closest(".mm"); if (b) open(+b.dataset.i); });
+  function byTag(e) { // a tag anywhere filters by it; the same tag again clears the filter
+    const t = e.target.closest(".tg");
+    if (!t) return false;
+    q.value = q.value === t.textContent ? "" : t.textContent;
+    show();
+    return true;
+  }
+  grid.addEventListener("click", (e) => { if (byTag(e)) return; const b = e.target.closest(".mm-open"); if (b) open(+b.dataset.i); });
+  cloud.addEventListener("click", byTag);
+  q.addEventListener("input", show);
   lb.addEventListener("click", (e) => {
     const k = e.target.closest("[data-lb]")?.dataset.lb;
     if (k === "x" || e.target === lb) lb.close();
