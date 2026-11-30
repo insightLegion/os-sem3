@@ -1,4 +1,4 @@
-"""Unit 5: Memory management. Builds decks/unit5.pptx + .pdf. Every number on a slide is computed here."""
+"""Unit 5: Memory management. Builds docs/slides/unit5.pptx + .pdf. Every number on a slide is computed here."""
 # Gap check (Nov 2026) against the syllabus, the teacher's notes (Unit 5, L1, L2, L4, Unit 3, numericals),
 # Lab 5 sheets, Silberschatz ch. 8-9, Tanenbaum ch. 3, Stallings ch. 7-8 and MIT 6.033 L3. Missing or thin before:
 #  1. Next fit (teacher's Unit 3 notes)                    -> placement slide + worked example on Lab 5 data

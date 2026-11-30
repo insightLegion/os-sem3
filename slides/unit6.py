@@ -1,4 +1,4 @@
-"""Unit 6: I/O, file and disk management. Builds decks/unit6.pptx + .pdf (at most 50 compact slides).
+"""Unit 6: I/O, file and disk management. Builds docs/slides/unit6.pptx + .pdf (at most 50 compact slides).
 Every number on a slide is computed here. Long worked numericals live in assignments/unit6.py.
 
 Gap check (Nov 2026). Sources: syllabus unit 6, teacher's Unit 6/7 slides and File and I/O L2/L3,

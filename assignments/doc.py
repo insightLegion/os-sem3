@@ -34,7 +34,8 @@ def render(md_path):
     body = markdown.markdown(md_path.read_text(), extensions=["tables", "fenced_code", "md_in_html"])
     html = f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{body}</body></html>"
     from playwright.sync_api import sync_playwright
-    out = md_path.with_suffix(".pdf")
+    out = Path(__file__).resolve().parent.parent / "docs" / "assignments" / (md_path.stem + ".pdf")
+    out.parent.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page()

@@ -14,7 +14,7 @@ from pptx.oxml.ns import qn
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
-OUT = ROOT.parent / "decks"
+OUT = ROOT.parent / "docs" / "slides"
 
 BLACK = RGBColor(0, 0, 0)
 ACCENT = RGBColor(0xF0, 0x6E, 0x6E)      # MIT salmon
@@ -630,7 +630,7 @@ def credit_and_path(deck, filename, width=1600):
 
 
 def sheet(unit, dpi=40, cols=4, per=16):
-    """Render decks/unitN.pdf to contact sheets (16 slides each) for a visual check; returns the PNG paths."""
+    """Render docs/slides/unitN.pdf to contact sheets (16 slides each) for a visual check; returns the PNG paths."""
     import glob, tempfile
     from PIL import Image
     tmp = Path(tempfile.mkdtemp(prefix=f"sheet{unit}-", dir="/tmp/claude-1001"))

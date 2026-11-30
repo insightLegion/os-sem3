@@ -1,7 +1,7 @@
 """Unit 2: Processes, threads and CPU scheduling. Build: ~/.venvs/os-sem3/bin/python slides/unit2.py
 
 Every number on a scheduling slide comes from schedule() / rt_schedule() below; the asserts check the
-simulator against the worked answers in the teacher's notes (unit2,3,4/unit 2.pdf, slides 20-28).
+simulator against the worked answers in the teacher's notes (material/unit2-4/unit 2.pdf, slides 20-28).
 
 Gap check (old deck of 91 slides vs syllabus, teacher's unit 2.pdf slides 1-39, Silberschatz ch. 3, 4, 6, lab sheets).
 Deck: at most 50 compact slides. "A" = worked out in assignments/unit2.py (it imports the simulator above the DECK line).
