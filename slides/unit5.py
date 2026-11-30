@@ -1,4 +1,26 @@
 """Unit 5: Memory management. Builds decks/unit5.pptx + .pdf. Every number on a slide is computed here."""
+# Gap check (Nov 2026) against the syllabus, the teacher's notes (Unit 5, L1, L2, L4, Unit 3, numericals),
+# Lab 5 sheets, Silberschatz ch. 8-9, Tanenbaum ch. 3, Stallings ch. 7-8 and MIT 6.033 L3. Missing or thin before:
+#  1. Next fit (teacher's Unit 3 notes)                    -> placement slide + worked example on Lab 5 data
+#  2. Lab 5 first/best/worst fit with shrinking holes      -> solution table + best-fit step table
+#  3. Fixed vs variable partitions side by side; the "dynamic partitions have internal fragmentation" trap
+#  4. Fragmentation numbers: last-page waste, 50-percent rule; free-space tracking (bitmap vs linked list)
+#  5. Garbage collection approaches (teacher's L2): reference counting, mark and sweep, generational
+#  6. Buddy system (worked, computed) and slab allocation (Linux)
+#  7. Address-split exercises, MIT hex translation, Lab 5 page-translation data (incl. invalid page)
+#  8. TLB numericals easy -> medium -> hard (required hit ratio, two-level + TLB), EAT chart, TLB reach
+#  9. Hierarchical paging: two-level 10/10/12 split numerical, "how many levels", x86-64 four-level, 5-level
+# 10. Hashed page tables; inverted page table size numerical; comparison of table structures; page-size trade-offs
+# 11. Segmentation hardware and a segment-table numerical
+# 12. Copy-on-write (fork; MIT fork demo), memory-mapped files, minor vs major faults
+# 13. Demand-paging EAT with dirty victims (hard numerical); frame allocation (equal vs proportional),
+#     global vs local replacement; page-fault frequency; thrashing analogy
+# 14. More replacement examples (4 frames FIFO/LRU/OPT/SC traces), faults-vs-frames chart, aging (additional
+#     reference bits), enhanced second chance, LFU and MFU traces, replacement in Linux / Windows
+# 15. Real systems: /proc/meminfo, swap, Android / iOS low-memory killers; Intel 80386, Atlas (history)
+# 16. Plain-words slides, test-yourself questions, exam traps
+# Brief v2: the deck is capped at 50 compact slides (old slides merged with d.panels / d.region). The teacher's
+# numericals, the Lab 5 data and the longer gap-list numericals are solved in full in assignments/unit5.py.
 import math, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -20,10 +42,11 @@ def img(name):
 def simulate(ref, n, algo):
     """Frame slots after each reference. Returns (states, faults, rbits); rbits only meaningful for 'sc'."""
     slots, states, faults, rstates = [None] * n, [], [], []
-    last, order, R, ptr = {}, [], [0] * n, 0
+    last, order, R, ptr, cnt = {}, [], [0] * n, 0, {}
     for t, p in enumerate(ref):
         if p in slots:
             faults.append(False)
+            cnt[p] += 1
             if algo == "sc":
                 R[slots.index(p)] = 1
         else:
@@ -34,6 +57,9 @@ def simulate(ref, n, algo):
                 i = order.pop(0)
             elif algo == "lru":
                 i = min(range(n), key=lambda k: last[slots[k]])
+            elif algo in ("lfu", "mfu"):  # count since load; ties go to the oldest page (FIFO order)
+                pick = min if algo == "lfu" else max
+                i = pick(order, key=lambda k: cnt[slots[k]]); order.remove(i)
             elif algo == "opt":
                 def nxt(k):
                     try:
@@ -46,7 +72,8 @@ def simulate(ref, n, algo):
                     R[ptr] = 0; ptr = (ptr + 1) % n
                 i = ptr; R[i] = 0; ptr = (ptr + 1) % n
             slots[i] = p
-            if algo in ("fifo", "opt"):
+            cnt[p] = 1
+            if algo in ("fifo", "opt", "lfu", "mfu"):
                 order.append(i)
         last[p] = t
         states.append(list(slots)); rstates.append(list(R))
@@ -64,6 +91,25 @@ tf = {a: sum(simulate(TREF, 3, a)[1]) for a in ("fifo", "lru", "opt")}
 assert (tf["fifo"], tf["lru"], tf["opt"]) == (6, 6, 5)  # teacher's answers
 
 
+def sc_queue(ref, n):
+    """Second chance as a FIFO queue (independent check of the clock version above)."""
+    q, faults = [], 0
+    for p in ref:
+        hit = next((e for e in q if e[0] == p), None)
+        if hit:
+            hit[1] = 1; continue
+        faults += 1
+        if len(q) == n:
+            while q[0][1]:
+                e = q.pop(0); e[1] = 0; q.append(e)
+            q.pop(0)
+        q.append([p, 0])
+    return faults
+
+
+assert sc_queue(REF, 3) == nf["sc"] and sc_queue(TREF, 3) == sum(simulate(TREF, 3, "sc")[1])
+
+
 def frame_rows(ref, n, algo, mark_r=False):
     states, faults, rb = simulate(ref, n, algo)
     rows = [["Ref"] + [str(p) for p in ref]]
@@ -79,18 +125,6 @@ def frame_rows(ref, n, algo, mark_r=False):
     rows.append(["Fault"] + ["F" if x else "" for x in faults])
     hl |= {(n + 1, t + 1) for t, x in enumerate(faults) if x}
     return rows, hl, sum(faults)
-
-
-def pr_slide(title, ref, n, algo, lines, notes, mark_r=False):
-    """Frame table plus a few lines below it (rule of the algorithm, fault count)."""
-    rows, hl, k = frame_rows(ref, n, algo, mark_r)
-    cw = min(0.85, 11.4 / len(ref))
-    s = d.table(title, rows, hl=hl, size=16 if len(ref) > 12 else 20, col_w=[1.0] + [cw] * len(ref), mono=True,
-                notes=notes)
-    y = 1.75 + min(0.55 * len(rows), 5.4) + 0.2
-    d.bullet_block(s, [ln.format(k=k, hits=len(ref) - k, n=len(ref)) for ln in lines], 0.9, y, W - 1.8, 6.95 - y,
-                   size=22, gap=6)
-    return k
 
 
 def fits(parts, procs, rule):
@@ -115,7 +149,7 @@ def column(dd, s, x, y, w, segs, total, height, size=16, labels_right=None):
     yy, pos = y, []
     for lab, sz, fill in segs:
         h = height * sz / total
-        dd.box(s, x, yy, w, h, lab, fill=fill, size=size if h > 0.32 else 11)
+        dd.box(s, x, yy, w, h, lab, fill=fill, size=size if h > 0.32 else 12)
         pos.append((yy, h)); yy += h
     return pos
 
@@ -129,40 +163,9 @@ def cells(dd, s, x, y, w, h, labels, fills=None, size=16, font=SANS, vertical=Tr
             dd.box(s, x + i * w, y, w, h, lab, fill=f, size=size, font=font)
 
 
-# ======================= slides =======================
-d.cover(["Logical and physical addresses", "Contiguous allocation and fragmentation", "Paging, TLB, protection",
-         "Virtual memory and page faults", "Page replacement algorithms"],
-        notes="Unit 5 of PCC-IT503. About 6 lectures. Course outcome CO5: analyze memory management techniques.")
-
-d.bullets("Agenda", ["Basic concepts: logical and physical addresses, MMU, binding",
-                     "Contiguous allocation: fixed and variable partitions, first / best / worst fit",
-                     "Fragmentation and compaction",
-                     "Paging: page table, TLB, effective access time, protection and sharing",
-                     "Virtual memory: locality, demand paging, page faults, working set, dirty bit",
-                     "Page replacement: Optimal, FIFO, Second Chance, NRU, LRU",
-                     "Numericals and practice questions"], numbered=True, size=26)
-
-d.bullets("Learning outcomes", ["**Explain** logical vs physical address and how the MMU maps them",
-                                "**Allocate** memory with first, best and worst fit; identify fragmentation",
-                                "**Translate** a logical address under paging; compute page-table size",
-                                "**Compute** effective access time with a TLB and with page faults",
-                                "**Trace** FIFO, Optimal, LRU and Second Chance; count page faults",
-                                "**Describe** page-fault handling, working set, dirty bit, thrashing"],
-          size=26, notes="These map to CO5 (Analyze, L4). Each outcome has a worked example later in the deck.")
-
-# ---------- Part 1: basics ----------
-d.statement("how does a program use memory?", "Every instruction fetch, load and store names an !!address!!.",
-            notes="Open with the question. A running program touches memory on every instruction.")
-
-ram, ram_cr = img("RAM Module (SDRAM-DDR4).jpg")
-d.split("Main memory: the basics", ["**Main memory (RAM)**: a large array of bytes, each with an **address**",
-                                     "CPU can access only **registers** and **main memory** directly",
-                                     "A program must be **loaded into memory** to run",
-                                     "RAM is **volatile** and limited: the OS must share it among processes"],
-        path=ram, caption="A DDR4 RAM module", credit=ram_cr,
-        notes="Every program and every file must be brought into main memory before the CPU can use it.")
 
 
+# ---------------- draw functions kept from the long deck ----------------
 def hier(dd, s):
     levels = [("Registers", 3.0, "pale"), ("Cache", 4.6, "pale"), ("Main memory (RAM)", 6.2, "accent"),
               ("Secondary storage (disk, SSD)", 7.8, "light")]
@@ -174,31 +177,19 @@ def hier(dd, s):
     dd.text(s, "larger,\ncheaper,\nslower", 11.85, 3.2, 1.3, 1.2, size=16, align="c")
 
 
-d.diagram("The memory hierarchy", hier, caption="the OS manages **main memory**; disk holds what does not fit",
-          notes="Memory management decides which part of which process sits in RAM at any time.")
-
-d.bullets("What does memory management do?", ["**Track** every memory location: allocated or free",
-                                              "**Allocate** memory to a process when it needs it",
-                                              "**Deallocate** memory when the process ends or releases it",
-                                              "**Protect** each process from the others and the OS from all",
-                                              "**Swap** processes between memory and disk when memory is short"],
-          takeaway="goal: keep many processes in memory, !!safely!! and !!efficiently!!",
-          notes="Definition for exams: memory management is the OS function that controls and coordinates main memory.")
-
-d.two_col("Dynamic loading and dynamic linking", "Dynamic loading",
-          ["A routine is **loaded only when it is called**", "Unused routines (e.g. error handlers) never load",
-           "Better memory use; done by the program"],
-          "Dynamic linking", ["**Linking is postponed** until run time", "A small **stub** locates the library routine",
-                              "One copy of a **shared library** (DLL, .so) serves all"],
-          notes="Both appear in the teacher's notes under basics. Static linking copies the library into every binary.")
-
-d.two_col("Logical vs physical address", "Logical address",
-          ["Generated by the **CPU**", "Also called **virtual address**", "User program sees only this",
-           "Set of all = **logical address space**"],
-          "Physical address", ["Seen by the **memory unit**", "Loaded into the memory-address register",
-                               "User cannot see it directly", "Set of all = **physical address space**"],
-          takeaway="the **MMU** maps logical to physical at run time",
-          notes="Compile-time and load-time binding give identical logical and physical addresses; execution-time binding gives different ones.")
+def layout(dd, s):
+    segs = [("stack  ↓", 1.0, "paleblue"), ("free", 1.6, "white"), ("heap  ↑", 0.9, "pale"),
+            ("data (globals)", 0.7, "light"), ("text (code)", 0.8, "light")]
+    y = 1.75
+    for lab, h, f in segs:
+        dd.box(s, 1.2, y, 3.2, h, lab, fill=f, size=18)
+        y += h
+    dd.text(s, "high address", 1.2, 1.35, 3.2, 0.4, size=14, color=GREY, align="c")
+    dd.text(s, "address 0", 1.2, y + 0.02, 3.2, 0.4, size=14, color=GREY, align="c")
+    d.bullet_block(s, ["`int g = 5;` (global) → **data**", "`p = malloc(100);` → **heap**, grows up",
+                       "local variables, return addresses → **stack**, grows down",
+                       "machine instructions → **text** (read-only, shareable)",
+                       "Linux: `cat /proc/self/maps` lists these regions"], 5.0, 1.8, 7.9, 4.4, size=22, gap=10)
 
 
 def binding(dd, s):
@@ -215,11 +206,6 @@ def binding(dd, s):
         dd.text(s, sub, x - 0.1, 4.75, 3.6, 1.1, size=17, align="c")
 
 
-d.diagram("Address binding: when are addresses fixed?", binding,
-          caption="most modern systems bind at !!execution time!!",
-          notes="Binding maps symbolic names to addresses. Execution-time binding is the one that needs hardware support.")
-
-
 def mmu(dd, s):
     dd.box(s, 0.6, 3.0, 1.7, 1.1, "CPU", size=28)
     dd.box(s, 4.3, 1.75, 3.6, 3.25, "", fill="none", line="grey", lw=1.5)
@@ -230,11 +216,6 @@ def mmu(dd, s):
     dd.arrow(s, 2.3, 3.57, 5.65, 3.57, "logical address\n**346**", size=18, label_dy=-0.85)
     dd.box(s, 10.2, 2.0, 2.4, 3.4, "memory", fill="light", size=24)
     dd.arrow(s, 6.55, 3.57, 10.2, 3.57, "physical address\n**14346**", size=18, label_dy=-0.85)
-
-
-d.diagram("The MMU: relocation register", mmu,
-          caption="physical = relocation register + logical: 14000 + 346 = !!14346!!",
-          notes="The Memory Management Unit is hardware inside the CPU. The user program never sees the real address.")
 
 
 def baselimit(dd, s):
@@ -252,19 +233,6 @@ def baselimit(dd, s):
             0.6, 1.8, W - 1.2, 0.5, size=18, align="c", color=GREY)
 
 
-d.diagram("Protection with base and limit registers", baselimit,
-          caption="every user-mode address is checked **in hardware**",
-          notes="Base = smallest legal physical address, limit = size of the range. Only the kernel can load these registers.")
-
-B, L = 300040, 120900
-d.bullets("Worked example: base and limit", [f"Base = `{B}`, limit = `{L}`",
-                                              f"Legal addresses: `{B}` to `{B + L - 1}`",
-                                              f"Address `{B + 100000}`: {B} ≤ it < {B + L}, so !!allowed!!",
-                                              f"Address `{B + L}`: not < base + limit, so !!trap!!",
-                                              f"Address `{B - 40}`: below base, so !!trap!!"],
-          size=26, notes="Classic Silberschatz numbers. Students often forget that base + limit itself is illegal.")
-
-
 def tree(dd, s):
     dd.box(s, 4.9, 1.75, 3.5, 0.7, "Memory management", fill="black", size=20)
     dd.box(s, 1.6, 2.95, 3.0, 0.65, "Contiguous", fill="pale", size=20)
@@ -272,18 +240,14 @@ def tree(dd, s):
     for x in (3.1, 10.0):
         dd.line(s, 6.65, 2.45, x, 2.95)
     left = [("Fixed partition\n(static)", 0.6), ("Variable partition\n(dynamic)", 3.0)]
-    right = [("Paging", 6.0), ("Multilevel\npaging", 7.45), ("Inverted\npaging", 8.9), ("Segmentation", 10.35),
-             ("Segmented\npaging", 11.8)]
+    right = [("Paging", 6.0), ("Multilevel\npaging", 7.45), ("Inverted\npaging", 8.9), ("Segment-\nation", 10.35),
+             ("Segment\n+ paging", 11.8)]
     for lab, x in left:
         dd.box(s, x, 4.2, 2.2, 0.95, lab, size=16)
         dd.line(s, 3.1, 3.6, x + 1.1, 4.2)
     for lab, x in right:
         dd.box(s, x - 0.05, 4.2, 1.35, 0.95, lab, size=13)
         dd.line(s, 10.0, 3.6, x + 0.62, 4.2)
-
-
-d.diagram("Memory management techniques", tree, caption="this unit: both branches, then **virtual memory**",
-          notes="From the teacher's notes. Contiguous: one block per process. Non-contiguous: a process is split into pieces.")
 
 
 def swap(dd, s):
@@ -295,19 +259,6 @@ def swap(dd, s):
     dd.text(s, "main memory", 1.5, 5.95, 2.6, 0.4, size=18, align="c")
     dd.arrow(s, 4.1, 3.25, 9.2, 3.25, "1  swap out", size=18)
     dd.arrow(s, 9.2, 4.85, 4.1, 4.85, "2  swap in", size=18)
-
-
-d.diagram("Swapping", swap, caption="a process moves **temporarily** to disk; more processes than fit in RAM can run",
-          notes="Swapping is from the teacher's notes. Swap time is mostly transfer time, proportional to the amount swapped.")
-
-# ---------- Part 2: contiguous ----------
-d.bullets("Contiguous memory allocation", ["Each process sits in **one contiguous block** of memory",
-                                           ("**Single partition**: OS in low memory, one user process in the rest",
-                                            ["Earliest systems; no multiprogramming"]),
-                                           ("**Multiple partitions**: several processes at once",
-                                            ["**Fixed** (static) partitions", "**Variable** (dynamic) partitions"]),
-                                           "A free block of memory is called a !!hole!!"],
-          notes="The OS keeps a table of which parts of memory are allocated and which are holes.")
 
 
 def fixed(dd, s):
@@ -328,19 +279,6 @@ def fixed(dd, s):
     dd.text(s, "pink =\n**internal fragmentation**", 9.6, 4.6, 3.4, 0.9, size=20)
 
 
-d.diagram("Fixed (static) partitioning", fixed,
-          caption="partitions are set at **system generation**; one process per partition",
-          notes="The number of partitions = degree of multiprogramming. Partitions may be equal or unequal in size.")
-
-d.two_col("Fixed partitions: pros and cons", "Advantages",
-          ["Simple to implement and manage", "Little OS overhead",
-           "Unequal sizes give **some flexibility**"],
-          "Disadvantages", ["**Internal fragmentation**", "Number of partitions limits active processes",
-                            "Process larger than the biggest partition cannot run",
-                            "Small jobs waste partition space"],
-          notes="From the teacher's L2 notes: advantages and disadvantages of unequal-size fixed partitions.")
-
-
 def variable(dd, s):
     tot, hgt = 64, 3.8
     snaps = [("start", [("OS", 8, "light"), ("P1 20", 20, "white"), ("P2 14", 14, "white"), ("P3 18", 18, "white"),
@@ -359,20 +297,6 @@ def variable(dd, s):
             dd.arrow(s, x + 2.1, 4.15, x + 3.0, 4.15, width=2)
 
 
-d.diagram("Variable (dynamic) partitioning", variable,
-          caption="each process gets **exactly** what it asks for; holes appear as processes leave (sizes in MB)",
-          notes="No internal fragmentation, but the free memory breaks into holes scattered across memory.")
-
-d.bullets("Choosing a hole: placement algorithms", [("**First fit**: the **first** hole that is big enough",
-                                                      ["Fast: stops searching early"]),
-                                                     ("**Best fit**: the **smallest** hole that is big enough",
-                                                      ["Searches the whole list; leaves the smallest leftover"]),
-                                                     ("**Worst fit**: the **largest** hole",
-                                                      ["Leaves the largest leftover hole"]),
-                                                     "First and best fit beat worst fit in time and storage use"],
-          notes="Exam definitions. Simulations show first fit is generally fastest; best and first are similar in storage use.")
-
-
 def fit_problem(dd, s):
     dd.text(s, "Partitions (in memory order)", 0.8, 1.8, 6, 0.4, size=20, bold=True)
     for i, p in enumerate(PARTS):
@@ -380,22 +304,6 @@ def fit_problem(dd, s):
     dd.text(s, "Processes (arrive in this order)", 0.8, 3.75, 6, 0.4, size=20, bold=True)
     for i, p in enumerate(PROCS):
         dd.box(s, 0.8 + i * 2.6, 4.3, 2.3, 0.9, f"P{i + 1} = {p} KB", fill="pale", size=20)
-
-
-d.diagram("Worked example: first, best and worst fit", fit_problem,
-          caption="fixed partitions, one process each: allocate with **first**, **best** and **worst** fit",
-          notes="This is the teacher's numerical 9. Let students try it before the next slide.")
-
-rows = [["Process", "Size", "First fit", "Best fit", "Worst fit"]]
-for k, p in enumerate(PROCS):
-    rows.append([f"P{k + 1}", f"{p} KB"] + [f"M{FIT[r][k] + 1} ({PARTS[FIT[r][k]]})" if FIT[r][k] is not None
-                                           else "waits" for r in ("first", "best", "worst")])
-hl = {(k + 1, c + 2) for c, r in enumerate(("first", "best", "worst")) for k in range(4) if FIT[r][k] is None}
-waste = {r: sum(PARTS[i] - p for i, p in zip(FIT[r], PROCS) if i is not None) for r in FIT}
-d.table("Solution: allocation table", rows, hl=hl, size=22, col_w=[1.7, 1.6, 2.6, 2.6, 2.6],
-        note=f"best fit places all four; internal fragmentation: first {waste['first']} KB, "
-             f"best {waste['best']} KB, worst {waste['worst']} KB",
-        notes="Pink cells: process cannot be placed. Internal fragmentation = partition size minus process size, summed.")
 
 
 def frag(dd, s):
@@ -412,20 +320,6 @@ def frag(dd, s):
     dd.text(s, "25 KB free,\nbut **no hole**\nfits 20 KB", 11.05, 4.45, 2.1, 1.2, size=16, color=ACCENT)
 
 
-d.diagram("Internal vs external fragmentation", frag,
-          caption="fragmentation: free memory that **cannot be used**",
-          notes="Internal: allocated block larger than the request. External: enough total free memory, but not contiguous.")
-
-d.two_col("Fragmentation: the two kinds", "Internal",
-          ["Unused space **inside** an allocated block", "Cause: fixed-size blocks or partitions",
-           "Seen in **fixed partitions**, **paging** (last page)", "Reduce: **smaller** blocks / pages"],
-          "External", ["Free space **between** blocks, in small holes", "Cause: processes load and leave",
-                       "Seen in **variable partitions**, segmentation",
-                       "Fix: **compaction** or **non-contiguous** allocation"],
-          takeaway="paging removes external fragmentation; internal stays (at most one page minus 1 byte per process)",
-          notes="Fifty-percent rule: with first fit, about 0.5 N blocks are lost to fragmentation for N allocated blocks.")
-
-
 def compaction(dd, s):
     before = [("OS", 8, "light"), ("P1", 10, "white"), ("8", 8, "pale"), ("P2", 12, "white"), ("6", 6, "pale"),
               ("P3", 10, "white"), ("10", 10, "pale")]
@@ -436,32 +330,6 @@ def compaction(dd, s):
     column(dd, s, 2.3, 2.1, 2.6, before, 64, 4.0, size=16)
     column(dd, s, 8.4, 2.1, 2.6, after, 64, 4.0, size=16)
     dd.arrow(s, 5.3, 4.1, 8.0, 4.1, "move processes\ntogether", size=18, label_dy=-0.95)
-
-
-d.diagram("Compaction", compaction,
-          caption="shuffle processes to one end: holes of 8 + 6 + 10 MB become **one 24 MB hole**",
-          notes="Compaction needs execution-time (dynamic) relocation. It is expensive: every moved byte is copied.")
-
-d.bullets("Compaction and other remedies", [("Compaction in **3 phases**",
-                                             ["Compute the new location of each block",
-                                              "Update every pointer by the distance its block moves",
-                                              "Move the data"]),
-                                            "Possible only with **dynamic relocation**; costly in CPU time",
-                                            ("**Garbage collection** (language level)",
-                                             ["Reference counting, mark and sweep, generational"]),
-                                            "Real cure: **non-contiguous allocation**: paging, segmentation"],
-          notes="Teacher's L2 notes list compaction phases and garbage collection as ways to fight external fragmentation.")
-
-# ---------- Part 3: paging ----------
-d.statement("what if a process need not be contiguous?", "Cut it into equal pieces and put each piece !!anywhere!!.")
-
-d.bullets("Paging: principle of operation", ["Physical memory is split into fixed-size **frames**",
-                                             "Logical memory is split into **pages** of the **same size**",
-                                             "Size is a power of 2: typically **4 KB**",
-                                             "Any page can go into **any free frame**",
-                                             "A **page table** per process maps page number → frame number"],
-          takeaway="no external fragmentation; process need not be contiguous",
-          notes="Page size = frame size. The OS keeps a frame table recording which frames are free.")
 
 
 def paging_model(dd, s):
@@ -483,10 +351,6 @@ def paging_model(dd, s):
         dd.arrow(s, 6.1, 2.57 + i * 0.85, 9.2, 2.1 + f * 0.53 + 0.26, width=1.5, color="accent")
 
 
-d.diagram("Paging model", paging_model, caption="contiguous for the program, **scattered** in physical memory",
-          notes="Same picture as Silberschatz figure 8.10. Read it row by row: page 0 is in frame 1, and so on.")
-
-
 def addr_split(dd, s):
     dd.box(s, 2.6, 2.2, 4.8, 1.0, "page number  **p**", fill="pale", size=24)
     dd.box(s, 7.4, 2.2, 3.4, 1.0, "page offset  **d**", fill="paleblue", size=24)
@@ -497,11 +361,6 @@ def addr_split(dd, s):
     dd.box(s, 2.6, 4.8, 4.8, 0.8, "20 bits → index into page table", fill="pale", size=18)
     dd.box(s, 7.4, 4.8, 3.4, 0.8, "12 bits", fill="paleblue", size=18)
     dd.text(s, "32-bit address,\n4 KB pages:", 0.3, 4.8, 2.2, 0.8, size=16, align="r")
-
-
-d.diagram("Splitting a logical address", addr_split,
-          caption="physical address = (frame number × page size) + offset",
-          notes="Because the page size is a power of 2, splitting the address is just taking high and low bits.")
 
 
 def paging_hw(dd, s, tlb=False):
@@ -539,22 +398,6 @@ def paging_hw(dd, s, tlb=False):
         dd.text(s, "TLB miss", 2.45, py + 0.35, 1.3, 0.4, size=13, color=GREY)
 
 
-d.diagram("Paging hardware", lambda dd, s: paging_hw(dd, s),
-          caption="the **page-table base register** (PTBR) points to the current process's table",
-          notes="Steps: split the address, index the page table with p, get frame f, join f with offset d.")
-
-PS, LA, PT = 1024, 2500, {0: 3, 1: 6, 2: 5, 3: 1}
-p_, d_ = divmod(LA, PS)
-PA = PT[p_] * PS + d_
-d.bullets("Worked example: address translation", [f"Page size = {PS} bytes; page table: " +
-                                                   ", ".join(f"{k}→{v}" for k, v in PT.items()),
-                                                   f"Logical address = `{LA}`",
-                                                   f"p = {LA} div {PS} = **{p_}**,  d = {LA} mod {PS} = **{d_}**",
-                                                   f"Page {p_} is in frame **{PT[p_]}**",
-                                                   f"Physical = {PT[p_]} × {PS} + {d_} = !!{PA}!!"],
-          numbered=True, notes="The same steps work for any page size. Use binary when the page size is a power of 2.")
-
-
 def alloc(dd, s):
     free_before = [14, 13, 18, 20, 15]
     dd.text(s, "before", 1.0, 1.65, 4.5, 0.4, size=20, bold=True, align="c")
@@ -571,42 +414,9 @@ def alloc(dd, s):
         dd.box(s, 10.5, 2.6 + i * 0.65, 1.2, 0.65, str(f), fill="pale", size=18, font=MONO)
 
 
-d.diagram("Page allocation: the free-frame list", alloc,
-          caption="a process of **n** pages needs **n** free frames; the OS records them in a **frame table**",
-          notes="The OS keeps one frame table for the whole machine: for each frame, free or which process and page.")
-
-d.diagram("Paging hardware with a TLB", lambda dd, s: paging_hw(dd, s, tlb=True),
-          caption="**TLB**: small, fast associative cache of recent page → frame entries",
-          notes="On a hit, no page-table access is needed. On a miss, look up the page table, then load the entry into the TLB.")
-
-d.bullets("Translation look-aside buffer (TLB)", ["Hardware **associative memory**: all entries searched **in parallel**",
-                                                  "Small: typically 32 to 1,024 entries",
-                                                  "**TLB hit**: frame number found, one memory access",
-                                                  "**TLB miss**: walk the page table, then add the entry",
-                                                  "On a context switch: **flush** the TLB, or tag entries with an **ASID**",
-                                                  "**Hit ratio** h: fraction of lookups found in the TLB"],
-          notes="Teacher's L4: TLB is hardware, all locations accessed at once, cleared on context switch.")
-
-d.bullets("Effective access time (EAT) with a TLB", ["t = TLB access time, m = memory access time, h = hit ratio",
-                                                     "Hit: `t + m`  (TLB, then data)",
-                                                     "Miss: `t + 2m`  (TLB, page table, data)",
-                                                     "!!EAT = h(t + m) + (1 − h)(t + 2m)!!",
-                                                     "Without a TLB: `EAT = 2m`"],
-          size=28, notes="Some books ignore t because it is small. Read the question to see whether TLB time is given.")
-
-m1, t1, h1 = 400, 50, 0.90
-eat1 = h1 * (t1 + m1) + (1 - h1) * (t1 + 2 * m1)
-d.bullets("Worked example 1: EAT with a TLB", [f"Memory access = {m1} µs, TLB access = {t1} µs, hit ratio = {h1:.0%}",
-                                               f"Without TLB: 2 × {m1} = **{2 * m1} µs**",
-                                               f"Hit: {t1} + {m1} = {t1 + m1};  miss: {t1} + 2 × {m1} = {t1 + 2 * m1}",
-                                               f"EAT = {h1} × {t1 + m1} + {1 - h1:.1f} × {t1 + 2 * m1} = "
-                                               f"{h1 * (t1 + m1):.0f} + {(1 - h1) * (t1 + 2 * m1):.0f}",
-                                               f"EAT = !!{eat1:.0f} µs!!  (saves {2 * m1 - eat1:.0f} µs per access)"],
-          numbered=True, notes="Teacher's L4 example. Answer 490 µs.")
-
 def valid_bits(dd, s):
     frames, rh = [2, 3, 4, 7, 8, 9], 0.47
-    dd.text(s, "process: pages 0 to 5", 0.5, 1.7, 3.2, 0.4, size=16, align="c", bold=True)
+    dd.text(s, "pages 0 to 5", 0.5, 1.7, 3.2, 0.4, size=16, align="c", bold=True)
     cells(dd, s, 1.1, 2.15, 2.0, rh, [f"page {i}" for i in range(6)], size=15)
     dd.text(s, "page table (frame, v/i)", 4.0, 1.7, 3.6, 0.4, size=16, align="c", bold=True)
     for i in range(8):
@@ -624,23 +434,11 @@ def valid_bits(dd, s):
     dd.text(s, "pages 6, 7:\n**trap**", 7.2, 4.9, 2.0, 0.8, size=15, color=ACCENT)
 
 
-d.diagram("Protection: the valid-invalid bit", valid_bits,
-          caption="**v**: page is in the process's logical address space; **i**: illegal, the hardware traps",
-          notes="Silberschatz figure 8.15. Pages 6 and 7 are outside the process, so the bit is i.")
-
-d.bullets("Protection bits in the page table", ["Each entry carries **protection bits**",
-                                                ("Read-only / read-write / execute-only", ["Write to a read-only page → **trap**"]),
-                                                "**Valid-invalid bit**: is the page part of this process?",
-                                                "**Page-table length register (PTLR)**: page number ≥ PTLR → trap",
-                                                "Checks are done **in hardware**, in parallel with translation"],
-          notes="The kernel/user bit (U/S on x86) also lives in the entry. MIT 6.033 shows P, R/W and U/S bits.")
-
-
 def shared(dd, s):
     data = {1: 1, 2: 7, 3: 2}
     code = [3, 4, 6]
-    dd.text(s, "process", 0.9, 1.38, 1.4, 0.35, size=13, color=GREY, align="c")
-    dd.text(s, "page table", 2.6, 1.38, 1.3, 0.35, size=13, color=GREY, align="c")
+    dd.text(s, "process", 0.9, 1.25, 1.4, 0.35, size=13, color=GREY, align="c")
+    dd.text(s, "table", 2.6, 1.25, 1.3, 0.35, size=13, color=GREY, align="c")
     for k in range(3):
         y = 1.75 + k * 1.45
         dd.text(s, f"P{k + 1}", 0.3, y + 0.45, 0.6, 0.5, size=20, bold=True)
@@ -661,18 +459,6 @@ def shared(dd, s):
             align="c")
 
 
-d.diagram("Sharing: shared pages", shared,
-          caption="**reentrant** (read-only) code is shared; each process keeps its **own data** page",
-          notes="Arrows shown only for P1. P2 and P3 tables point to the same three frames for the code.")
-
-d.two_col("Paging: advantages and disadvantages", "Advantages",
-          ["**No external fragmentation**", "Any free frame can be used", "Easy swapping: equal-size units",
-           "Easy **sharing** and **protection** per page"],
-          "Disadvantages", ["**Internal fragmentation** in the last page", "Page table uses memory (4 MB per process at 32 bits)",
-                            "Extra memory access per reference (needs a TLB)", "More complex hardware (MMU, TLB)"],
-          notes="Teacher's slide lists advantages; the syllabus also asks for disadvantages of paging.")
-
-
 def inverted(dd, s):
     dd.box(s, 0.4, 2.0, 1.2, 0.85, "CPU", size=22)
     cells(dd, s, 2.1, 2.02, 0.9, 0.8, ["pid", "p", "d"], fills=["pale", "pale", "paleblue"], size=20, font=MONO,
@@ -691,56 +477,6 @@ def inverted(dd, s):
     dd.arrow(s, 10.0, 2.42, 10.8, 3.5, width=2)
 
 
-d.diagram("Inverted page table", inverted,
-          caption="one table for the **whole system**: the matching entry's **index i** is the frame number",
-          notes="Teacher's L4. Saves memory (table size depends on RAM, not on processes) but searching is slow; hashing helps.")
-
-# ---------- numericals on paging ----------
-d.bullets("Numericals: formulas to remember", ["Address of **n** bits → **2^n** locations; memory = 2^n × location size",
-                                               "Page size = 2^d bytes → **d offset bits**",
-                                               "Frames = memory size / page size;  frame bits = log2(frames)",
-                                               "Pages = process size / page size = **page-table entries**",
-                                               "Page-table size = entries × entry size",
-                                               "Optimal page size = **√(2 × S × e)**  (S = process size, e = entry size)"],
-          size=24, notes="From the teacher's numericals document. Frame size always equals page size.")
-
-n1 = 22; s1 = 2 ** n1 * 2
-n2 = int(math.log2(16 * 2 ** 30 // 4))
-d.two_col("Worked examples: memory and address size", "Q1: 22-bit, 2-byte words",
-          [f"Locations = 2^{n1}", f"Size = 2^{n1} × 2 = 2^{int(math.log2(s1))} bytes",
-           f"= !!{s1 // 2 ** 20} MB!!"],
-          "Q2: 16 GB, 4-byte words", ["2^n × 4 B = 16 GB = 2^34 B", "2^n = 2^34 / 2^2 = 2^32",
-                                                 f"n = !!{n2} bits!!"],
-          size=24, notes="Teacher's numericals 1 and 2. Byte-addressable means one location = 1 byte.")
-
-pages3 = 2 ** 32 // (4 * 2 ** 10)
-pt3 = pages3 * 4
-d.bullets("Worked example: page-table size", ["32-bit logical address, 4 KB pages, 4-byte entries, byte-addressable",
-                                              f"Process size = 2^32 B = 4 GB",
-                                              f"Pages = 4 GB / 4 KB = 2^32 / 2^12 = 2^{int(math.log2(pages3))} = "
-                                              f"{pages3:,} entries",
-                                              f"Page-table size = 2^20 × 4 B = !!{pt3 // 2 ** 20} MB!!"],
-          numbered=True, notes="Teacher's numerical 3 (a GATE question). 4 MB for every process: this is why multilevel tables exist.")
-
-frames4 = 64 * 2 ** 20 // (4 * 2 ** 10)
-fbits4 = int(math.log2(frames4))
-d.bullets("Worked example: page table for 64 MB RAM",
-          ["Given: 64 MB RAM, 32-bit virtual address, 4 KB pages",
-           f"Physical address = log2(64 MB) = **26 bits**; offset = **12 bits**",
-           f"Frames = 2^26 / 2^12 = 2^{fbits4} → frame number = **{fbits4} bits**",
-           f"Entries = 2^32 / 2^12 = 2^20",
-           f"Entry ≈ {fbits4} bits, round to 16 bits = 2 bytes",
-           f"Page-table size ≈ 2^20 × 2 B = !!{2 ** 20 * 2 // 2 ** 20} MB!!"],
-          numbered=True, notes="Teacher's numerical 4 and the L4 example 'space wasted in maintaining the page table'.")
-
-fb5 = 30 - 12
-d.bullets("Worked example: bits left for protection", ["Virtual address 32 bits, physical address 30 bits",
-                                                       "Page size 4 KB, page-table entry 32 bits",
-                                                       f"Frames = 2^30 / 2^12 = 2^{fb5} → {fb5} bits of frame number",
-                                                       f"Bits left for protection and other info = 32 − {fb5} = !!{32 - fb5} bits!!"],
-          numbered=True, notes="Teacher's numerical 5. The virtual address size does not matter here.")
-
-
 def opt_size(S, e):
     return math.sqrt(2 * S * e)
 
@@ -750,52 +486,6 @@ def human(b):
         if b >= 2 ** k:
             return f"{b / 2 ** k:g} {u}"
     return f"{b:g} bytes"
-
-
-cases = [(4 * 2 ** 10, 8, "4 KB"), (16 * 2 ** 20, 2, "16 MB"), (256 * 2 ** 30, 32, "256 GB")]
-d.table("Worked example: optimal page size  p = √(2Se)",
-        [["Process size S", "Entry size e", "2Se", "Optimal page size"]] +
-        [[lab, f"{e} B", f"2^{int(math.log2(2 * S * e))}", human(opt_size(S, e))] for S, e, lab in cases],
-        col_w=[3, 2.6, 2.2, 3.4], size=22,
-        note="minimises page-table space + internal fragmentation (about half a page per process)",
-        notes="Teacher's numericals 6, 7, 8. Overhead = S e / p + p / 2; set the derivative to zero to get p = sqrt(2 S e).")
-
-# ---------- segmentation (teacher covers it) ----------
-d.two_col("Segmentation vs paging", "Paging", ["Fixed-size **pages**", "Invisible to the programmer",
-                                              "Internal fragmentation", "Address = (p, d)", "Page table: frame number"],
-          "Segmentation", ["Variable-size **segments**: main, stack, functions", "Matches the programmer's view",
-                           "External fragmentation", "Address = (s, d)",
-                           "Segment table: base, limit; trap if d ≥ limit"],
-          takeaway="**segmented paging**: each segment is paged; address = (s, p, d)",
-          notes="A common 5-mark exam question: differentiate paging and segmentation.")
-
-# ---------- Part 4: virtual memory ----------
-d.statement("can a program run with only part of it in memory?", "Yes: keep only what it uses !!now!!. The rest waits on disk.")
-
-d.bullets("Virtual memory: basics", ["Separates **logical** memory from **physical** memory",
-                                     "A program can be **larger than RAM**",
-                                     "Only the needed pages are in memory; the rest stay on **disk**",
-                                     "More processes in memory → better CPU use",
-                                     "Less I/O to load or swap a program",
-                                     "Implemented by **demand paging** (or demand segmentation)"],
-          notes="Definition: virtual memory is a technique that allows execution of processes that are not completely in memory.")
-
-vm, vm_cr = img("Virtual memory.svg")
-d.split("Virtual memory: pages in RAM or on disk", ["Each process sees one **contiguous** virtual address space",
-                                                    "Each page is in a **RAM frame** or on **disk**",
-                                                    "Frames of other processes sit in between",
-                                                    "The page table records where each page is"],
-        path=vm, credit=vm_cr, ratio=0.55,
-        notes="Yellow: one process's virtual pages. Arrows: the page table mapping to RAM frames or to disk.")
-
-d.bullets("Hardware and control structures", [("**Page table** per process, one entry per page",
-                                                ["Frame number, **present/valid** bit, protection bits",
-                                                 "**Reference (R)** bit and **modify / dirty (M)** bit"]),
-                                               "**MMU** and **TLB**: translation on every access",
-                                               "**Page-fault trap**: hardware raises it on an invalid entry",
-                                               "**Backing store** (swap space) on disk",
-                                               "**Instruction restart**: re-run the faulting instruction"],
-          notes="Stallings calls these 'hardware and control structures'. Without restartable instructions demand paging fails.")
 
 
 def pte(dd, s):
@@ -809,23 +499,6 @@ def pte(dd, s):
             "**M** modified (dirty): set on a write", "**prot**: read / write / execute rights",
             "**C**: caching disabled (device pages)"]
     d.bullet_block(s, expl, 2.0, 3.4, 9.5, 3.0, size=22, gap=4)
-
-
-d.diagram("A page-table entry", pte, notes="Same idea as the MIT slide on page-table entries. Exact layout varies by CPU.")
-
-d.bullets("Locality of reference", ["Programs access a **small part** of their address space at a time",
-                                    ("**Temporal** locality", ["A location used now is likely used again soon (loops)"]),
-                                    ("**Spatial** locality", ["Nearby locations are likely used soon (arrays, code)"]),
-                                    "A **locality** = set of pages used together; it moves as the program runs",
-                                    "This is why the TLB and demand paging **work**"],
-          notes="If programs jumped randomly over memory, virtual memory would thrash all the time.")
-
-d.bullets("Demand paging", ["Load a page **only when it is referenced**",
-                            "A **lazy swapper** (pager) never brings in a page it does not need",
-                            "Pages not in memory are marked **invalid** in the page table",
-                            "**Pure demand paging**: start with zero pages in memory",
-                            "Less I/O, less memory, faster start, more users"],
-          notes="Teacher: when a process is swapped in, its pages are brought in only when needed.")
 
 
 def demand(dd, s):
@@ -844,16 +517,12 @@ def demand(dd, s):
     inv = {f: letters[p] for p, f in pt.items()}
     for f in range(11):
         dd.box(s, 6.5, 2.1 + f * 0.34, 1.8, 0.34, inv.get(f, ""), fill="pale" if f in inv else "white", size=13)
-        dd.text(s, str(f), 8.35, 2.08 + f * 0.34, 0.4, 0.36, size=11, color=GREY)
+        dd.text(s, str(f), 8.35, 2.08 + f * 0.34, 0.4, 0.36, size=12, color=GREY)
     dd.box(s, 9.6, 2.2, 3.2, 3.4, "", shape="can", fill="light")
     cells(dd, s, 10.0, 3.0, 0.6, 0.55, list("ABCD"), size=15, vertical=False)
     cells(dd, s, 10.0, 3.8, 0.6, 0.55, list("EFGH"), size=15, vertical=False)
     dd.text(s, "backing store", 9.6, 5.62, 3.2, 0.4, size=15, align="c")
 
-
-d.diagram("Some pages in memory, the rest on disk", demand,
-          caption="**i** now means: not valid **or** valid but on disk. Touching it causes a **page fault**",
-          notes="Silberschatz figure 9.5. Pages A, C and F are resident.")
 
 def pf_steps(dd, s):
     dd.text(s, "process", 0.4, 2.75, 1.9, 0.4, size=14, align="c", color=GREY)
@@ -871,53 +540,9 @@ def pf_steps(dd, s):
     dd.arrow(s, 2.3, 3.5, 4.0, 3.75, "1 reference", size=16, label_dy=-0.5)
     dd.arrow(s, 4.7, 3.0, 4.7, 2.55, "2 trap", size=16, label_dx=0.75, label_dy=-0.25)
     dd.arrow(s, 5.9, 2.15, 9.3, 2.4, "3 page is on disk", size=16, label_dy=-0.5)
-    dd.arrow(s, 9.9, 3.45, 9.9, 4.8, "4 bring in", size=16, label_dx=-1.15, label_dy=-0.2)
+    dd.arrow(s, 9.9, 3.45, 9.9, 4.8, "4 bring in", size=16, label_dx=-1.45, label_dy=-0.2)
     dd.arrow(s, 9.3, 5.05, 5.4, 3.85, "5 reset page table", size=16, label_dx=-0.5, label_dy=0.2)
     dd.arrow(s, 4.0, 4.4, 2.3, 4.0, "6 restart", color="accent", size=16, label_dy=0.25)
-
-
-d.diagram("Handling a page fault", pf_steps, caption="six steps: !!reference, trap, locate, read, update, restart!!",
-          notes="Silberschatz figure 9.6. Draw this in the exam.")
-
-d.bullets("Page-fault handling: the steps", ["Process references a page; entry is **invalid** → **trap** to OS",
-                                             "OS checks an internal table: illegal → **abort**; legal but not in memory → continue",
-                                             "Find a **free frame** (or choose a **victim** page)",
-                                             "Schedule a **disk read** of the page into the frame; CPU runs other processes",
-                                             "On completion: update the page table, set bit to **valid**",
-                                             "**Restart** the instruction that caused the fault"],
-          numbered=True, size=24, takeaway="**page fault**: a reference to a page that is !!not in memory!!",
-          notes="Write these six steps as a numbered list in the exam. A page fault costs milliseconds; a memory access nanoseconds.")
-
-d.bullets("Effective access time with page faults", ["p = page-fault rate (0 ≤ p ≤ 1), ma = memory access time",
-                                                     "!!EAT = (1 − p) × ma + p × page-fault service time!!",
-                                                     ("Page-fault service time includes", ["Service the trap",
-                                                                                          "**Read the page** (seek + latency + transfer)",
-                                                                                          "Restart the process"]),
-                                                     "Fault service ≈ 8 ms ≫ ma ≈ 200 ns: keep **p tiny**"],
-          notes="If the victim page is dirty, service time includes writing it out too, roughly doubling it.")
-
-ma, pfs = 200, 8_000_000
-p1 = 1 / 1000
-eat_pf = (1 - p1) * ma + p1 * pfs
-pmax = (ma * 1.1 - ma) / (pfs - ma)
-d.bullets("Worked example: EAT with page faults", [f"ma = {ma} ns, page-fault service = 8 ms = {pfs:,} ns",
-                                                   f"EAT = (1 − p) × {ma} + p × {pfs:,} = {ma} + {pfs - ma:,} × p",
-                                                   f"p = 1/1000: EAT = **{eat_pf:,.1f} ns ≈ {eat_pf / 1000:.1f} µs** "
-                                                   f"({eat_pf / ma:.0f}× slower)",
-                                                   f"For < 10% slowdown: {ma * 1.1:.0f} > {ma} + {pfs - ma:,} p",
-                                                   f"p < {pmax:.7f}: at most !!1 fault in {math.ceil(1 / pmax):,} accesses!!"],
-          numbered=True, size=24, notes="Silberschatz numbers. The message: page faults must be extremely rare.")
-
-d.bullets("Dirty page and the dirty bit", ["**Dirty bit** (modify bit, M): hardware sets it when the page is **written**",
-                                           "**Dirty page**: changed since it was loaded",
-                                           "Victim is **clean** → just overwrite the frame (disk copy is current)",
-                                           "Victim is **dirty** → **write it back** to disk first",
-                                           "Saves one disk write for every clean victim: up to **half** the I/O"],
-          notes="Read-only code pages are never dirty. Clean victims are preferred by NRU and enhanced second chance.")
-
-WSREF = [2, 6, 1, 5, 7, 7, 7, 7, 5, 1, 6, 2, 3, 4, 1, 2, 3, 4, 4, 4, 3, 4, 3, 4, 4, 4, 1, 3, 2, 3, 4, 4, 4, 3, 4, 4]
-DELTA, T1, T2 = 10, 9, 26
-ws1, ws2 = sorted(set(WSREF[T1 - DELTA + 1:T1 + 1])), sorted(set(WSREF[T2 - DELTA + 1:T2 + 1]))
 
 
 def workset(dd, s):
@@ -935,76 +560,1069 @@ def workset(dd, s):
     dd.text(s, "page reference string", 0.7, 2.15, 4, 0.4, size=15, color=GREY)
 
 
-d.diagram("Working set: an example", workset,
-          caption=f"WSS(t1) = {len(ws1)} pages, WSS(t2) = {len(ws2)} pages: the locality **shrank**",
-          notes="Silberschatz figure 9.20 with delta = 10. The window covers the last 10 references.")
+def lru_impl(dd, s, text=True):
+    if text:
+        d.bullet_block(s, ["**Counters**: CPU clock copied into the entry on every use; victim = smallest time",
+                       "**Stack**: on a reference, move the page to the **top**; victim = **bottom**"],
+                       0.6, 1.7, 6.2, 3.0, size=24, gap=10)
+        dd.text(s, f"references so far:\n{' '.join(map(str, pre))}", 0.6, 4.7, 6.2, 0.9, size=20, font=MONO)
+    dd.text(s, "before 7", 7.0, 1.95, 2.4, 0.5, size=16, align="c")
+    dd.text(s, "after", 10.0, 1.95, 2.4, 0.5, size=16, align="c")
+    cells(dd, s, 7.7, 2.6, 1.0, 0.6, [str(p) for p in stk], size=20, font=MONO,
+          fills=["pale" if p == 7 else "white" for p in stk])
+    cells(dd, s, 10.7, 2.6, 1.0, 0.6, [str(p) for p in after], size=20, font=MONO,
+          fills=["pale" if p == 7 else "white" for p in after])
+    dd.arrow(s, 8.9, 4.1, 10.5, 4.1, width=2)
+    dd.text(s, "top", 6.0, 2.7, 1.65, 0.4, size=13, color=GREY, align="r")
+    dd.text(s, "bottom", 6.0, 2.6 + 0.6 * len(stk) - 0.45, 1.65, 0.4, size=13, color=GREY, align="r")
 
-d.bullets("Working-set model", ["**Working set** WS(t, Δ): pages referenced in the last **Δ** references",
-                                "Δ too small: misses the locality; too large: overlaps several",
-                                "WSS_i = size of the working set of process i",
-                                "Total demand **D = Σ WSS_i**",
-                                "If **D > m** (frames available): **thrashing** → suspend a process",
-                                "Keeps multiprogramming high and fault rate low"],
-          notes="The OS gives each process enough frames for its working set; that is the working-set strategy.")
 
+def clock(dd, s, text=True):
+    pages = [("A", 1), ("B", 0), ("C", 1), ("D", 1), ("E", 0), ("F", 1), ("G", 0), ("H", 1)]
+    cx, cy, r = 3.3, 3.95, 1.75
+    for i, (pg, rb) in enumerate(pages):
+        a = math.pi / 2 - i * 2 * math.pi / len(pages)
+        x, y = cx + r * math.cos(a) - 0.55, cy - r * math.sin(a) - 0.33
+        dd.box(s, x, y, 1.1, 0.66, f"{pg} R={rb}", fill="pale" if rb == 0 else "white", size=14, shape="round")
+    dd.arrow(s, cx, cy, cx, cy - 0.6 * r, color="accent", width=4)
+    dd.text(s, "hand", cx + 0.1, cy - 0.5, 0.9, 0.4, size=14, color=ACCENT)
+    if text:
+        d.bullet_block(s, ["FIFO plus a **reference bit R**; a use sets **R = 1**",
+                       "At a fault, look at the page under the **hand**",
+                       "R = 1 → set R = 0, advance: a **second chance**",
+                       "R = 0 → **replace** it, advance the hand",
+                       "Here: A (R = 1) is cleared; **B is the victim**"], 6.0, 1.8, 6.9, 4.3, size=22, gap=8)
+
+
+# ======================= compact layout helpers =======================
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+P2 = (W - 1.0 - 0.35) / 2      # panel widths for d.panels with 2 and 3 columns
+P3 = (W - 1.0 - 0.7) / 3
+
+
+def lift(floor=12):
+    """d.region scales fonts down with the drawing; raise any label that fell under 12 pt
+    (page number, footer and image credit lines of the kit are left alone)."""
+    for k, sl in enumerate(d.prs.slides):
+        for sh in list(sl.shapes)[(0 if k == 0 else 3):]:
+            if sh.top is not None and sh.top > Inches(H - 0.5):
+                continue
+            frames = [sh.text_frame] if sh.has_text_frame else []
+            if sh.has_table:
+                frames += [c.text_frame for r in sh.table.rows for c in r.cells]
+            for tf in frames:
+                for p in tf.paragraphs:
+                    for r in p.runs:
+                        if r.font.size and r.font.size.pt < floor:
+                            r.font.size = Pt(floor)
+
+
+def cols_below(s, cols, y, size=15, x0=0.5, width=W - 1.0, gap=0.35):
+    """Bullet columns from y to the bottom: cols = [(head or None, items), ...]."""
+    n = len(cols)
+    if not n:
+        return
+    cw = (width - gap * (n - 1)) / n
+    for i, (head, items) in enumerate(cols):
+        x, yy = x0 + i * (cw + gap), y
+        if head:
+            d.text(s, head, x, yy, cw, 0.36, size=16, bold=True)
+            yy += 0.4
+        d.bullet_block(s, items, x, yy, cw, 6.88 - yy, size=size, gap=3)
+
+
+def wide(title, draw, cols, vh=3.0, notes=None, caption=None, credit=None, src=None, size=15, width=W - 1.0):
+    """One wide diagram on top (scaled into the full width), bullet columns under it."""
+    s = d.new(notes)
+    d.heading(s, title)
+    with d.region(s, 0.5, TOP, W - 1.0, vh, src=src):
+        draw(d, s)
+    y = TOP + vh + 0.08
+    if caption:
+        d.text(s, caption, 0.5, y, W - 1.0, 0.36, size=15, align="c")
+        y += 0.42
+    cols_below(s, cols, y, size=size, width=width)
+    d._credit(s, credit)
+    return s
+
+
+def put(s, draw, x, y, w, h, src=None):
+    with d.region(s, x, y, w, h, src=src):
+        draw(d, s)
+
+
+def tbl(rows, w, size=13, rh=0.34, **kw):
+    """A table as a panel visual, drawn at its final size (so the region does not shrink it)."""
+    return lambda dd, s: dd.table_at(s, rows, 0.5, TOP, w, rh * len(rows), size=size, **kw)
+
+
+def trace_at(s, ref, n, algo, x, y, w, size=13, mark_r=False, rh=0.33):
+    rows, hl, k = frame_rows(ref, n, algo, mark_r)
+    cw = (w - 0.75) / len(ref)
+    d.table_at(s, rows, x, y, w, rh * len(rows), size=size, hl=hl, col_w=[0.75] + [cw] * len(ref), mono=True)
+    return k
+
+
+def chart(name, fig):
+    p = ASSETS / f"unit5_{name}.png"
+    fig.tight_layout(); fig.savefig(p); plt.close(fig)
+    return p
+
+
+def axes(w=6, h=3.6):
+    fig, ax = plt.subplots(figsize=(w, h), dpi=150)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    return fig, ax
+
+
+# ======================= computations for the new slides =======================
+# MIT 6.033: one entry per byte vs one per page
+naive = 2 ** 32 * 4
+per_page = 2 ** 20 * 4
+assert naive == 16 * 2 ** 30 and per_page == 4 * 2 ** 20
+VA_HEX, PT_HEX = 0x00002148, {0x2: 0x4}
+vpn, voff = VA_HEX >> 12, VA_HEX & 0xFFF
+PA_HEX = (PT_HEX[vpn] << 12) | voff
+assert (vpn, voff, PA_HEX) == (0x2, 0x148, 0x4148)
+# Lab 5 program 2 data
+LAB_PT, LAB_PS = [5, 8, 2, 10], 1024
+lab_rows = [["Logical", "p", "d", "Frame", "Physical"]]
+for la in (2500, 1100, 5000):
+    p, off = divmod(la, LAB_PS)
+    if p < len(LAB_PT):
+        lab_rows.append([str(la), str(p), str(off), str(LAB_PT[p]), str(LAB_PT[p] * LAB_PS + off)])
+    else:
+        lab_rows.append([str(la), str(p), str(off), "none", "trap"])
+lab_rows[0] = ["LA", "p", "d", "f", "PA"]
+assert lab_rows[1][-1] == "2500" and lab_rows[2][-1] == "8268" and lab_rows[3][-1] == "trap"
+# TLB ladder
+e_m, e_h1, e_h2 = 100, 0.80, 0.99
+eat_e1, eat_e2 = e_h1 * e_m + (1 - e_h1) * 2 * e_m, e_h2 * e_m + (1 - e_h2) * 2 * e_m
+assert (round(eat_e1), round(eat_e2)) == (120, 101)
+r_m, r_t, r_target = 100, 20, 130
+r_h = ((r_t + 2 * r_m) - r_target) / r_m          # h(t+m) + (1-h)(t+2m) = target
+assert abs(r_h - 0.9) < 1e-9
+k_m, k_t, k_h = 100, 10, 0.95
+eat2 = k_h * (k_t + k_m) + (1 - k_h) * (k_t + 3 * k_m)
+eat4 = k_h * (k_t + k_m) + (1 - k_h) * (k_t + 5 * k_m)
+assert (round(eat2, 6), round(eat4, 6)) == (120.0, 130.0)
+# two-level paging, 32-bit, 4 KB pages, 4-byte entries
+per_tab = 4096 // 4
+p2bits = int(math.log2(per_tab)); p1bits = 32 - 12 - p2bits
+assert (p1bits, p2bits) == (10, 10)
+LA2 = 0x00403ABC
+p1x, p2x, dx = LA2 >> 22, (LA2 >> 12) & 0x3FF, LA2 & 0xFFF
+assert (p1x, p2x, dx) == (1, 3, 0xABC)
+low_mb, stack_mb = 12, 4
+inner = math.ceil(low_mb / 4) + math.ceil(stack_mb / 4)   # one inner table maps 1024 x 4 KB = 4 MB
+two_level_kb = (inner + 1) * 4
+assert (inner, two_level_kb) == (4, 20)
+
+
+def levels(va, page, entry):
+    off = int(math.log2(page)); per = int(math.log2(page // entry))
+    return off, per, math.ceil((va - off) / per)
+
+
+LV = [(32, 4096, 4), (32, 8192, 4), (40, 16384, 8), (48, 4096, 8), (57, 4096, 8), (64, 4096, 8)]
+lv = {c: levels(*c) for c in LV}
+assert lv[(48, 4096, 8)][2] == 4 and lv[(57, 4096, 8)][2] == 5 and lv[(64, 4096, 8)][2] == 6
+# inverted page table size
+inv_frames = 4 * 2 ** 30 // 4096
+inv_size = inv_frames * 8
+assert inv_size == 8 * 2 ** 20
+# segmentation (Silberschatz numbers)
+SEG = {0: (219, 600), 1: (2300, 14), 2: (90, 100), 3: (1327, 580), 4: (1952, 96)}
+SEGQ = [(0, 430), (1, 10), (2, 500), (3, 400), (4, 112)]
+seg_ans = [(s_, o, SEG[s_][0] + o if o < SEG[s_][1] else None) for s_, o in SEGQ]
+assert [a for _, _, a in seg_ans] == [649, 2310, None, 1727, None]
+# fragmentation numbers
+PG2, PROC = 2048, 72766
+pages_needed = math.ceil(PROC / PG2)
+last_waste = pages_needed * PG2 - PROC
+assert (pages_needed, last_waste) == (36, 962)
+bitmap_bytes = (2 ** 30 // 4096) // 8
+assert bitmap_bytes == 32 * 1024
+
+
+# buddy system (Stallings figure 7.6)
+def buddy(total, ops):
+    blocks, states, frag = [[0, total, None]], [("start", [(0, total, None)])], {}
+    for op, name, size in ops:
+        if op == "req":
+            need = 1 << (size - 1).bit_length()
+            cand = [b for b in blocks if b[2] is None and b[1] >= need]
+            b = min(cand, key=lambda b: (b[1], b[0]))
+            while b[1] > need:
+                half = b[1] // 2
+                b[1] = half
+                blocks.insert(blocks.index(b) + 1, [b[0] + half, half, None])
+            b[2] = name; frag[name] = need - size
+            lab = f"{name} = {size} K"
+        else:
+            b = next(b for b in blocks if b[2] == name); b[2] = None
+            merged = True
+            while merged and b[1] < total:
+                merged = False
+                for x in blocks:
+                    if x is not b and x[2] is None and x[1] == b[1] and x[0] == b[0] ^ b[1]:
+                        blocks.remove(x); b[0] = min(b[0], x[0]); b[1] *= 2; merged = True
+                        break
+            lab = f"free {name}"
+        states.append((lab, [tuple(x) for x in blocks]))
+    return states, frag
+
+
+BOPS = [("req", "A", 100), ("req", "B", 240), ("req", "C", 64), ("req", "D", 256), ("rel", "B", 0),
+        ("rel", "A", 0), ("req", "E", 75), ("rel", "C", 0), ("rel", "E", 0), ("rel", "D", 0)]
+bstates, bfrag = buddy(1024, BOPS)
+assert sum(bfrag[k] for k in "ABCD") == 44 and bstates[-1][1] == [(0, 1024, None)]
+# frame allocation
+FA_M, FA = 62, [10, 127]
+fa_prop = [math.floor(s_ / sum(FA) * FA_M) for s_ in FA]
+assert fa_prop == [4, 57]
+# demand paging with dirty victims
+dv_ma, dv_clean, dv_dirty, dv_frac, dv_target = 100, 8_000_000, 20_000_000, 0.7, 200
+dv_serv = (1 - dv_frac) * dv_clean + dv_frac * dv_dirty
+dv_p = (dv_target - dv_ma) / (dv_serv - dv_ma)
+assert dv_serv == 16_400_000 and abs(dv_p - 6.1e-6) < 1e-7
+# aging (additional reference bits), 8-bit registers
+AG_R = {"A": [1, 0, 1, 0], "B": [0, 1, 0, 0], "C": [1, 1, 0, 1], "D": [0, 0, 1, 1]}
+ag = {}
+for pg, bits in AG_R.items():
+    v = 0
+    for b in bits:
+        v = (v >> 1) | (b << 7)
+    ag[pg] = v
+ag_victim = min(ag, key=ag.get)
+assert ag_victim == "B" and ag["C"] == 0b10110000
+# LFU / MFU on the textbook string
+nf["lfu"], nf["mfu"] = (sum(simulate(REF, 3, a)[1]) for a in ("lfu", "mfu"))
+# second chance on the 4-frame practice string
+PQ = [1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6]
+pq = {a: sum(simulate(PQ, 4, a)[1]) for a in ("fifo", "lru", "opt", "sc")}
+assert (pq["fifo"], pq["lru"], pq["opt"]) == (14, 10, 8)
+assert pq["opt"] <= min(pq.values())
+
+# ---- charts ----
+fig, ax = axes()
+hs = [i / 100 for i in range(50, 101)]
+for L, st in ((1, "-"), (2, "--"), (4, ":")):
+    ax.plot(hs, [h * (k_t + k_m) + (1 - h) * (k_t + (L + 1) * k_m) for h in hs], st, color="#F06E6E" if L == 1 else
+            "#3B6EA8" if L == 2 else "#333333", lw=2.5, label=f"{L}-level table")
+ax.set_xlabel("TLB hit ratio h", fontsize=13); ax.set_ylabel("EAT (ns)", fontsize=13)
+ax.legend(frameon=False, fontsize=12); ax.tick_params(labelsize=11)
+EAT_PNG = chart("eat", fig)
+
+fig, ax = axes()
+fr = list(range(1, 8))
+for algo, col, st in (("fifo", "#F06E6E", "-o"), ("lru", "#3B6EA8", "--s"), ("opt", "#333333", ":^")):
+    ax.plot(fr, [sum(simulate(BEL, n, algo)[1]) for n in fr], st, color=col, lw=2.2, label=algo.upper())
+ax.annotate("FIFO: 3 frames 9 faults,\n4 frames 10 faults", xy=(4, bel4), xytext=(4.6, 10.5), fontsize=11,
+            arrowprops=dict(arrowstyle="->"))
+ax.set_xlabel("frames", fontsize=13); ax.set_ylabel("page faults", fontsize=13)
+ax.set_title("string 1 2 3 4 1 2 5 1 2 3 4 5", fontsize=12)
+ax.legend(frameon=False, fontsize=12); ax.tick_params(labelsize=11)
+FAULTS_PNG = chart("faults", fig)
+
 x = [i / 10 for i in range(0, 101)]
 y = [min(95, 95 * (1 - math.exp(-v / 2.2))) * (1 if v < 6 else math.exp(-(v - 6) ** 2 / 3.0)) for v in x]
-fig, ax = plt.subplots(figsize=(7, 4.2), dpi=150)
+fig, ax = axes(6, 3.6)
 ax.plot(x, y, color="#F06E6E", lw=3)
-ax.set_xlabel("degree of multiprogramming", fontsize=14); ax.set_ylabel("CPU utilization", fontsize=14)
+ax.set_xlabel("degree of multiprogramming", fontsize=13); ax.set_ylabel("CPU utilization", fontsize=13)
 ax.set_xticks([]); ax.set_yticks([])
-ax.annotate("thrashing", xy=(7.6, y[76]), xytext=(8.0, 70), fontsize=15, arrowprops=dict(arrowstyle="->"))
-for sp in ("top", "right"):
-    ax.spines[sp].set_visible(False)
-fig.tight_layout(); fig.savefig(ASSETS / "unit5_thrashing.png"); plt.close(fig)
-d.split("Thrashing", ["**Thrashing**: a process spends more time **paging** than executing",
-                      "Cause: too few frames for its working set",
-                      "Faults rise → CPU idle → OS adds more processes → worse",
-                      ("Cures", ["Working-set model", "Page-fault frequency control", "Reduce multiprogramming"])],
-        path=ASSETS / "unit5_thrashing.png", caption="illustrative curve", size=24, ratio=0.5,
-        notes="From the teacher's last slide. The curve is qualitative, not measured data.")
+ax.annotate("thrashing", xy=(7.6, y[76]), xytext=(8.0, 70), fontsize=14, arrowprops=dict(arrowstyle="->"))
+THRASH_PNG = chart("thrashing", fig)
+
+fig, ax = axes(6, 3.6)
+xf = [i / 10 for i in range(5, 101)]
+ax.plot(xf, [60 / v for v in xf], color="#333333", lw=2.5)
+ax.axhline(30, color="#F06E6E", ls="--"); ax.axhline(9, color="#3B6EA8", ls="--")
+ax.text(6.2, 32, "upper bound: give more frames", fontsize=12, color="#F06E6E")
+ax.text(6.2, 11, "lower bound: take frames away", fontsize=12, color="#3B6EA8")
+ax.set_xlabel("number of frames", fontsize=13); ax.set_ylabel("page-fault rate", fontsize=13)
+ax.set_xticks([]); ax.set_yticks([]); ax.set_ylim(0, 60)
+PFF_PNG = chart("pff", fig)
+
+
+# ======================= new drawings (drawn at their final size) =======================
+MEMLAY = [("A", 5), (None, 3), ("B", 6), ("C", 4), (None, 2), ("D", 4)]
+
+
+def bitmap_list(dd, s):
+    x, y, u = 0.5, TOP, 0.24
+    dd.text(s, "memory: 24 allocation units (pink = free)", x, y, 5.9, 0.3, size=13, color=GREY)
+    xx = x
+    for name, n in MEMLAY:
+        dd.box(s, xx, y + 0.33, n * u, 0.42, name or "", fill="white" if name else "pale", size=14)
+        xx += n * u
+    bits = "".join(("1" if name else "0") * n for name, n in MEMLAY)
+    dd.text(s, "bitmap: 1 bit per unit", x, y + 0.85, 4, 0.3, size=13, color=GREY)
+    for i, b in enumerate(bits):
+        dd.box(s, x + i * u, y + 1.17, u, 0.34, b, fill="pale" if b == "0" else "white", size=12, font=MONO, lw=0.75)
+    dd.text(s, "linked list: P / H (hole), start, length", x, y + 1.62, 5.9, 0.3, size=13, color=GREY)
+    st, bw, g = 0, 0.82, 0.17
+    for i, (name, n) in enumerate(MEMLAY):
+        k = "P" if name else "H"
+        dd.box(s, x + i * (bw + g), y + 1.95, bw, 0.42, f"{k} {st} {n}", fill="pale" if k == "H" else "white",
+               size=13, font=MONO)
+        if i:
+            dd.arrow(s, x + i * (bw + g) - g, y + 2.16, x + i * (bw + g), y + 2.16, width=1.2)
+        st += n
+
+
+def buddy_draw(dd, s):
+    x0, y0, lw_, bw, rh = 0.5, TOP, 1.15, 4.8, 0.3
+    u = bw / 1024
+    for r, (lab, blocks) in enumerate(bstates):
+        y = y0 + r * rh
+        dd.text(s, lab, x0, y, lw_, rh, size=12, anchor="m")
+        for a, sz, owner in blocks:
+            w_ = sz * u
+            txt = owner if owner else (str(sz) if w_ > 0.42 else "")
+            dd.box(s, x0 + lw_ + a * u, y, w_, rh, txt, fill="pale" if owner else "white", size=12, lw=0.75)
+
+
+def slab_draw(dd, s):
+    x, y = 0.5, TOP
+    caches = [("task_struct cache", 3), ("inode cache", 4), ("dentry cache", 5)]
+    dd.text(s, "caches", x, y, 2.0, 0.3, size=13, color=GREY, align="c")
+    dd.text(s, "slabs (contiguous pages) and objects", x + 2.3, y, 3.6, 0.3, size=13, color=GREY, align="c")
+    for i, (name, per) in enumerate(caches):
+        yy = y + 0.4 + i * 0.95
+        dd.box(s, x, yy, 2.0, 0.6, name, fill="paleblue", size=12)
+        dd.box(s, x + 2.4, yy - 0.05, 3.4, 0.7, "", fill="white")
+        for j in range(per):
+            used = (j + i) % 3 != 2
+            dd.box(s, x + 2.5 + j * (3.2 / per), yy + 0.08, 3.2 / per - 0.08, 0.45, "used" if used else "free",
+                   fill="pale" if used else "white", size=12, lw=0.75)
+        dd.arrow(s, x + 2.0, yy + 0.3, x + 2.4, yy + 0.3, width=1.2)
+
+
+def addr_split2(dd, s):
+    x, y = 0.5, TOP
+    dd.box(s, x, y, 3.3, 0.55, "page number  **p**", fill="pale", size=15)
+    dd.box(s, x + 3.3, y, 2.3, 0.55, "offset  **d**", fill="paleblue", size=15)
+    dd.text(s, "m − n bits", x, y + 0.57, 3.3, 0.3, size=12, align="c", color=GREY)
+    dd.text(s, "n bits", x + 3.3, y + 0.57, 2.3, 0.3, size=12, align="c", color=GREY)
+    dd.text(s, "address space 2^m bytes, page size 2^n bytes", x, y + 0.9, 5.6, 0.3, size=13, align="c")
+
+
+def hex_example(dd, s):
+    x, y = 0.5, TOP
+    dd.text(s, "virtual address", x, y, 2.6, 0.3, size=12, color=GREY)
+    dd.box(s, x, y + 0.3, 1.5, 0.5, f"0x{vpn:05X}", fill="pale", size=14, font=MONO)
+    dd.box(s, x + 1.5, y + 0.3, 1.0, 0.5, f"0x{voff:03X}", fill="paleblue", size=14, font=MONO)
+    dd.box(s, x + 3.2, y + 0.3, 1.0, 0.5, f"{vpn} → {PT_HEX[vpn]}", size=13)
+    dd.text(s, "page table", x + 3.0, y, 1.4, 0.3, size=12, color=GREY, align="c")
+    dd.arrow(s, x + 2.5, y + 0.55, x + 3.2, y + 0.55, width=1.2)
+    dd.arrow(s, x + 4.2, y + 0.55, x + 4.5, y + 0.55, width=1.2)
+    dd.text(s, "physical", x + 4.5, y, 1.6, 0.3, size=12, color=GREY)
+    dd.box(s, x + 4.5, y + 0.3, 1.5, 0.5, f"0x{PA_HEX:04X}", fill="pale", size=14, font=MONO)
+
+
+def twolevel(dd, s):
+    x, y = 0.5, TOP
+    for i, (lab, w_, f) in enumerate([("p1 (10)", 1.4, "pale"), ("p2 (10)", 1.4, "pale"), ("d (12)", 1.6, "paleblue")]):
+        dd.box(s, x + [0, 1.4, 2.8][i], y, w_, 0.48, lab, fill=f, size=14, font=MONO)
+    dd.text(s, "outer page table", x, y + 0.75, 1.9, 0.3, size=12, color=GREY, align="c")
+    dd.box(s, x + 0.2, y + 1.05, 1.5, 2.0, "", fill="white")
+    dd.box(s, x + 0.2, y + 1.55, 1.5, 0.4, "p1 →", fill="pale", size=13)
+    dd.text(s, "inner page table\n(one page)", x + 2.2, y + 0.65, 1.9, 0.45, size=12, color=GREY, align="c")
+    dd.box(s, x + 2.4, y + 1.15, 1.5, 2.0, "", fill="white")
+    dd.box(s, x + 2.4, y + 2.15, 1.5, 0.4, "p2 → f", fill="pale", size=13)
+    dd.text(s, "memory", x + 4.5, y + 0.75, 1.6, 0.3, size=12, color=GREY, align="c")
+    dd.box(s, x + 4.6, y + 1.05, 1.4, 2.2, "", fill="light")
+    dd.box(s, x + 4.6, y + 2.6, 1.4, 0.4, "frame f + d", fill="accent", size=12)
+    dd.line(s, x + 0.7, y + 0.48, x + 0.7, y + 1.05, width=1.5)
+    dd.arrow(s, x + 1.7, y + 1.75, x + 2.4, y + 1.35, width=1.5)
+    dd.line(s, x + 2.1, y + 0.48, x + 2.1, y + 2.35, width=1.5)
+    dd.arrow(s, x + 2.1, y + 2.35, x + 2.4, y + 2.35, width=1.5)
+    dd.arrow(s, x + 3.9, y + 2.35, x + 4.6, y + 2.8, width=1.5, color="accent")
+    dd.box(s, x - 0.05, y + 3.2, 1.3, 0.38, "PTBR", fill="black", size=12)
+    dd.arrow(s, x + 0.6, y + 3.2, x + 0.6, y + 3.05, width=1.2)
+
+
+def hashed(dd, s):
+    x, y = 0.5, TOP
+    dd.box(s, x, y, 0.7, 0.45, "p", fill="pale", size=14, font=MONO)
+    dd.box(s, x + 0.7, y, 0.7, 0.45, "d", fill="paleblue", size=14, font=MONO)
+    dd.box(s, x, y + 0.9, 1.4, 0.5, "hash(p)", shape="round", fill="light", size=13)
+    dd.arrow(s, x + 0.35, y + 0.45, x + 0.35, y + 0.9, width=1.2)
+    dd.text(s, "hash table", x + 1.9, y - 0.05, 1.2, 0.3, size=12, color=GREY, align="c")
+    for i in range(5):
+        dd.box(s, x + 2.0, y + 0.3 + i * 0.4, 1.0, 0.4, "", fill="pale" if i == 2 else "white", lw=1)
+    dd.arrow(s, x + 1.4, y + 1.15, x + 2.0, y + 1.3, width=1.2)
+    for j, (q, r) in enumerate([("q", "s"), ("p", "r")]):
+        bx = x + 3.3 + j * 1.35
+        dd.box(s, bx, y + 1.1, 1.15, 0.4, f"{q} | {r} | •", size=12, font=MONO, fill="pale" if q == "p" else "white")
+        dd.arrow(s, bx - 0.3 + (0 if j else 0), y + 1.3, bx, y + 1.3, width=1.2)
+    dd.text(s, "chain: (page, frame, next)", x + 3.1, y + 0.65, 2.7, 0.3, size=12, color=GREY, align="c")
+    dd.box(s, x + 4.65, y + 2.0, 1.15, 0.45, "r | d", fill="accent", size=13, font=MONO)
+    dd.arrow(s, x + 5.2, y + 1.5, x + 5.2, y + 2.0, width=1.2, color="accent")
+    dd.text(s, "match p → frame r", x + 2.2, y + 2.05, 2.4, 0.35, size=12, color=ACCENT, align="r")
+
+
+def seghw(dd, s):
+    x, y = 0.5, TOP
+    dd.box(s, x, y + 0.5, 0.8, 0.5, "CPU", size=14)
+    dd.box(s, x + 1.1, y + 0.5, 0.55, 0.5, "s", fill="pale", size=15, font=MONO)
+    dd.box(s, x + 1.65, y + 0.5, 0.55, 0.5, "d", fill="paleblue", size=15, font=MONO)
+    dd.arrow(s, x + 0.8, y + 0.75, x + 1.1, y + 0.75, width=1.2)
+    dd.text(s, "segment table (row s)", x + 0.6, y + 2.78, 2.3, 0.3, size=12, color=GREY, align="c")
+    dd.box(s, x + 0.9, y + 1.55, 0.9, 0.4, "limit", fill="light", size=12)
+    dd.box(s, x + 1.8, y + 1.55, 0.9, 0.4, "base", fill="light", size=12)
+    dd.box(s, x + 0.9, y + 1.95, 1.8, 0.4, "", fill="pale")
+    dd.box(s, x + 0.9, y + 2.35, 1.8, 0.4, "")
+    dd.line(s, x + 1.37, y + 1.0, x + 1.37, y + 1.55, width=1.2)
+    dd.box(s, x + 3.0, y + 0.3, 1.3, 0.9, "d < limit?", shape="diamond", size=12)
+    dd.arrow(s, x + 2.2, y + 0.75, x + 3.0, y + 0.75, width=1.2)
+    dd.arrow(s, x + 1.35, y + 1.95, x + 3.4, y + 1.15, width=1.2, color="grey")
+    dd.box(s, x + 4.75, y + 0.45, 0.6, 0.6, "+", shape="oval", size=18)
+    dd.arrow(s, x + 4.3, y + 0.75, x + 4.75, y + 0.75, "yes", size=12, label_dy=-0.33)
+    dd.arrow(s, x + 2.7, y + 2.15, x + 5.05, y + 1.05, width=1.2, color="grey")
+    dd.box(s, x + 4.5, y + 2.4, 1.3, 0.4, "memory", fill="light", size=12)
+    dd.arrow(s, x + 5.05, y + 1.05, x + 5.15, y + 2.4, width=1.2, color="accent")
+    dd.box(s, x + 2.95, y + 2.75, 1.4, 0.4, "trap", fill="accent", size=12)
+    dd.arrow(s, x + 3.65, y + 1.2, x + 3.65, y + 2.75, "no", size=12, label_dx=0.25, label_dy=0.1)
+
+
+def cow(dd, s):
+    x, y = 0.5, TOP
+    for k, (title, p1c) in enumerate([("after fork(): shared, read-only", "C"), ("P1 writes page C", "C′")]):
+        yy = y + k * 1.75
+        dd.text(s, title, x, yy, 3.8, 0.3, size=13, bold=True)
+        dd.box(s, x, yy + 0.45, 0.6, 0.4, "P1", fill="pale", size=12)
+        dd.box(s, x, yy + 1.05, 0.6, 0.4, "P2", fill="paleblue", size=12)
+        frames = ["A", "B", "C"] + (["C′"] if k else [])
+        for i, f in enumerate(frames):
+            dd.box(s, x + 2.2, yy + 0.35 + i * 0.3, 1.1, 0.3, f, fill="accent" if f == "C′" else "white", size=12)
+        for i in range(3):
+            tgt = 3 if (k and i == 2) else i
+            dd.line(s, x + 0.6, yy + 0.65, x + 2.2, yy + 0.5 + tgt * 0.3, color="accent" if tgt == 3 else "grey")
+            dd.line(s, x + 0.6, yy + 1.25, x + 2.2, yy + 0.5 + i * 0.3, color="blue")
+
+
+def fork_code(dd, s):
+    code = ["void (*m)(); void f() {...}", "int main() {", "  m = f;", "  if (fork() == 0)",
+            "    for (;;) { sleep(1); m(); }", "  else {", "    sleep(5); m = 0;",
+            "    m();  /* parent crashes */", "  }", "}"]
+    b = dd.box(s, 0.5, TOP, 3.85, 0.25 * len(code) + 0.3, fill=CODEBG, line="light", lw=1)
+    b.text_frame.vertical_anchor = MSO_ANCHOR.TOP
+    tf = b.text_frame; tf.margin_left = Inches(0.12); tf.margin_top = Inches(0.1)
+    for i, ln in enumerate(code):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.alignment = PP_ALIGN.LEFT
+        runs(p, ln, 12, font=MONO)
+
+
+MEMINFO = """MemTotal:      8048372 kB
+MemFree:        412096 kB
+MemAvailable:  3561248 kB
+Cached:        2894560 kB
+Dirty:            1832 kB
+AnonPages:     3402112 kB
+PageTables:      58764 kB
+SwapTotal:     2097148 kB
+SwapFree:      1873400 kB
+Hugepagesize:     2048 kB"""
+
+
+def meminfo(dd, s):
+    lines = MEMINFO.split("\n")
+    b = dd.box(s, 0.5, TOP, 4.2, 0.24 * len(lines) + 0.6, fill=CODEBG, line="light", lw=1)
+    b.text_frame.vertical_anchor = MSO_ANCHOR.TOP
+    tf = b.text_frame; tf.margin_left = Inches(0.15); tf.margin_top = Inches(0.1)
+    for i, ln in enumerate(["$ cat /proc/meminfo   (excerpt)"] + lines):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.alignment = PP_ALIGN.LEFT
+        runs(p, ln, 12, color=GREY if i == 0 else BLACK, font=MONO)
+
+
+# ======================= slides =======================
+d.cover(["Logical and physical addresses", "Contiguous allocation and fragmentation", "Paging, TLB, page tables",
+         "Virtual memory and page faults", "Page replacement algorithms"],
+        notes="Unit 5 of PCC-IT503, lectures 19 to 23. CO5: apply different memory management schemes. "
+              "Numericals and the full assignment with solutions are in assignments/unit5.pdf.")
+
+d.two_col("Agenda and learning outcomes", "Agenda",
+          ["Basics: addresses, MMU, binding, protection, swapping",
+           "Contiguous allocation: fixed and variable partitions, first / next / best / worst fit",
+           "Fragmentation, compaction, buddy and slab allocators",
+           "Paging: page table, TLB, EAT, protection and sharing",
+           "Page-table structures: multilevel, hashed, inverted; segmentation",
+           "Virtual memory: demand paging, page faults, COW, working set, thrashing",
+           "Page replacement: Optimal, FIFO, Second Chance, NRU, LRU (+ LFU, MFU, aging)"],
+          "You will be able to",
+          ["**Explain** how the MMU maps logical to physical addresses",
+           "**Allocate** memory with first, best and worst fit; find fragmentation",
+           "**Translate** an address under paging, two-level paging and segmentation",
+           "**Compute** page-table size and EAT with a TLB and with page faults",
+           "**Trace** FIFO, OPT, LRU and Second Chance; count page faults",
+           "**Describe** page-fault handling, working set, dirty bit, thrashing"],
+          notes="Outcomes map to CO5. Each one has a worked example in the deck or in the assignment file.")
+
+# ---------- Part 1: basics ----------
+d.statement("how does a program use memory?", "Every instruction fetch, load and store names an !!address!!.",
+            notes="Open with the question (MIT 6.033 lecture 3). A running program touches memory on every instruction.")
+
+ram, ram_cr = img("RAM Module (SDRAM-DDR4).jpg")
+s = d.new(notes="Every program and every file must be brought into main memory before the CPU can use it. "
+                "Memory management decides which part of which process sits in RAM at any time.")
+d.heading(s, "Main memory, the memory hierarchy and the job of the OS")
+put(s, hier, 0.5, TOP, 7.4, 3.2)
+d.picture(s, ram, 8.3, TOP, 4.5, 2.7)
+d.text(s, "a DDR4 RAM module", 8.3, TOP + 2.75, 4.5, 0.3, size=12, color=GREY, align="c")
+cols_below(s, [("Main memory (RAM)", ["A large array of bytes; each byte has an **address**",
+                                      "The CPU reaches only **registers** and **RAM** directly",
+                                      "A program must be **loaded into RAM** to run; RAM is volatile"]),
+               ("Memory management", ["**Track** each location: used or free", "**Allocate** and **deallocate**",
+                                      "**Protect** processes from each other", "**Swap** to disk when RAM is short"]),
+               ("Dynamic loading and linking", ["**Dynamic loading**: load a routine only when it is called",
+                                                "**Dynamic linking**: link at run time; a **stub** finds the routine",
+                                                "One copy of a **shared library** (.so, DLL) serves all"])],
+           TOP + 3.25)
+d._credit(s, ram_cr)
+
+HB, HL = 300, 5
+d.explain("Addresses in plain words",
+          f"A hotel guest says: \"my room is number {HL} on my floor\". That is all the guest knows.\n"
+          f"The front desk knows the floor starts at room {HB}, so the real room is {HB} + {HL} = {HB + HL}.\n"
+          f"The hotel can move the guest to another floor. The guest's \"number {HL}\" still works: only the desk's "
+          "starting number changes.",
+          ["!!Logical address!! (virtual address): the guest's number, made by the CPU",
+           "!!Physical address!!: the real room, a RAM location in the memory-address register",
+           "!!MMU!! (Memory Management Unit): the front desk, in hardware, inside the CPU",
+           "!!Relocation register!!: the floor's starting number",
+           "**Logical address space**: all addresses a program makes; **physical address space**: the real ones"],
+          notes="The analogy is the relocation register: physical = base + logical. Moving the process = changing the base.")
+
+s = wide("Address binding and a process's address space", binding,
+         [("Three binding times", ["**Compile time**: location known; **absolute code**",
+                                   "**Load time**: **relocatable code**; the loader fixes addresses",
+                                   "**Execution time**: the process can move; needs the **MMU**",
+                                   "Compile and load time: logical = physical; execution time: they differ"])],
+         vh=2.5, width=6.0,
+         notes="Most modern systems bind at execution time. The right half shows what the logical address space holds.")
+put(s, layout, 6.85, TOP + 2.65, 6.0, 3.6)
+
+s = d.new(notes="Base = smallest legal address, limit = size of the range. Only the kernel can load these registers. "
+                "Classic Silberschatz numbers: students often forget that base + limit itself is illegal.")
+d.heading(s, "The MMU: relocation, base and limit registers")
+put(s, mmu, 0.5, TOP, W - 1, 2.25)
+put(s, baselimit, 0.5, TOP + 2.35, 8.0, 3.0)
+B, L = 300040, 120900
+d.text(s, "Worked example", 8.75, TOP + 2.4, 4.1, 0.35, size=16, bold=True)
+d.bullet_block(s, [f"Base `{B}`, limit `{L}`", f"Legal: `{B}` to `{B + L - 1}`",
+                   f"`{B + 100000}` → !!allowed!!", f"`{B + L}` = base + limit → !!trap!!",
+                   f"`{B - 40}` < base → !!trap!!"], 8.75, TOP + 2.8, 4.1, 2.9, size=15, gap=3)
+d.text(s, "physical = relocation register + logical: 14000 + 346 = !!14346!!; every user-mode address is checked "
+          "**in hardware**", 0.5, 6.45, W - 1, 0.4, size=15, align="c")
+
+s = d.new(notes="Swapping is from the teacher's notes; swap time is mostly transfer time. Silberschatz section 8.2 numbers. "
+                "Mobile systems avoid disk swap to save flash wear and energy.")
+d.heading(s, "Memory management techniques and swapping")
+put(s, tree, 0.5, TOP, W - 1, 2.35)
+put(s, swap, 0.5, TOP + 2.5, 6.0, 3.2)
+SWMB, SWRATE = 100, 50
+sw_one = SWMB / SWRATE
+assert sw_one == 2.0
+d.text(s, "Swapping and its cost", 6.9, TOP + 2.5, 5.9, 0.36, size=16, bold=True)
+d.bullet_block(s, ["**Swapping**: move a process **temporarily** to the **backing store** (disk)",
+                   "More processes can run than fit in RAM",
+                   f"Example: {SWMB} MB process, {SWRATE} MB/s disk: out **{sw_one:g} s** + in **{sw_one:g} s** "
+                   f"= !!{2 * sw_one:g} s!!",
+                   "So modern systems swap **pages**, not whole processes",
+                   "Linux: swap partition or swap file; Android and iOS: no disk swap"],
+               6.9, TOP + 2.9, 5.9, 2.8, size=15, gap=3)
+
+# ---------- Part 2: contiguous ----------
+seats, seats_cr = img("Cinema Seats I (51830912465).jpg")
+s = d.new(notes="Number of partitions = degree of multiprogramming. Partitions may be equal or unequal (teacher's L2). "
+                "The cinema: a family wants seats side by side; a fixed box of six seats for three people wastes three.")
+d.heading(s, "Contiguous allocation: fixed (static) partitions")
+put(s, fixed, 0.5, TOP, 7.0, 4.9)
+d.picture(s, seats, 7.9, TOP, 4.9, 1.75)
+d.bullet_block(s, ["In plain words: a family of five wants **five seats side by side**",
+                   "Each process sits in **one contiguous block**; a free block is a !!hole!!",
+                   "**Single partition**: OS low, one user process (earliest systems)",
+                   "**Fixed partitions**: set at **system generation**; one process each",
+                   "+ simple, little overhead; unequal sizes add flexibility",
+                   "− **internal fragmentation**; the partition count limits processes; "
+                   "a process larger than the biggest partition cannot run"],
+               7.9, TOP + 1.85, 4.95, 3.85, size=15, gap=3)
+d._credit(s, seats_cr)
+
+s = wide("Variable (dynamic) partitions and placement algorithms", variable, [], vh=2.75,
+         notes="Variable partitions: no internal fragmentation, but holes appear. Next fit is in the teacher's Unit 3 notes. "
+               "MFT/MVT: IBM OS/360 with a Fixed / Variable number of Tasks.")
+d.table_at(s, [["Point", "Fixed", "Variable"],
+               ["Partition size", "set at generation", "set on arrival"],
+               ["Internal frag.", "yes (main problem)", "none*"],
+               ["External frag.", "minor", "yes (main problem)"],
+               ["Limit on processes", "partition count", "free memory"],
+               ["Example", "OS/360 MFT", "OS/360 MVT"]],
+           0.5, TOP + 2.9, 6.0, 0.33 * 6, size=13, col_w=[1.9, 2.0, 2.1], hl={(2, 1), (3, 2)})
+d.text(s, "* a little, if the OS rounds requests up to a block size (exam trap)", 0.5, TOP + 4.95, 6.0, 0.5,
+       size=13, color=GREY)
+d.bullet_block(s, ["**First fit**: the first hole big enough; fast",
+                   "**Next fit**: first fit, but start where the last search stopped",
+                   "**Best fit**: the smallest hole big enough; smallest leftover",
+                   "**Worst fit**: the largest hole; largest leftover",
+                   "First and best fit beat worst fit in time and storage use"],
+               6.85, TOP + 2.9, 6.0, 2.8, size=15, gap=3)
+
+rows = [["Process", "Size", "First fit", "Best fit", "Worst fit"]]
+for k, p in enumerate(PROCS):
+    rows.append([f"P{k + 1}", f"{p} KB"] + [f"M{FIT[r][k] + 1} ({PARTS[FIT[r][k]]})" if FIT[r][k] is not None
+                                           else "waits" for r in ("first", "best", "worst")])
+hl = {(k + 1, c + 2) for c, r in enumerate(("first", "best", "worst")) for k in range(4) if FIT[r][k] is None}
+waste = {r: sum(PARTS[i] - p for i, p in zip(FIT[r], PROCS) if i is not None) for r in FIT}
+s = d.new(notes="Teacher's numerical 9. Pink cells: the process cannot be placed. Internal fragmentation = partition size "
+                "minus process size, summed. The Lab 5 version (holes that shrink) is worked in the assignment file.")
+d.heading(s, "Worked example: first, best and worst fit (fixed partitions)")
+put(s, fit_problem, 0.5, TOP, W - 1, 2.2)
+d.table_at(s, rows, 1.6, TOP + 2.4, 10.1, 0.4 * len(rows), size=16, col_w=[1.6, 1.5, 2.3, 2.3, 2.4], hl=hl)
+d.text(s, f"best fit places all four; internal fragmentation: first {waste['first']} KB, best {waste['best']} KB, "
+          f"worst {waste['worst']} KB", 0.5, TOP + 4.6, W - 1, 0.4, size=16, align="c")
+
+s = d.new(notes="Fifty-percent rule (first fit): N allocated blocks lose about 0.5 N blocks to fragmentation, so one third "
+                "of memory may be unusable. Compaction needs execution-time relocation. GC is from the teacher's L2 notes.")
+d.heading(s, "Fragmentation and compaction")
+put(s, frag, 0.5, TOP, 6.6, 3.1)
+put(s, compaction, 7.3, TOP, 5.5, 3.1)
+cols_below(s, [("Internal", ["Waste **inside** an allocated block", "Fixed partitions; paging (last page)",
+                             f"{PROC:,} B in {PG2} B pages: {pages_needed} frames, !!{last_waste} B!! wasted"]),
+               ("External", ["Free space **between** blocks, in small holes", "Variable partitions, segmentation",
+                             "Total is enough, but **not contiguous**"]),
+               ("Remedies", ["**Compaction**: compute new places, fix pointers, move data", "Costly; needs dynamic relocation",
+                             "Real cure: **paging** or **segmentation**"])], TOP + 3.2, size=14)
+d.text(s, "In plain words: cars leave a car park at random; five free spaces exist, but a bus needs three **in a row**.",
+       0.5, 6.5, W - 1, 0.35, size=14, align="c", color=GREY)
+
+s = d.new(notes="Tanenbaum figure 3.6 for bitmaps and lists. Bitmap size: 1 GB / 4 KB units = 2^18 bits = 32 KB. "
+                "Garbage collection (teacher's L2): reference counting, mark and sweep, generational.")
+d.heading(s, "Tracking free memory, and garbage collection")
+put(s, bitmap_list, 0.5, TOP, 6.2, 2.5)
+d.bullet_block(s, ["**Bitmap**: one bit per allocation unit; finding a run of k zeros is **slow**",
+                   f"1 GB in 4 KB units → 2^18 bits = !!{bitmap_bytes // 1024} KB!! bitmap",
+                   "**Linked list** of processes and holes, sorted by address; adjacent holes **merge**"],
+               0.5, TOP + 2.65, 6.2, 2.9, size=15, gap=3)
+d.text(s, "Garbage collection (language level)", 7.0, TOP, 5.8, 0.36, size=16, bold=True)
+d.table_at(s, [["Approach", "How it works", "Used in"],
+               ["Reference counting", "count pointers to a block; free it at 0", "CPython, Swift"],
+               ["Mark and sweep", "mark reachable blocks (DFS from roots), sweep the rest to the free list",
+                "Go, Lua"],
+               ["Generational", "young and old spaces; copy survivors; most objects die young",
+                "Java, .NET, V8"]],
+           7.0, TOP + 0.45, 5.85, 3.0, size=13, col_w=[1.6, 2.9, 1.35])
+d.text(s, "GC reclaims memory inside a program; the OS still gives memory in pages or partitions",
+       7.0, TOP + 3.6, 5.85, 0.7, size=14, color=GREY)
+
+d.panels("Kernel allocators: the buddy system and slabs", [
+    dict(head="Buddy system (1 MB block)", draw=buddy_draw, vh=3.4,
+         items=["Blocks are powers of 2; split in **halves** until the block just fits",
+                "On free, join with the **buddy** (address XOR size) if it is free",
+                f"Internal fragmentation here: A 28 + B 16 + C 0 + D 0 = !!{sum(bfrag[k] for k in 'ABCD')} KB!!"]),
+    dict(head="Slab allocation (Linux kernel)", draw=slab_draw, vh=3.4,
+         items=["A **cache** per object type; a **slab** = one or more pages cut into objects",
+                "Objects are pre-built and reused: no fragmentation, fast",
+                "Linux SLUB; see `sudo slabtop` or `/proc/slabinfo`"])],
+    notes="Stallings figure 7.6 sequence: A 100 K, B 240 K, C 64 K, D 256 K, free B, free A, E 75 K, free C, E, D. "
+          "Linux uses the buddy system for pages and slabs on top for small kernel objects.")
+
+d.quiz("Test yourself: basics and contiguous allocation", [
+    (1, "Base = 1200, limit = 800. Is address 2000 legal? Why or why not?"),
+    (2, "Holes of 300, 600, 350, 200, 750, 125 KB. Which hole gets 115 KB under first, best and worst fit?"),
+    (3, "In a buddy system with 1 MB, a process asks for 70 KB. What block does it get, and how much is wasted?")],
+    notes="1: no, base + limit = 2000 is the first illegal address. 2: first 300, best 125, worst 750. "
+          "3: a 128 KB block; 58 KB internal fragmentation.")
+
+# ---------- Part 3: paging ----------
+d.statement("what if a process need not be contiguous?", "Cut it into equal pieces and put each piece !!anywhere!!.")
+
+shelf, shelf_cr = img("Bookshelves in Hove Library 2025-08-20.jpg")
+d.explain("Paging in plain words",
+          "A library has shelves cut into equal slots. A long book series is split into volumes of equal size.\n"
+          "Each volume goes into any empty slot, in any order. A small index card says: volume 0 → slot 7, "
+          "volume 1 → slot 2.\nTo read line 30 of volume 1, look at the card, go to slot 2, find line 30.",
+          ["!!Page!!: an equal piece of the program (volume)", "!!Frame!!: an equal slot of RAM",
+           "!!Page table!!: the index card", "!!Offset!!: the line inside the volume"],
+          path=shelf, credit=shelf_cr,
+          notes="Page size = frame size. No external fragmentation, because any free slot fits any page.")
+
+s = d.new(notes="Silberschatz figure 8.10. MIT 6.033: one entry per byte needs 2^32 entries × 4 B = 16 GB; one entry "
+                "per 4 KB page needs 2^20 × 4 B = 4 MB.")
+d.heading(s, "Paging: principle of operation")
+put(s, paging_model, 0.5, TOP, 7.3, 4.9)
+d.bullet_block(s, ["Physical memory → fixed-size **frames**", "Logical memory → **pages** of the **same size** "
+                   "(power of 2, often **4 KB**)", "Any page can go into **any free frame**",
+                   "A **page table** per process: page number → frame number",
+                   "The OS keeps a **frame table**: free or used by whom",
+                   "!!No external fragmentation!!; internal at most one page − 1 byte",
+                   f"Why pages? one entry per byte: 2^32 × 4 B = **{naive // 2 ** 30} GB**; "
+                   f"per 4 KB page: 2^20 × 4 B = **{per_page // 2 ** 20} MB** (MIT 6.033)"],
+               8.1, TOP, 4.75, 5.6, size=15, gap=4)
+
+PS, LA, PT = 1024, 2500, {0: 3, 1: 6, 2: 5, 3: 1}
+p_, d_ = divmod(LA, PS)
+PA = PT[p_] * PS + d_
+EX_ROWS = [["Address", "Page", "d bits", "p bits", "Pages"]]
+for bits, ps in ((16, 1024), (32, 4096), (32, 8192), (36, 16384), (48, 4096)):
+    db = int(math.log2(ps))
+    EX_ROWS.append([f"{bits} bits", human(ps), str(db), str(bits - db), f"2^{bits - db}"])
+s = d.new(notes="Because the page size is a power of 2, splitting is just taking high and low bits. Lab 5 program 2 uses "
+                "page table [5, 8, 2, 10]: address 2500 maps to 2500 only because page 2 sits in frame 2. Address 5000 "
+                "gives page 4, outside the table: the hardware traps (the lab prints 'Page Fault').")
+d.heading(s, "Splitting and translating a logical address")
+put(s, addr_split2, 0.5, TOP, 5.8, 1.3)
+put(s, hex_example, 6.9, TOP, 5.9, 1.3)
+d.text(s, "Worked example", 0.5, TOP + 1.45, 4.0, 0.36, size=16, bold=True)
+d.bullet_block(s, [f"Page size {PS}; table " + ", ".join(f"{k}→{v}" for k, v in PT.items()),
+                   f"p = {LA} div {PS} = **{p_}**, d = {LA} mod {PS} = **{d_}**",
+                   f"page {p_} → frame **{PT[p_]}**", f"physical = {PT[p_]} × {PS} + {d_} = !!{PA}!!"],
+               0.5, TOP + 1.85, 4.0, 3.0, size=15, numbered=True, gap=3)
+d.text(s, "Lab 5 data: table [5, 8, 2, 10]", 4.75, TOP + 1.45, 3.6, 0.36, size=16, bold=True)
+d.table_at(s, lab_rows, 4.75, TOP + 1.9, 3.6, 0.36 * 4, size=13, hl={(3, 4)})
+d.text(s, "Exercise: split the address", 8.6, TOP + 1.45, 4.25, 0.36, size=16, bold=True)
+d.table_at(s, EX_ROWS, 8.6, TOP + 1.9, 4.25, 0.34 * 6, size=12, col_w=[1.05, 0.8, 0.6, 0.6, 1.2])
+d.text(s, "physical address = frame × page size + offset;   d bits = log2(page size);   p bits = address bits − d bits",
+       0.5, 6.4, W - 1, 0.4, size=15, align="c")
+
+s = d.new(notes="Steps: split the address, index the page table with p, get frame f, join f with d. The free-frame list: "
+                "a process of n pages needs n free frames.")
+d.heading(s, "Paging hardware and page allocation")
+put(s, lambda dd, s_: paging_hw(dd, s_), 0.5, TOP, 7.6, 3.4)
+put(s, alloc, 0.5, TOP + 3.5, 7.6, 2.15)
+d.bullet_block(s, ["The CPU makes (**p**, **d**)", "**PTBR** (page-table base register) points to this process's table",
+                   "Index the table with **p**; read frame **f**", "Physical address = (**f**, **d**)",
+                   "Context switch: load another PTBR value",
+                   "**Page allocation**: take n frames from the **free-frame list**; record them in the page table and "
+                   "the **frame table**",
+                   "Cost: **two** memory accesses per reference (table + data)"],
+               8.4, TOP, 4.45, 5.6, size=15, gap=4, numbered=False)
+
+s = d.new(notes="Silberschatz figures 8.15 (valid-invalid bit) and 8.16 (shared pages). A user / supervisor bit (MIT 6.033) guards kernel pages. Arrows are shown only for P1; "
+                "P2 and P3 point to the same three code frames.")
+d.heading(s, "Protection and sharing")
+put(s, valid_bits, 0.5, TOP, 6.0, 3.0)
+put(s, shared, 6.85, TOP, 6.0, 3.0)
+cols_below(s, [("Protection bits in each entry", ["**R / W / X** bits: a bad write → trap",
+                                                  "**Valid-invalid bit**: page in this process?",
+                                                  "**PTLR** (table length register): p ≥ PTLR → trap"]),
+               ("Sharing", ["**Reentrant** (read-only) code: one copy for all", "Each process keeps its own data",
+                            "Shared libraries, fork() pages"]),
+               ("Paging: + and −", ["+ no external fragmentation, easy swapping", "+ easy sharing and protection",
+                                    "− internal fragmentation; table memory", "− extra access per reference: needs a TLB"])],
+           TOP + 3.1, size=15)
+
+i386, i386_cr = img("Intel 80386 DX die.JPG")
+eat1 = 0.90 * (50 + 400) + 0.10 * (50 + 800)
+assert round(eat1) == 490
+s = d.new(notes="Teacher's L4: the TLB is hardware, all entries are searched at once, it is cleared on a context switch. "
+                "The 80386 (1985) was the first x86 with on-chip paging; its TLB held 32 entries.")
+d.heading(s, "The TLB (translation look-aside buffer)")
+put(s, lambda dd, s_: paging_hw(dd, s_, tlb=True), 0.5, TOP, 7.6, 3.4)
+d.picture(s, i386, 8.5, TOP, 4.3, 2.9)
+d.text(s, "Intel 80386 die: paging unit and TLB on chip", 8.3, TOP + 2.95, 4.7, 0.3, size=12, color=GREY, align="c")
+cols_below(s, [("TLB facts", ["**Associative memory**: all entries searched **in parallel**; 32 to 1,024",
+                              "**Hit**: frame found; **miss**: walk the table, add the entry",
+                              "Context switch: **flush**, or tag entries with an **ASID**",
+                              "In plain words: a phone's **recent calls** list vs the contacts book"]),
+               ("Effective access time (EAT)", ["!!EAT = h(t + m) + (1 − h)(t + 2m)!!",
+                                                "t = TLB time, m = memory time, h = hit ratio",
+                                                "Teacher's L4: m = 400 µs, t = 50 µs, h = 90%",
+                                                f"EAT = 0.9 × 450 + 0.1 × 850 = !!{eat1:.0f} µs!! (vs 800 µs)"])],
+           TOP + 3.4, size=15)
+d._credit(s, i386_cr)
+
+d.panels("TLB numericals: easy → medium → hard", [
+    dict(head="Easy (TLB time ignored)", items=[
+        f"m = {e_m} ns, hit ratio {e_h1:.0%}", f"EAT = {e_h1} × {e_m} + {1 - e_h1:.1f} × {2 * e_m}",
+        f"= !!{eat_e1:.0f} ns!! ({eat_e1 / e_m - 1:.0%} slower than m)",
+        f"hit ratio {e_h2:.0%}: EAT = !!{eat_e2:.0f} ns!!", "Without a TLB: 2m = 200 ns"]),
+    dict(head="Medium: find the hit ratio", items=[
+        f"m = {r_m} ns, t = {r_t} ns; we want EAT = {r_target} ns",
+        f"h({r_t + r_m}) + (1 − h)({r_t + 2 * r_m}) = {r_target}",
+        f"{r_t + 2 * r_m} − {r_m}h = {r_target}", f"h = {r_t + 2 * r_m - r_target}/{r_m} = !!{r_h:.2f}!!",
+        "Rule: each 1% of misses costs 1% of m"]),
+    dict(head="Hard: TLB + multilevel table", path=EAT_PNG, vh=2.4, items=[
+        f"m = {k_m}, t = {k_t}, h = {k_h}; a miss walks L levels: t + (L + 1)m",
+        f"2 levels: 0.95 × 110 + 0.05 × 310 = !!{eat2:.0f} ns!!",
+        f"4 levels: 0.95 × 110 + 0.05 × 510 = !!{eat4:.0f} ns!!"])],
+    notes="Silberschatz 9th ed. section 8.5 for the easy case. More practice with full solutions: assignment file.")
+
+cases = [(4 * 2 ** 10, 8, "4 KB"), (16 * 2 ** 20, 2, "16 MB"), (256 * 2 ** 30, 32, "256 GB")]
+pages3 = 2 ** 32 // (4 * 2 ** 10)
+pt3 = pages3 * 4
+frames4 = 64 * 2 ** 20 // (4 * 2 ** 10)
+fbits4 = int(math.log2(frames4))
+fb5 = 30 - 12
+d.panels("Page-table size: formulas and the teacher's numericals", [
+    dict(head="Formulas", items=["n address bits → **2^n** locations", "page size 2^d → **d offset bits**",
+                                 "frames = RAM / page size", "entries = process size / page size",
+                                 "table size = entries × entry size", "optimal page size **p = √(2Se)**"]),
+    dict(head="Worked", items=[
+        f"32-bit, 4 KB pages, 4 B entries: 2^20 × 4 B = !!{pt3 // 2 ** 20} MB!!",
+        f"64 MB RAM: 2^{fbits4} frames → {fbits4}-bit frame no. ≈ 2 B; table ≈ 2^20 × 2 B = !!2 MB!!",
+        f"30-bit physical, 4 KB pages, 32-bit entry: {fb5} frame bits; !!{32 - fb5} bits!! left for protection"]),
+    dict(head="Optimal page size", draw=tbl([["S", "e", "2Se", "p"]] +
+                                            [[lab, f"{e} B", f"2^{int(math.log2(2 * S * e))}", human(opt_size(S, e))]
+                                             for S, e, lab in cases], P3, size=14, rh=0.42), vh=1.8,
+         items=["Overhead = Se/p (table) + p/2 (last page); minimum at p = √(2Se)"])],
+    notes="Teacher's numericals 3 to 8. Full step-by-step solutions are in the assignment file.")
+
+x86, x86_cr = img("X86 Paging 4K.svg")
+s = d.new(notes="Silberschatz 8.6.1. A 4 KB inner table holds 1024 four-byte entries and maps 4 MB. "
+                "x86-64: 48-bit addresses, 9 + 9 + 9 + 9 + 12; Intel 5-level paging (57 bits) since Ice Lake, Linux 4.14.")
+d.heading(s, "Hierarchical (multilevel) paging: page the page table")
+put(s, twolevel, 0.5, TOP, 6.4, 3.3)
+d.picture(s, x86, 7.2, TOP, 5.6, 3.1)
+d.text(s, "x86 32-bit paging: page directory → page table → 4 KB page", 7.2, TOP + 3.12, 5.6, 0.3, size=12,
+       color=GREY, align="c")
+lv_rows = [["VA", "Page", "Entry", "Levels"]] + [[f"{a}", human(b), f"{c} B", str(lv[(a, b, c)][2])]
+                                               for a, b, c in LV]
+cols_below(s, [("32-bit, 4 KB pages, 4 B entries", [
+    f"entries per page = 4096 / 4 = {per_tab} → **{p2bits} bits**", f"p1 = 32 − 12 − 10 = **{p1bits} bits**",
+    f"0x{LA2:08X}: p1 = **{p1x}**, p2 = **{p2x}**, d = **0x{dx:X}**"]),
+    ("Why it saves memory", [f"Process: {low_mb} MB low + {stack_mb} MB stack", f"{inner} inner + 1 outer table = "
+                             f"!!{two_level_kb} KB!!", "vs **4 MB** for one flat table"]),
+    ], TOP + 3.5, size=14, width=8.3)
+d.table_at(s, lv_rows, 9.15, TOP + 3.5, 3.7, 0.29 * len(lv_rows), size=12)
+d._credit(s, x86_cr)
+
+s = d.new(notes="Hashed tables suit address spaces wider than 32 bits; a clustered variant maps several pages per element. "
+                "Inverted table (teacher's L4): one entry per frame; search on (pid, p), the index i is the frame. "
+                "Used in PowerPC and IA-64.")
+d.heading(s, "Hashed and inverted page tables")
+put(s, hashed, 0.5, TOP, 5.6, 2.7)
+put(s, inverted, 6.4, TOP, 6.45, 2.9)
+cols_below(s, [("Hashed page table", ["Hash the page number **p** into a bucket",
+                                      "Walk the chain until the page matches; read frame **r**",
+                                      "Size grows with **pages in use**, not address width"]),
+               ("Inverted page table", ["**One entry per frame**, one table for the system",
+                                        "Entry = (pid, p); the index **i** is the frame",
+                                        f"4 GB RAM, 4 KB frames, 8 B entries: 2^20 × 8 B = !!{inv_size // 2 ** 20} MB!! "
+                                        "in total", "− search is slow (hash it); sharing is hard"]),
+               ("Compared", ["**Flat**: size by address width; 1 lookup", "**Multilevel**: by pages used; L lookups",
+                             "**Hashed**: by pages used; chain walk", "**Inverted**: by RAM size; search"])],
+           TOP + 3.05, size=14)
+
+s = d.new(notes="TLB reach = entries × page size. x86-64 supports 4 KB, 2 MB and 1 GB pages; ARM64 4, 16 and 64 KB; "
+                "Apple M-series macOS uses 16 KB pages.")
+d.heading(s, "Choosing the page size")
+reach = [(n, ps, n * ps) for n, ps in ((64, 4096), (64, 2 * 2 ** 20), (1536, 4096))]
+assert reach[1][2] == 128 * 2 ** 20
+d.table_at(s, [["TLB entries", "Page size", "TLB reach"]] + [[str(n), human(ps), human(r)] for n, ps, r in reach],
+           0.5, TOP, 5.5, 0.4 * 4, size=15)
+d.text(s, "**TLB reach** = entries × page size: memory the TLB can map without a miss", 0.5, TOP + 1.7, 5.5, 0.7,
+       size=14)
+cols_below(s, [("Small pages (e.g. 512 B, 4 KB)", ["+ less **internal fragmentation** (half a page per region)",
+                                                     "+ match **locality** better; less unused data read",
+                                                     "− larger page tables", "− more TLB misses and page faults"]),
+               ("Large pages (2 MB, 1 GB)", ["+ small page tables, large TLB reach", "+ fewer faults; disk I/O per page "
+                                             "is cheaper", "− more internal fragmentation", "Linux **huge pages**, "
+                                             "Windows **large pages**"])], TOP + 2.5, x0=0.5, width=W - 1, size=15)
+d.bullet_block(s, ["Real sizes: x86-64 **4 KB**, 2 MB, 1 GB", "ARM64: 4, 16 or 64 KB", "Apple M-series macOS: 16 KB",
+                   "Trend: pages grow as RAM grows"], 6.5, TOP, 6.35, 2.3, size=15, gap=3)
+
+s = d.new(notes="Silberschatz figure 8.8 numbers. A segment is a logical unit: main program, stack, a function. "
+                "x86-64 keeps segments flat except FS/GS (thread-local storage).")
+d.heading(s, "Segmentation: variable-size logical pieces")
+put(s, seghw, 0.5, TOP, 5.9, 3.3)
+d.table_at(s, [["Seg", "Base", "Limit"]] + [[str(k), str(b_), str(l_)] for k, (b_, l_) in SEG.items()],
+           6.7, TOP, 2.6, 0.33 * 6, size=13)
+d.table_at(s, [["(s, d)", "Check", "Physical"]] +
+           [[f"({s_}, {o})", f"{o} < {SEG[s_][1]}" if a is not None else f"{o} ≥ {SEG[s_][1]}",
+             str(a) if a is not None else "trap"] for s_, o, a in seg_ans],
+           9.5, TOP, 3.35, 0.33 * 6, size=13, hl={(i + 1, 2) for i, (_, _, a) in enumerate(seg_ans) if a is None})
+d.text(s, "physical = base + d, only if d < limit", 6.7, TOP + 2.1, 6.15, 0.35, size=14, align="c")
+cols_below(s, [("In plain words", ["A textbook's **chapters** have different lengths; you say \"chapter 3, page 7\"",
+                                   "Address = (**s**, **d**); the **segment table** holds base and limit"]),
+               ("Paging", ["Fixed-size **pages**; invisible to the programmer", "Internal fragmentation",
+                           "Table: frame number"]),
+               ("Segmentation", ["Variable **segments**: code, data, stack", "External fragmentation",
+                                 "**Segmented paging**: (s, p, d)"])], TOP + 3.5, size=14)
+
+d.quiz("Test yourself: paging", [
+    (1, "Page size 1 KB, page table {0: 5, 1: 2, 2: 7}. Translate logical address 2100."),
+    (2, "m = 50 ns, TLB = 5 ns, hit ratio 90%. Find the effective access time."),
+    (3, "34-bit logical addresses, 8 KB pages, 4-byte entries: how big is a flat page table? Why use two levels?")],
+    notes="1: p = 2, d = 52, frame 7: 7 × 1024 + 52 = 7220. 2: 0.9 × 55 + 0.1 × 105 = 60 ns. "
+          "3: 2^21 entries × 4 B = 8 MB per process; two levels allocate only the inner tables in use.")
+
+# ---------- Part 4: virtual memory ----------
+d.statement("can a program run with only part of it in memory?",
+            "Yes: keep only what it uses !!now!!. The rest waits on disk.")
+
+atlas, atlas_cr = img("University of Manchester Atlas, January 1963.JPG")
+d.explain("Virtual memory in plain words",
+          "Your desk holds six books; your shelf holds two hundred. You keep on the desk only the books you use now.\n"
+          "When you need another, you fetch it and put back one you no longer use. You can work with all two hundred "
+          "books on a six-book desk.",
+          ["!!Virtual memory!!: run programs larger than RAM", "!!Demand paging!!: fetch a page only when it is used",
+           "!!Page fault!!: the book is not on the desk", "!!Backing store!!: the shelf (swap space on disk)",
+           "First system: **Atlas**, Manchester, 1962 (\"one-level store\")"],
+          path=atlas, credit=atlas_cr,
+          notes="Definition: virtual memory lets a process execute when it is not completely in memory.")
+
+vm, vm_cr = img("Virtual memory.svg")
+s = d.new(notes="Stallings calls these 'hardware and control structures'. MIT 6.033 shows the P, R/W and U/S bits. "
+                "Without restartable instructions demand paging fails.")
+d.heading(s, "Virtual memory: hardware and control structures")
+d.picture(s, vm, 0.5, TOP, 4.3, 3.2)
+put(s, pte, 5.1, TOP, 7.75, 3.2)
+cols_below(s, [("Basics", ["Logical memory is separated from physical memory", "A program can be **larger than RAM**",
+                           "More processes in memory → better CPU use; less I/O"]),
+               ("Structures", ["Page table with **V**, **R**, **M** and protection bits", "**MMU** + **TLB** on every access",
+                               "**Page-fault trap**; **backing store**; **instruction restart**"]),
+               ("Locality of reference", ["**Temporal**: used now → used again soon (loops)",
+                                          "**Spatial**: nearby addresses soon (arrays, code)",
+                                          "This is why the TLB and demand paging **work**"])], TOP + 3.35, size=14)
+d._credit(s, vm_cr)
+
+wide("Demand paging", demand,
+     [("Demand paging", ["Load a page **only when it is referenced**", "A **lazy swapper** (pager) does this",
+                         "Missing pages are marked **i** (invalid) in the table",
+                         "**Pure demand paging**: start with zero pages"]),
+      ("Why it works", ["Programs touch a **small part** of their space at a time", "Less I/O, less memory, faster start",
+                        "**i** means: illegal **or** on disk; touching it → **page fault**"]),
+      ("Minor vs major fault", ["**Minor**: page already in RAM (shared library, page cache); map it", "**Major**: read "
+                                "it from disk (milliseconds)", "Linux: `/usr/bin/time -v` counts both"])],
+     vh=2.9, notes="Silberschatz figure 9.5: pages A, C and F are resident; the rest are on the backing store.")
+
+ma, pfs = 200, 8_000_000
+p1 = 1 / 1000
+eat_pf = (1 - p1) * ma + p1 * pfs
+pmax = (ma * 1.1 - ma) / (pfs - ma)
+s = d.new(notes="Silberschatz figure 9.6. Draw this in the exam. A fault costs milliseconds; a memory access nanoseconds. "
+                "The hard example is Silberschatz exercise 9.21 style.")
+d.heading(s, "Handling a page fault, and what it costs")
+put(s, pf_steps, 0.5, TOP, 7.0, 3.0)
+d.bullet_block(s, ["Reference; entry is **i** → **trap**", "Illegal → abort; else find the page on disk",
+                   "Get a **free frame** (or a **victim**)", "**Disk read**; CPU runs others meanwhile",
+                   "Update the table, set **v**", "**Restart** the instruction"], 7.8, TOP, 5.05, 3.0, size=15,
+               numbered=True, gap=3)
+cols_below(s, [("EAT with page faults", ["!!EAT = (1 − p) × ma + p × fault time!!",
+                                         f"ma = {ma} ns, fault = 8 ms, p = 1/1000",
+                                         f"EAT = **{eat_pf / 1000:.1f} µs**: {eat_pf / ma:.0f}× slower",
+                                         f"< 10% slowdown needs p < !!1 in {math.ceil(1 / pmax):,}!!"]),
+               ("Dirty bit", ["**M** bit: set by hardware on a **write**", "Clean victim: just overwrite the frame",
+                              "**Dirty** victim: **write it back** first", "Saves up to half the page I/O"]),
+               ("Hard: dirty victims", [f"ma {dv_ma} ns; fault 8 ms clean, 20 ms dirty; {dv_frac:.0%} dirty",
+                                        f"service = 0.3 × 8 + 0.7 × 20 = **{dv_serv / 1e6:.1f} ms**",
+                                        f"EAT ≤ {dv_target} ns → p ≤ {dv_target - dv_ma}/{dv_serv - dv_ma:,.0f}",
+                                        f"p ≤ !!{dv_p:.1e}!! (1 in {1 / dv_p:,.0f})"])], TOP + 3.1, size=15)
+
+d.panels("Copy-on-write and memory-mapped files", [
+    dict(head="Copy-on-write (COW)", draw=cow, vh=3.4,
+         items=["fork() shares all pages **read-only**", "A write traps; the kernel copies **only that page**",
+                "fork() + exec() copies almost nothing"]),
+    dict(head="MIT 6.033 fork demo", draw=fork_code, vh=3.0,
+         items=["Both processes see `m` at the **same virtual address**", "Parent sets m = 0 and crashes; the child "
+                "keeps calling f", "Same address, **different frames**: separate page tables"]),
+    dict(head="Memory-mapped files", items=["`p = mmap(NULL, len, PROT_READ, MAP_SHARED, fd, 0);`",
+                                           "File blocks become **pages** of the address space",
+                                           "First touch → page fault → read the block",
+                                           "Writes mark pages **dirty**; written back later",
+                                           "Shared libraries are mapped this way (`/proc/self/maps`)",
+                                           "Linux also uses **zero-fill-on-demand** pages for heap and stack"])],
+    notes="Silberschatz 9.3 (COW) and 9.7 (memory-mapped files). The fork demo is from MIT 6.033 lecture 3.")
+
+d.panels("Allocating frames to processes", [
+    dict(head="Equal vs proportional", draw=tbl([["Process", "Pages", "Equal", "Prop."]] +
+                                                 [[f"P{i + 1}", str(sz), str(FA_M // 2), str(a)]
+                                                  for i, (sz, a) in enumerate(zip(FA, fa_prop))],
+                                                 P3, size=13, rh=0.4), vh=1.25,
+         items=[f"{FA_M} free frames, two processes", "**Equal**: m / n frames each",
+                f"**Proportional**: a_i = s_i / S × m: {FA[0]}/{sum(FA)} × {FA_M} ≈ {fa_prop[0]}, "
+                f"{FA[1]}/{sum(FA)} × {FA_M} ≈ {fa_prop[1]}", "Priority-based: by priority instead of size",
+                "**Minimum**: an instruction's pages must fit (IBM 370 MVC: 6)"]),
+    dict(head="Global vs local replacement", items=[
+        "**Global**: the victim may belong to **any** process", "+ better throughput; used by most systems",
+        "− a process cannot control its own fault rate",
+        "**Local**: the victim comes from the **faulting** process", "+ predictable", "− frames may sit unused"]),
+    dict(head="Page-fault frequency (PFF)", path=PFF_PNG, vh=2.4,
+         items=["Rate > upper bound → give the process frames", "Rate < lower bound → take frames away",
+                "No free frames → **suspend** a process"])],
+    notes="Silberschatz 9.5. Proportional example: 62 frames for processes of 10 and 127 pages gives 4 and 57.")
+
+WSREF = [2, 6, 1, 5, 7, 7, 7, 7, 5, 1, 6, 2, 3, 4, 1, 2, 3, 4, 4, 4, 3, 4, 3, 4, 4, 4, 1, 3, 2, 3, 4, 4, 4, 3, 4, 4]
+DELTA, T1, T2 = 10, 9, 26
+ws1, ws2 = sorted(set(WSREF[T1 - DELTA + 1:T1 + 1])), sorted(set(WSREF[T2 - DELTA + 1:T2 + 1]))
+s = wide("Working set and thrashing", workset, [], vh=2.3,
+         caption=f"WSS(t1) = {len(ws1)} pages, WSS(t2) = {len(ws2)} pages: the locality **shrank**",
+         notes="Silberschatz figure 9.20 with delta = 10. The curve is qualitative, not measured data. "
+               "Kitchen analogy: with too little counter space, the cook only fetches and returns tools.")
+y0 = TOP + 2.8
+d.bullet_block(s, ["**Working set** WS(t, Δ): pages used in the last **Δ** references",
+                   "Δ too small misses the locality; too large overlaps several",
+                   "Total demand **D = Σ WSS_i**; if **D > m** frames → thrashing → suspend a process"],
+               0.5, y0, 4.3, 3.9, size=14, gap=3)
+d.bullet_block(s, ["!!Thrashing!!: more time **paging** than executing", "Cause: too few frames for the working set",
+                   "Faults ↑ → CPU idle → OS adds processes → worse",
+                   "In plain words: a cook in a tiny kitchen only **fetches and returns** tools"],
+               5.0, y0, 3.9, 3.9, size=14, gap=3)
+d.picture(s, THRASH_PNG, 9.05, y0, 3.8, 2.35)
+
+s = d.new(notes="Values are an example from an 8 GB Linux laptop; they vary. Linux reclaims pages with two LRU lists "
+                "(active, inactive) and, since 6.1, optionally the multi-generational LRU. Android's lmkd and iOS's "
+                "jetsam kill background apps instead of swapping to flash.")
+d.heading(s, "Virtual memory in real systems")
+put(s, meminfo, 0.5, TOP, 4.4, 3.4)
+d.table_at(s, [["System", "Swap area", "Low memory", "Victim choice"],
+               ["Linux", "swap partition / file, zram", "reclaim; OOM killer", "active / inactive LRU lists"],
+               ["Windows", "pagefile.sys", "trim working sets", "per-process working set, clock-like"],
+               ["Android", "zRAM (compressed RAM)", "lmkd kills apps", "Linux kernel lists"],
+               ["iOS / macOS", "no swap (iOS); compressed RAM", "jetsam kills apps", "compression first"]],
+           5.2, TOP, 7.65, 0.42 * 5, size=13, col_w=[1.4, 2.25, 1.9, 2.1])
+cols_below(s, [(None, ["**MemAvailable**: what new programs can use without swapping",
+                       "**Cached**: file pages; clean ones are cheap victims", "**Dirty**: pages waiting for write-back"]),
+               (None, ["**PageTables**: memory used by page tables", "**Hugepagesize** 2048 kB: x86-64 large pages",
+                       "`vmstat 1`: columns **si / so** = pages swapped in / out per second"])],
+           TOP + 3.6, x0=0.5, width=W - 1, size=15)
 
 # ---------- Part 5: page replacement ----------
-d.statement("memory is full. which page must go?", "A page fault with no free frame needs a !!victim!!.")
+fridge, fridge_cr = img("Open refrigerator with food at night.jpg")
+d.explain("Page replacement in plain words",
+          "The fridge is full and you bring a new carton of milk. Something must go out.\n"
+          "Best: throw out what you will not need for the longest time (you must know the future). "
+          "Simple: throw out the oldest item. Practical: throw out what nobody touched for the longest time.",
+          ["!!Victim!!: the page chosen to leave", "!!Reference string!!: the pages used, in order",
+           "Steps: find a free frame; none → pick a victim; **dirty** → write it out; read the new page; restart",
+           "Compare algorithms by **page faults** on one string; hit ratio = hits / references"],
+          path=fridge, credit=fridge_cr,
+          notes="Optimal, FIFO and LRU in the analogy. The goal is the lowest page-fault rate.")
 
-d.bullets("Basic page replacement", ["Find the wanted page on disk",
-                                     ("Find a free frame", ["If none: choose a **victim** with the replacement algorithm",
-                                                            "If the victim is **dirty**, write it to disk"]),
-                                     "Read the wanted page into the frame; update the page tables",
-                                     "Restart the process"],
-          numbered=True, takeaway="compare algorithms by the number of **page faults** on one reference string",
-          notes="Goal: the lowest page-fault rate. Hit ratio = hits / references; miss ratio = faults / references.")
+s = d.new(notes="Pink cells: the page just loaded, and the faults. Belady, 1969: FIFO with 4 frames faults more than with 3. "
+                "Stack algorithms (OPT, LRU): the pages in memory with n frames are a subset of those with n + 1.")
+d.heading(s, "FIFO and Belady's anomaly")
+k = trace_at(s, REF, 3, "fifo", 0.5, TOP, W - 1, size=13)
+d.text(s, f"FIFO, 3 frames: victim = the page **in memory longest**. !!{k} faults!!, {len(REF) - k} hits. "
+          "Simple, but an old page may be heavily used.", 0.5, TOP + 1.75, W - 1, 0.4, size=15)
+k3 = trace_at(s, BEL, 3, "fifo", 0.5, TOP + 2.3, 6.0, size=12, rh=0.3)
+k4 = trace_at(s, BEL, 4, "fifo", 6.85, TOP + 2.3, 6.0, size=12, rh=0.3)
+assert (k3, k4) == (bel3, bel4)
+d.text(s, f"3 frames: !!{k3} faults!!", 0.5, TOP + 4.45, 6.0, 0.35, size=15, align="c")
+d.text(s, f"4 frames: !!{k4} faults!!: one frame more, one fault more", 6.85, TOP + 4.45, 6.0, 0.35, size=15, align="c")
+d.text(s, "**Belady's anomaly**: more frames can give more faults under FIFO. OPT and LRU never show it: they are "
+          "**stack algorithms**.", 0.5, TOP + 4.95, W - 1, 0.6, size=15, align="c")
 
-pr_slide("FIFO: first in, first out", REF, 3, "fifo",
-         ["Victim = the page **in memory longest** (head of a FIFO queue). 3 frames",
-          "Simple, but an old page may be **heavily used**",
-          "!!{k} page faults!!, {hits} hits in {n} references"],
-         "Pink frame cell: the page just loaded. Victim is always the oldest resident page.")
-
-pr_slide("Belady's anomaly: FIFO with 3 frames", BEL, 3, "fifo",
-         ["Expected: **more frames → fewer faults**. FIFO can break this rule",
-          "3 frames: !!{k} page faults!!"],
-         "Belady, 1969. Next slide: the same string with 4 frames.")
-pr_slide("Belady's anomaly: FIFO with 4 frames", BEL, 4, "fifo",
-         ["4 frames: !!{k} page faults!!: one frame **more**, one fault **more**",
-          "OPT and LRU never show it: they are **stack algorithms**"],
-         "Stack algorithm: the pages in memory with n frames are always a subset of those with n + 1 frames.")
-
-pr_slide("Optimal (OPT, MIN)", REF, 3, "opt",
-         ["Victim = the page **not used for the longest time in the future**",
-          "Lowest possible fault rate, but needs the future: a **benchmark** only",
-          "!!{k} page faults!!: the minimum"],
-         "Like SJF in CPU scheduling: optimal but needs the future. At each fault look ahead along the string.")
-
-pr_slide("LRU: least recently used", REF, 3, "lru",
-         ["Victim = the page **not used for the longest time in the past**",
-          "Recent past predicts near future; no Belady's anomaly",
-          "!!{k} page faults!!: between OPT (" + str(nf["opt"]) + ") and FIFO (" + str(nf["fifo"]) + ")"],
-         "OPT looks forward in time; LRU looks backward. At each fault look back along the string.")
+s = d.new(notes="OPT is like SJF in CPU scheduling: optimal, but needs the future; used as a benchmark. At each fault OPT "
+                "looks ahead along the string, LRU looks back.")
+d.heading(s, "Optimal (OPT) and LRU (least recently used)")
+k_o = trace_at(s, REF, 3, "opt", 0.5, TOP, W - 1, size=13, rh=0.31)
+d.text(s, f"**OPT**: victim = the page **not used for the longest time in the future**. !!{k_o} faults!!: the minimum; "
+          "needs the future, so a **benchmark** only.", 0.5, TOP + 1.6, W - 1, 0.6, size=15)
+k_l = trace_at(s, REF, 3, "lru", 0.5, TOP + 2.35, W - 1, size=13, rh=0.31)
+d.text(s, f"**LRU**: victim = the page **not used for the longest time in the past**. !!{k_l} faults!!: between OPT "
+          f"({nf['opt']}) and FIFO ({nf['fifo']}); no Belady's anomaly.", 0.5, TOP + 3.95, W - 1, 0.6, size=15)
+d.text(s, f"4 frames, string {' '.join(map(str, PQ))}: FIFO {pq['fifo']}, LRU {pq['lru']}, OPT {pq['opt']} faults "
+          "(full traces in the assignment)", 0.5, TOP + 4.75, W - 1, 0.6, size=14, color=GREY, align="c")
 
 stk = []
 pre = [4, 7, 0, 7, 1, 0, 1, 2, 1, 2]
@@ -1013,121 +1631,99 @@ for p in pre:
         stk.remove(p)
     stk.insert(0, p)
 after = [7] + [q for q in stk if q != 7]
-
-
-def lru_impl(dd, s):
-    d.bullet_block(s, ["**Counters**: CPU clock copied into the entry on every use; victim = smallest time",
-                       "**Stack**: on a reference, move the page to the **top**; victim = **bottom**"],
-                   0.6, 1.7, 6.2, 3.0, size=24, gap=10)
-    dd.text(s, "stack before\nreferencing 7", 7.0, 1.7, 2.4, 0.8, size=16, align="c")
-    dd.text(s, "after", 10.0, 1.7, 2.4, 0.8, size=16, align="c")
-    cells(dd, s, 7.7, 2.6, 1.0, 0.6, [str(p) for p in stk], size=20, font=MONO,
-          fills=["pale" if p == 7 else "white" for p in stk])
-    cells(dd, s, 10.7, 2.6, 1.0, 0.6, [str(p) for p in after], size=20, font=MONO,
-          fills=["pale" if p == 7 else "white" for p in after])
-    dd.arrow(s, 8.9, 4.1, 10.5, 4.1, width=2)
-    dd.text(s, "top", 6.95, 2.7, 0.7, 0.4, size=13, color=GREY)
-    dd.text(s, "bottom", 6.75, 2.6 + 0.6 * len(stk) - 0.45, 0.9, 0.4, size=13, color=GREY)
-    dd.text(s, f"references so far:\n{' '.join(map(str, pre))}", 0.6, 4.7, 6.2, 0.9, size=20, font=MONO)
-
-
-d.diagram("Implementing LRU: counters or a stack", lru_impl,
-          caption="both need hardware help on **every** reference: costly, so real systems **approximate** LRU",
-          notes="Silberschatz figure 9.16. The page at the bottom of the stack is the LRU page.")
-
-
-def clock(dd, s):
-    pages = [("A", 1), ("B", 0), ("C", 1), ("D", 1), ("E", 0), ("F", 1), ("G", 0), ("H", 1)]
-    cx, cy, r = 3.3, 3.95, 1.75
-    for i, (pg, rb) in enumerate(pages):
-        a = math.pi / 2 - i * 2 * math.pi / len(pages)
-        x, y = cx + r * math.cos(a) - 0.55, cy - r * math.sin(a) - 0.33
-        dd.box(s, x, y, 1.1, 0.66, f"{pg}  R={rb}", fill="pale" if rb == 0 else "white", size=14, shape="round")
-    dd.arrow(s, cx, cy, cx, cy - 0.6 * r, color="accent", width=4)
-    dd.text(s, "hand", cx + 0.1, cy - 0.5, 0.9, 0.4, size=14, color=ACCENT)
-    d.bullet_block(s, ["FIFO plus a **reference bit R**; a use sets **R = 1**",
-                       "At a fault, look at the page under the **hand**",
-                       "R = 1 → set R = 0, advance: a **second chance**",
-                       "R = 0 → **replace** it, advance the hand",
-                       "Here: A (R = 1) is cleared; **B is the victim**"], 6.0, 1.8, 6.9, 4.3, size=22, gap=8)
-
-
-d.diagram("Second Chance (clock)", clock, caption="pages with **R = 0** (pink) are candidates; if all R = 1 it becomes FIFO",
-          notes="Called clock because the frames form a circular list with a hand that sweeps around.")
-
-pr_slide("Second Chance trace (3 frames)", REF, 3, "sc",
-         ["`*` = reference bit 1. A new page enters with R = 0; a hit sets R = 1",
-          "!!{k} page faults!!"],
-         "Convention: a newly loaded page has R = 0. With R = 1 on load the counts differ; state your convention.",
-         mark_r=True)
-
-d.table("NRU: not recently used", [["Class", "R", "M", "Meaning", "Victim?"],
-                                   ["0", "0", "0", "not referenced, not modified", "best"],
-                                   ["1", "0", "1", "not referenced, modified", "second"],
-                                   ["2", "1", "0", "referenced, not modified", "third"],
-                                   ["3", "1", "1", "referenced, modified", "last"]],
-        col_w=[1.2, 0.9, 0.9, 5.6, 1.8], size=22, hl={(1, None)},
-        note="remove a page at random from the **lowest non-empty class**",
-        notes="Tanenbaum's NRU. R and M are set by hardware; R is cleared on every clock interrupt (for example every 20 ms).")
+s = d.new(notes="Silberschatz figure 9.16 (stack). Clock: frames in a circular list, a hand sweeps around. Aging "
+                "(Tanenbaum): shift each counter right on every clock tick and put R in the top bit; the smallest "
+                "counter is the victim.")
+d.heading(s, "Implementing LRU, and its approximations: clock and aging")
+put(s, lambda dd, s_: lru_impl(dd, s_, text=False), 0.5, TOP, 2.6, 2.9)
+d.bullet_block(s, ["**Counters**: copy the clock into the entry on each use; victim = smallest",
+                   "**Stack**: move a used page to the **top**; victim = **bottom**",
+                   f"Here: references `{' '.join(map(str, pre))}`, then 7",
+                   "Both need hardware help on **every** reference"], 3.2, TOP, 3.4, 2.9, size=14, gap=3)
+put(s, lambda dd, s_: clock(dd, s_, text=False), 6.85, TOP, 2.8, 2.9)
+d.bullet_block(s, ["**Second chance (clock)**: FIFO + **R bit**", "Hand on R = 1 → clear R, advance",
+                   "Hand on R = 0 → **replace** it", "Here: A is cleared; **B is the victim**"],
+               9.75, TOP, 3.1, 2.9, size=14, gap=3)
+d.text(s, "Aging: 8-bit counter per page, R bits over 4 ticks", 0.5, TOP + 3.05, 6.0, 0.36, size=16, bold=True)
+d.table_at(s, [["Page", "R at t1..t4", "Counter after t4"]] +
+           [[pg, " ".join(map(str, AG_R[pg])), f"{ag[pg]:08b}"] for pg in AG_R],
+           0.5, TOP + 3.45, 6.0, 0.33 * 5, size=13, mono=True, hl={(list(AG_R).index(ag_victim) + 1, None)})
+d.text(s, f"smallest counter → victim !!{ag_victim}!!", 0.5, TOP + 5.15, 6.0, 0.35, size=15, align="c")
+d.text(s, "Enhanced second chance (R, M)", 6.85, TOP + 3.05, 6.0, 0.36, size=16, bold=True)
+d.bullet_block(s, ["Use **R** and the dirty bit **M** as a pair in the clock",
+                   "Prefer (0, 0): not used, clean; then (0, 1); then (1, 0); last (1, 1)",
+                   "May sweep the circle several times; avoids writing dirty pages",
+                   "Old Macintosh virtual memory used this scheme"], 6.85, TOP + 3.45, 6.0, 2.3, size=15, gap=3)
 
 nru = [("A", 1, 1), ("B", 0, 1), ("C", 1, 0), ("D", 0, 1)]
 cls = {p: 2 * r + m for p, r, m in nru}
 low = min(cls.values())
-d.table("NRU: example", [["Page", "R", "M", "Class"]] + [[p, str(r), str(m), str(cls[p])] for p, r, m in nru],
-        col_w=[2, 1.5, 1.5, 2], size=24, hl={(i + 1, 3) for i, (p, _, _) in enumerate(nru) if cls[p] == low},
-        note=f"no class 0 page; lowest class is {low} → victim chosen at random from "
-             f"!!{' or '.join(p for p in cls if cls[p] == low)}!!",
-        notes="Class 1 (not referenced but modified) looks impossible, but it appears when the clock interrupt clears R.")
+s = d.new(notes="Second chance convention: a new page has R = 0; with R = 1 on load the counts differ, so state the "
+                "convention. NRU is Tanenbaum's: R is cleared on every clock interrupt (for example every 20 ms), so "
+                "class 1 (not referenced, modified) can occur.")
+d.heading(s, "Second Chance trace and NRU (not recently used)")
+k_sc = trace_at(s, REF, 3, "sc", 0.5, TOP, W - 1, size=13, mark_r=True, rh=0.31)
+d.text(s, f"Second Chance (clock): `*` = R bit 1. A new page has R = 0; a hit sets R = 1. !!{k_sc} faults!! "
+          f"(FIFO: {nf['fifo']}). A queue version gives the same count.", 0.5, TOP + 1.6, W - 1, 0.6, size=15)
+d.table_at(s, [["Class", "R", "M", "Meaning", "Order"], ["0", "0", "0", "not referenced, clean", "first"],
+               ["1", "0", "1", "not referenced, dirty", "second"], ["2", "1", "0", "referenced, clean", "third"],
+               ["3", "1", "1", "referenced, dirty", "last"]],
+           0.5, TOP + 2.35, 6.6, 0.36 * 5, size=13, col_w=[0.8, 0.5, 0.5, 3.4, 1.4], hl={(1, None)})
+d.table_at(s, [["Page", "R", "M", "Class"]] + [[p, str(r), str(m), str(cls[p])] for p, r, m in nru],
+           7.5, TOP + 2.35, 5.35, 0.36 * 5, size=13,
+           hl={(i + 1, 3) for i, (p, _, _) in enumerate(nru) if cls[p] == low})
+d.text(s, "NRU: remove a page at random from the **lowest non-empty class**", 0.5, TOP + 4.3, 6.6, 0.7, size=15)
+d.text(s, f"no class 0 page; lowest is class {low} → victim: !!{' or '.join(p for p in cls if cls[p] == low)}!!",
+       7.5, TOP + 4.3, 5.35, 0.7, size=15)
 
-d.table("Comparing the algorithms (3 frames, same string)",
-        [["Algorithm", "Victim", "Faults", "Belady?", "Practical?"],
-         ["Optimal", "used farthest in future", str(nf["opt"]), "no", "no (benchmark)"],
-         ["FIFO", "oldest page", str(nf["fifo"]), "yes", "yes"],
-         ["LRU", "least recently used", str(nf["lru"]), "no", "costly hardware"],
-         ["Second Chance", "oldest with R = 0", str(nf["sc"]), "possible", "yes"],
-         ["NRU", "lowest (R, M) class", "n/a", "possible", "yes"]],
-        col_w=[2.6, 3.8, 1.4, 1.6, 2.6], size=20,
-        notes="NRU needs the timing of R-bit resets, so it has no fault count for a bare reference string.")
+s = d.new(notes="NRU has no fault count for a bare reference string: it depends on when R bits are cleared. "
+                "LFU / MFU convention: the count starts at 1 when a page is loaded; ties go to the oldest page.")
+d.heading(s, "Comparing the algorithms")
+d.table_at(s, [["Algorithm", "Victim", "Faults*", "Belady?", "Practical?"],
+               ["Optimal", "used farthest in future", str(nf["opt"]), "no", "benchmark"],
+               ["FIFO", "oldest page", str(nf["fifo"]), "yes", "yes"],
+               ["LRU", "least recently used", str(nf["lru"]), "no", "costly"],
+               ["Second Chance", "oldest with R = 0", str(nf["sc"]), "possible", "yes"],
+               ["NRU", "lowest (R, M) class", "n/a", "possible", "yes"],
+               ["LFU", "smallest use count", str(nf["lfu"]), "possible", "costly"],
+               ["MFU", "largest use count", str(nf["mfu"]), "possible", "costly"]],
+           0.5, TOP, 7.4, 0.36 * 8, size=13, col_w=[1.6, 2.6, 0.9, 1.1, 1.2])
+d.text(s, "* faults on the textbook string 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1 with 3 frames", 0.5, TOP + 2.95,
+       7.4, 0.35, size=12, color=GREY)
+d.picture(s, FAULTS_PNG, 8.2, TOP, 4.65, 2.9)
+cols_below(s, [("Counting algorithms", ["**LFU**: a heavily used page has a large count", "− an old page used a lot "
+                                        "early stays too long", "**MFU**: a small count means the page just arrived"]),
+               ("In real systems", ["Exact LRU is too costly: systems use **R bits**", "Linux: active / inactive lists; "
+                                    "Windows: working sets", "OPT is the yardstick for all"])],
+           TOP + 3.55, x0=0.5, width=W - 1, size=14)
 
-# teacher's numericals 10-12
-for algo, title, num in (("fifo", "FIFO", 10), ("lru", "LRU", 11), ("opt", "Optimal", 12)):
-    k = tf[algo]
-    pr_slide(f"Exam problem: {title}, 3 frames", TREF, 3, algo,
-             [f"String `{' '.join(map(str, TREF))}`, frames initially empty",
-              f"faults = **{{k}}**,  hits = {{hits}}",
-              f"hit ratio = {{hits}}/{{n}} = !!{(10 - k) / 10:.0%}!!,  miss ratio = {k}/10 = !!{k / 10:.0%}!!"],
-             f"Teacher's numerical {num}. Hit ratio = hits / references.")
+d.quiz("Test yourself: virtual memory and replacement", [
+    (1, "What does the dirty bit record, and how does it save disk I/O?"),
+    (2, "Clock: A (R = 0), B (R = 1), C (R = 1); the hand points at B. Which page is the victim?"),
+    (3, "String 1 2 3 1 4 5 with 3 frames: count FIFO faults. Why can LRU never show Belady's anomaly?")],
+    notes=f"1: a write to the page since it was loaded; clean victims need no write-back. 2: B and C get R = 0, "
+          f"the hand reaches A with R = 0: victim A. 3: {sum(simulate([1, 2, 3, 1, 4, 5], 3, 'fifo')[1])} faults; "
+          "LRU is a stack algorithm: the set with n frames is a subset of the set with n + 1.")
+assert sum(simulate([1, 2, 3, 1, 4, 5], 3, "fifo")[1]) == 5
 
-d.bullets("Practice questions (1)", ["Differentiate logical and physical address. How does the MMU map them?",
-                                     "Explain internal and external fragmentation. How does compaction help?",
-                                     "Partitions 100, 500, 200, 300, 600 KB; processes 212, 417, 112, 426 KB: apply first, best, worst fit",
-                                     "Explain paging hardware with a TLB. Hit ratio 80%, memory 100 ns, TLB 20 ns: find EAT",
-                                     "32-bit logical address, 8 KB pages, 4-byte entries: find the page-table size",
-                                     "Explain shared pages and the valid-invalid bit with diagrams"],
-          numbered=True, size=22, notes="Typical 5 and 10 mark questions. Answers: EAT = 0.8 x 120 + 0.2 x 220 = 140 ns; page table = 2^19 x 4 B = 2 MB.")
+d.two_col("Summary and exam traps", "Summary",
+          ["The **MMU** maps logical to physical addresses at run time",
+           "Contiguous allocation: first / next / best / worst fit; **fragmentation**",
+           "**Paging**: page table + **TLB**; multilevel, hashed, inverted tables",
+           "**Virtual memory**: demand paging, page faults, COW, working set",
+           "Replacement: **OPT** ideal, **LRU** close, **FIFO** shows Belady; clock, NRU, aging use R and M bits"],
+          "Exam traps",
+          ["**base + limit** is the first **illegal** address", "Paging removes **external**, not internal, "
+           "fragmentation", "Page-table entries = **virtual** pages, not frames",
+           "Use **t** in EAT only when the TLB time is given", "A page fault is **normal**; only an illegal address is an "
+           "error", "More frames can mean **more** faults under FIFO"],
+          notes="Practice: assignments/unit5.pdf has 18 questions with full solutions.")
 
-d.bullets("Practice questions (2)", ["What is a page fault? List the steps the OS takes to handle it",
-                                     "Define working set, dirty bit, locality of reference and thrashing",
-                                     "String 1 2 3 4 2 1 5 6 2 1 2 3 7 6 3 2 1 2 3 6, 4 frames: count faults for FIFO, LRU, OPT",
-                                     "What is Belady's anomaly? Show it with an example",
-                                     "Explain Second Chance and NRU page replacement",
-                                     "ma = 100 ns, fault service 10 ms, p = 0.0001: find EAT"],
-          numbered=True, size=22, notes="Answers for question 3 and 6 are on the next slide's notes.")
+d.references(["Course teacher's notes: Unit 5 Memory Management, L1, L2, L4, Unit 3, numericals on memory management; "
+              "Lab assignment 5", "MIT OpenCourseWare 6.033 Computer System Engineering, Spring 2018, Lecture 3 "
+              "(virtual memory, fork demo)", "Linux kernel documentation: memory management (proc, slab, MGLRU)"])
 
-PQ = [1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6]
-pq = {a: sum(simulate(PQ, 4, a)[1]) for a in ("fifo", "lru", "opt")}
-pq_eat = (1 - 0.0001) * 100 + 0.0001 * 10_000_000
-d.summary(["Logical addresses are mapped to physical ones by the **MMU** at run time",
-           "Contiguous allocation: first / best / worst fit; suffers **fragmentation**",
-           "**Paging**: pages → frames via a page table; the **TLB** makes it fast",
-           "**Virtual memory**: demand paging + page faults; locality makes it work",
-           "Replacement: **OPT** is ideal, **LRU** approximates it, **FIFO** shows Belady's anomaly",
-           "Second Chance and NRU use the **R** and **M** bits"],
-          notes=f"Answers to practice (2): Q3 with 4 frames: FIFO {pq['fifo']}, LRU {pq['lru']}, OPT {pq['opt']} faults. "
-                f"Q6: EAT = {pq_eat:,.2f} ns.")
-
-d.references(["Course teacher's notes: Unit 5 Memory Management, L1, L2, L4, numericals on memory management",
-              "MIT OpenCourseWare 6.033 Computer System Engineering, Spring 2018, Lecture 3 (virtual memory): design reference"])
+lift()
 
 if __name__ == "__main__":
     print("faults", nf, "belady", bel3, bel4, "teacher", tf, "practice", pq)
