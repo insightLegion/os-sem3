@@ -355,6 +355,8 @@ async function hall() {
     if (e.name !== "AbortError") status.textContent = "Could not read the core dump. Try reloading.";
     return;
   }
+  const order = Object.keys(GROUPS);
+  all.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)); // Trideep first, then units, then the rest
   const labels = [...new Set(all.map((m) => GROUPS[m.group] || m.group))];
   let list = all, pick = "All", at = 0;
   chips.innerHTML = ["All", ...labels].map((l) => {
