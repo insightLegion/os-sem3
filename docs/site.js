@@ -1,12 +1,27 @@
-// Course site: hash routes (#/, #/unit-N, #/syllabus, #/assignments, #/how-to-use, #/references)
-// and a PDF.js viewer that draws pages only when they scroll into view.
+// Course site: hash routes (#/, #/unit-N, #/syllabus, #/assignments, #/how-to-use, #/references),
+// a PDF.js viewer that draws pages lazily, a bottom-sheet menu on phones, and reading progress.
 import * as pdfjs from "./vendor/pdfjs/pdf.min.mjs";
 
 pdfjs.GlobalWorkerOptions.workerSrc = "./vendor/pdfjs/pdf.worker.min.mjs";
 
+const I = {
+  book: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5zM8 7h8M8 11h6"/>',
+  download: '<path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/>',
+  clip: '<path d="M9 3h6v3H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5"/>',
+  prev: '<path d="m15 18-6-6 6-6"/>',
+  next: '<path d="m9 18 6-6-6-6"/>',
+  zin: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/>',
+  zout: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/>',
+  full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  skip: '<path d="m5 5 7 7-7 7M13 5l7 7-7 7"/>',
+  arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
+};
+const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+
+// Memes: captions written for this course over CC BY-SA photos from Wikimedia Commons (credited below each).
 const UNITS = [
   {
-    n: 1, title: "Introduction and OS structure", lectures: 3, slides: 50, questions: 20,
+    n: 1, title: "Introduction and OS structure", lectures: 3, slides: 50, questions: 20, summary: 49, partC: 7,
     intro: "What an operating system is, why every computer needs one, and how it is built. We follow the OS from the first batch systems to the phone in your pocket, then look inside: the services it gives, the system calls that ask for them, and the ways to arrange the kernel.",
     topics: [
       "Generations of operating systems, from batch jobs to time-sharing and mobile",
@@ -17,9 +32,11 @@ const UNITS = [
       "Case study: UNIX and Windows, side by side",
     ],
     lab: "From the lab: the shell, a few commands, and how `ls` reaches the kernel (`strace`).",
+    meme: { img: "img/meme-u1.jpg", w: 900, h: 685, top: "Ctrl+Z in 1965:", bottom: "Drop the deck. Start again.",
+      alt: "A deck of punched cards held by a rubber band.", credit: "Punched card program deck: ArnoldReinhold, CC BY-SA 3.0" },
   },
   {
-    n: 2, title: "Processes, threads and CPU scheduling", lectures: 10, slides: 50, questions: 19,
+    n: 2, title: "Processes, threads and CPU scheduling", lectures: 10, slides: 50, questions: 19, summary: 49, partC: 12,
     intro: "A program on disk does nothing. A process is that program running. This unit follows a process through its life, shows how the OS switches between many of them, and how threads let one process do several things at once. Then we decide who gets the CPU next, with worked Gantt charts for every algorithm.",
     topics: [
       "Process: definition, states and transitions, the **Process Control Block (PCB)**, context switching",
@@ -31,9 +48,11 @@ const UNITS = [
       "Multiprocessor scheduling and real-time scheduling: **Rate Monotonic** and **EDF**",
     ],
     lab: "From the lab: `fork()`, `getpid()` and `getppid()`, and fork puzzles.",
+    meme: { img: "img/meme-u2.jpg", w: 900, h: 599, top: "FCFS at the ticket counter", bottom: "One guy booking 40 tickets = convoy effect",
+      alt: "A long queue at a railway station ticket window in India.", credit: "Ticket Queue, Bharatpur Junction: David Brossard, CC BY-SA 2.0" },
   },
   {
-    n: 3, title: "Inter-process communication", lectures: 5, slides: 50, questions: 19,
+    n: 3, title: "Inter-process communication", lectures: 5, slides: 50, questions: 19, summary: 49, partC: 8,
     intro: "When two processes share data, timing decides the result. This unit shows how a race condition breaks a simple counter, and builds the tools that stop it: from Peterson's solution and atomic instructions to semaphores, monitors and messages. We finish with the classical problems every OS course solves.",
     topics: [
       "Race conditions, the **critical section** and its three requirements",
@@ -44,9 +63,11 @@ const UNITS = [
       "Classical problems: producer-consumer, readers-writers, dining philosophers, sleeping barber",
     ],
     lab: "From the lab: `pipe()` with `fork()`, and producer-consumer with POSIX semaphores.",
+    meme: { img: "img/meme-u3.jpg", w: 900, h: 933, top: "5 philosophers, 5 forks", bottom: "0 dinners served",
+      alt: "Illustration of five philosophers around a round table with a fork between each pair.", credit: "Dining philosophers illustration: Benjamin D. Esham, CC BY-SA 3.0" },
   },
   {
-    n: 4, title: "Deadlocks", lectures: 5, slides: 48, questions: 20,
+    n: 4, title: "Deadlocks", lectures: 5, slides: 48, questions: 20, summary: 47, partC: 11,
     intro: "Four cars at a crossing, each waiting for the next: nobody moves, ever. This unit names the four conditions that cause a deadlock, then shows the three ways an OS can respond: make one condition impossible, look ahead and refuse unsafe requests (the Banker's algorithm), or let it happen and recover.",
     topics: [
       "Definition, system model and the four **necessary conditions**",
@@ -57,9 +78,11 @@ const UNITS = [
       "IPC problems as deadlock examples; deadlock vs livelock vs starvation",
     ],
     lab: "From the lab: the Banker's safety check in C, and a resource-allocation-graph detector.",
+    meme: { img: "img/meme-u4.jpg", w: 768, h: 960, top: "Everyone holds one lane", bottom: "Everyone wants the next one",
+      alt: "A gridlocked street in New York City with cars blocking the crossing.", credit: "New York City Gridlock: Rgoogin, CC BY-SA 3.0" },
   },
   {
-    n: 5, title: "Memory management", lectures: 5, slides: 47, questions: 20,
+    n: 5, title: "Memory management", lectures: 5, slides: 47, questions: 20, summary: 46, partC: 9,
     intro: "Every program thinks it has the whole memory to itself. This unit shows how the OS keeps that promise: from simple partitions to paging, the hardware that translates every address, and virtual memory, which lets programs bigger than RAM run by keeping only the needed pages in memory.",
     topics: [
       "Logical and physical addresses, address binding, the MMU and base/limit registers",
@@ -70,9 +93,11 @@ const UNITS = [
       "Page replacement: **Optimal**, **FIFO**, **Second Chance**, **NRU**, **LRU**, Belady's anomaly",
     ],
     lab: "From the lab: placement algorithms and page replacement, traced step by step.",
+    meme: { img: "img/meme-u5.jpg", w: 900, h: 1194, top: "LRU, explained:", bottom: "Leftovers untouched since Monday go first",
+      alt: "An open refrigerator full of food at night.", credit: "Open refrigerator with food at night: W.carter, CC BY-SA 4.0" },
   },
   {
-    n: 6, title: "I/O, file and disk management", lectures: 5, slides: 50, questions: 20,
+    n: 6, title: "I/O, file and disk management", lectures: 5, slides: 50, questions: 20, summary: 49, partC: 11,
     intro: "How the OS talks to keyboards, disks and networks, and how it turns a spinning disk into files and folders. We follow one `read()` from your program down to the controller, schedule the disk arm, and see how a file system finds, stores and protects your data.",
     topics: [
       "I/O hardware: devices, controllers, polling, interrupts and **DMA**",
@@ -83,38 +108,40 @@ const UNITS = [
       "Disk management: reliability and RAID, formatting, boot block, bad blocks",
     ],
     lab: "From the lab: `ls -l` permissions, `chmod`, and a disk-scheduling simulator.",
+    meme: { img: "img/meme-u6.jpg", w: 900, h: 689, top: "SSTF: nearest request first", bottom: "Cylinder 199, waiting since 2019",
+      alt: "An opened laptop hard disk drive showing the platter and the read/write arm.", credit: "Laptop hard drive exposed: Evan-Amos, CC BY-SA 3.0" },
   },
 ];
 
 const $ = (s, el = document) => el.querySelector(s);
-const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // tiny inline markup: **bold**, `code`
 const md = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`(.+?)`/g, "<code>$1</code>");
 const files = (n) => ({ pdf: `slides/unit${n}.pdf`, pptx: `slides/unit${n}.pptx`, asg: `assignments/unit${n}.pdf` });
 
-function nav() {
-  $("#unit-nav").innerHTML = UNITS.map(
-    (u) => `<a href="#/unit-${u.n}"><span class="n">Unit ${u.n}</span><span class="t">${esc(u.title)}</span></a>`
-  ).join("");
+function meme(m) {
+  return `<figure class="meme">
+    <div class="meme-img"><img src="${m.img}" width="${m.w}" height="${m.h}" loading="lazy" alt="${esc(m.alt)} Caption: ${esc(m.top)} ${esc(m.bottom)}">
+      <span class="cap cap-top">${esc(m.top)}</span><span class="cap cap-bottom">${esc(m.bottom)}</span></div>
+    <figcaption>Photo: ${esc(m.credit)}, Wikimedia Commons. Caption added.</figcaption>
+  </figure>`;
 }
 
 const pages = {
   home() {
     return `
       <h1>Operating Systems</h1>
-      <p>Lecture slides and assignments for <strong>Operating Systems (PCC-IT503)</strong>, B.Tech Information Technology,
+      <p class="lede">Lecture slides and assignments for <strong>Operating Systems (PCC-IT503)</strong>, B.Tech Information Technology,
       Semester 3. Six units, from what an operating system is to how it stores your files.</p>
       <p>Each unit has a <strong>slide deck</strong> (read it here, or download the PowerPoint to present or edit) and an
       <strong>assignment</strong> with questions from easy to hard and a worked solution under every question.</p>
       <span class="tag">Units</span>
-      <table>
-        <thead><tr><th>Unit</th><th>Topic</th><th>Lectures</th><th>Material</th></tr></thead>
-        <tbody>${UNITS.map((u) => {
-          const f = files(u.n);
-          return `<tr><td>${u.n}</td><td><a href="#/unit-${u.n}">${esc(u.title)}</a></td><td>${u.lectures}</td>
-            <td><a class="btn yellow" href="#/unit-${u.n}">Slides</a><a class="btn grey" href="${f.asg}" target="_blank" rel="noopener">Assignment</a></td></tr>`;
-        }).join("")}</tbody>
-      </table>
+      <div class="unit-cards">${UNITS.map((u) => `
+        <a class="card" href="#/unit-${u.n}">
+          <span class="n">Unit ${u.n} · ${u.lectures} lectures</span>
+          <span class="t">${esc(u.title)}</span>
+          <span class="m">${u.slides} slides · ${u.questions} questions</span>
+        </a>`).join("")}</div>
       <p class="note">New here? Read <a href="#/how-to-use">how to use these notes</a>.</p>`;
   },
 
@@ -124,23 +151,27 @@ const pages = {
     const f = files(n);
     return {
       html: `
-      <div class="actions">
-        <span class="meta">${u.lectures} lectures · ${u.slides} slides · ${u.questions} questions</span>
-        <a class="btn yellow" href="${f.pdf}" target="_blank" rel="noopener">Slides (PDF)</a>
-        <a class="btn blue" href="${f.pptx}" download>Download PPTX</a>
-        <a class="btn grey" href="${f.asg}" target="_blank" rel="noopener">Assignment (PDF)</a>
-      </div>
       <h1>Unit ${u.n}: ${esc(u.title)}</h1>
-      <p>${esc(u.intro)}</p>
+      <div class="meta"><span><b>${u.lectures}</b> lectures</span><span><b>${u.slides}</b> slides</span><span><b>${u.questions}</b> questions</span></div>
+      <div class="actions">
+        <a class="btn yellow" href="${f.pdf}" target="_blank" rel="noopener">${icon("book")}<span>Slides <span class="long">(PDF)</span></span></a>
+        <a class="btn blue" href="${f.pptx}" download>${icon("download")}<span><span class="long">Download </span>PPTX</span></a>
+        <a class="btn grey" href="${f.asg}" target="_blank" rel="noopener">${icon("clip")}<span>Assignment</span></a>
+      </div>
+      <div class="viewer" id="viewer"></div>
+      <h2>About this unit</h2>
+      <p>${md(u.intro)}</p>
       <span class="tag">We'll cover:</span>
       <ul>${u.topics.map((t) => `<li>${md(t)}</li>`).join("")}</ul>
       <p>${md(u.lab)}</p>
-      <p class="note">Each deck ends with a few <strong>Test yourself</strong> questions (answers in the speaker notes of the PPTX).
+      <p class="note">Each deck has a few <strong>Test yourself</strong> questions (answers in the speaker notes of the PPTX).
       The longer questions, with full worked solutions, are in the assignment.</p>
-      <div class="viewer" id="viewer"></div>`,
+      <h2>Meme break</h2>
+      ${meme(u.meme)}
+      ${n < 6 ? `<p><a class="btn yellow" href="#/unit-${n + 1}">Next: Unit ${n + 1} ${icon("arrow")}</a></p>` : ""}`,
       after: () => viewer($("#viewer"), [
-        { label: "Slides", url: f.pdf, download: f.pptx, dlabel: "PPTX" },
-        { label: "Assignment", url: f.asg, download: f.asg, dlabel: "PDF" },
+        { label: "Slides", url: f.pdf, download: f.pptx, dl: "Download PPTX", jump: u.summary, jumpLabel: "Skip to summary" },
+        { label: "Assignment", url: f.asg, download: f.asg, dl: "Download PDF", jump: u.partC, jumpLabel: "Skip to Part C" },
       ]),
     };
   },
@@ -148,22 +179,21 @@ const pages = {
   assignments() {
     return `
       <h1>Assignments</h1>
-      <p>One assignment per unit. Questions go from <mark>Easy</mark> to Medium to Hard: short concept questions first
-      (Part A), then numericals and traces (Part B), then long or design questions (Part C). A worked solution follows every
-      question, with every step shown.</p>
-      <p>Try each question before you read its solution. The numbers in the solutions were computed and checked by a program,
-      not typed by hand.</p>
-      <table>
+      <p class="lede">One assignment per unit, with a worked solution under every question.</p>
+      <p>Questions go from <span class="tag">Easy</span> to Medium to Hard: short concept questions first (Part A), then numericals
+      and traces (Part B), then long or design questions (Part C). Try each question before you read its solution. The numbers in
+      the solutions were computed and checked by a program, not typed by hand.</p>
+      <div class="table-wrap"><table>
         <thead><tr><th>Unit</th><th>Topic</th><th>Questions</th><th></th></tr></thead>
         <tbody>${UNITS.map((u) => `<tr><td>${u.n}</td><td>${esc(u.title)}</td><td>${u.questions}</td>
-          <td><a class="btn grey" href="${files(u.n).asg}" target="_blank" rel="noopener">Open PDF</a></td></tr>`).join("")}</tbody>
-      </table>`;
+          <td><a class="btn btn-sm grey" href="${files(u.n).asg}" target="_blank" rel="noopener">${icon("clip")}Open</a></td></tr>`).join("")}</tbody>
+      </table></div>`;
   },
 
   syllabus() {
     return `
       <h1>Syllabus</h1>
-      <p><strong>Operating Systems (PCC-IT503)</strong>, B.Tech Information Technology, Semester 3. Three lectures per week.
+      <p class="lede"><strong>Operating Systems (PCC-IT503)</strong>, B.Tech Information Technology, Semester 3. Three lectures per week.
       Prerequisite: Computer Organization and Architecture.</p>
       <h2>Objectives</h2>
       <ol>
@@ -173,17 +203,17 @@ const pages = {
         <li>Know the components and management of concurrency.</li>
       </ol>
       <h2>Units</h2>
-      ${UNITS.map((u) => `<h3>Unit ${u.n}: ${esc(u.title)} <span class="note">(${u.lectures} lectures)</span></h3>
+      ${UNITS.map((u) => `<h3><a href="#/unit-${u.n}">Unit ${u.n}: ${esc(u.title)}</a> <span class="note">(${u.lectures} lectures)</span></h3>
         <ul>${u.topics.map((t) => `<li>${md(t)}</li>`).join("")}</ul>`).join("")}
       <h2>Course outcomes</h2>
-      <table><tbody>
+      <div class="table-wrap"><table><tbody>
         <tr><td>CO1</td><td>Explain the structure of different operating systems and their functions.</td></tr>
         <tr><td>CO2</td><td>Identify processes, threads, and the communication between programs and hardware through system calls.</td></tr>
         <tr><td>CO3</td><td>Analyse CPU scheduling algorithms. Inspect process synchronization and its consequences.</td></tr>
         <tr><td>CO4</td><td>Inspect process synchronization and deadlock.</td></tr>
         <tr><td>CO5</td><td>Apply different memory management schemes.</td></tr>
         <tr><td>CO6</td><td>Analyse file systems, I/O devices, disk scheduling and security vulnerabilities.</td></tr>
-      </tbody></table>`;
+      </tbody></table></div>`;
   },
 
   "how-to-use"() {
@@ -191,12 +221,12 @@ const pages = {
       <h1>How to use these notes</h1>
       <span class="tag">Before class</span>
       <ul>
-        <li>Skim the unit page: the short introduction and the topic list tell you what the lecture is about.</li>
-        <li>Flip through the slides once. Words in <strong>bold</strong> or in the accent colour are the technical terms to learn.</li>
+        <li>Open the unit page and flip through the slides in the viewer. Drag the progress bar to jump; <strong>Skip to summary</strong> shows the key points first.</li>
+        <li>Words in <strong>bold</strong> or in the accent colour are the technical terms to learn.</li>
       </ul>
       <span class="tag">After class</span>
       <ul>
-        <li>Answer the <strong>Test yourself</strong> questions at the end of each section without looking back.</li>
+        <li>Answer the <strong>Test yourself</strong> questions in the deck without looking back.</li>
         <li>Do the assignment in order. Easy questions check definitions; Hard ones are exam-style numericals and design questions.</li>
         <li>Compare your working with the solution step by step, not only the final number.</li>
       </ul>
@@ -205,6 +235,7 @@ const pages = {
         <li><strong>Download PPTX</strong> gives the editable deck. It opens in PowerPoint, Google Slides, Keynote and LibreOffice Impress.</li>
         <li>Slides fade in by themselves when you present; the PDF shows the final state of each slide.</li>
         <li>Speaker notes in the PPTX hold extra explanation and the answers to the Test yourself questions.</li>
+        <li>In the viewer: arrow keys or Page Up / Page Down move between pages; Full screen works on phones too.</li>
       </ul>`;
   },
 
@@ -223,11 +254,15 @@ const pages = {
       </ol>
       <h2>Credits</h2>
       <p>Course instructor: Prof. Sayani Manna. Slides, assignments and this site: Trideep Sasmal (InsightLegion).</p>
-      <p>The slide design takes its cue from MIT 6.033 lecture slides (MIT OpenCourseWare). Photos and some diagrams come from
-      Wikimedia Commons under public-domain or Creative Commons licences; each one is credited on its slide and on the last
-      slide of each deck.</p>
-      <p>This site uses <a href="https://mozilla.github.io/pdf.js/" rel="noopener">PDF.js</a> (Apache 2.0) and the fonts
-      Libre Caslon Condensed, Archivo, Roboto Condensed and Fira Code (SIL Open Font License), all served from this site.</p>`;
+      <p>The slide design takes its cue from MIT 6.033 lecture slides (MIT OpenCourseWare). Photos and some diagrams in the
+      slides come from Wikimedia Commons under public-domain or Creative Commons licences; each one is credited on its slide and
+      on the last slide of each deck.</p>
+      <h3>Meme photos</h3>
+      <p>All from Wikimedia Commons, captions added for this course (the captioned versions are shared under the same licence):</p>
+      <ul>${UNITS.map((u) => `<li>Unit ${u.n}: ${esc(u.meme.credit)}</li>`).join("")}</ul>
+      <h3>Software and fonts</h3>
+      <p><a href="https://mozilla.github.io/pdf.js/" rel="noopener">PDF.js</a> (Apache 2.0). Fonts: Libre Caslon Condensed, Archivo,
+      Roboto Condensed and Fira Code (SIL Open Font License). All are served from this site; nothing is loaded from other servers.</p>`;
   },
 
   notfound() {
@@ -235,50 +270,106 @@ const pages = {
   },
 };
 
-let current = null; // the open PDF, destroyed on navigation
+/* ---------- menu (bottom sheet on phones) ---------- */
+const side = $("#side"), fab = $("#fab"), scrim = $("#scrim");
+const mobile = matchMedia("(max-width: 960px)");
+function menu(open) {
+  if (!mobile.matches) open = false;
+  side.classList.toggle("open", open);
+  fab.setAttribute("aria-expanded", open);
+  fab.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  document.body.style.overflow = open ? "hidden" : "";
+  if (open) {
+    scrim.hidden = false;
+    requestAnimationFrame(() => scrim.classList.add("show"));
+    side.querySelector('[aria-current="page"], a')?.focus({ preventScroll: true });
+  } else {
+    scrim.classList.remove("show");
+    setTimeout(() => { if (!side.classList.contains("open")) scrim.hidden = true; }, 250);
+  }
+}
+fab.addEventListener("click", () => menu(!side.classList.contains("open")));
+scrim.addEventListener("click", () => menu(false));
+side.addEventListener("click", (e) => e.target.closest("a") && menu(false));
+document.addEventListener("keydown", (e) => e.key === "Escape" && side.classList.contains("open") && (menu(false), fab.focus()));
+mobile.addEventListener("change", () => menu(false));
+
+/* ---------- reading progress (whole page) ---------- */
+const bar = $(".read-progress span");
+function readProgress() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+}
+addEventListener("scroll", readProgress, { passive: true });
+addEventListener("resize", readProgress);
+
+/* ---------- router ---------- */
+let current = null; // open PDF loading task, destroyed on navigation
 
 function route() {
-  const h = location.hash.replace(/^#\/?/, "") || "home";
+  let h = location.hash.replace(/^#\/?/, "") || "home";
+  if (h === "main") { // skip link: keep the page, just move focus
+    if ($("#main").children.length > 1) return $("#main").focus();
+    h = "home";
+  }
   const m = h.match(/^unit-(\d)$/);
   let out = m ? pages.unit(+m[1]) : (pages[h] || pages.notfound)();
   if (typeof out === "string") out = { html: out };
   if (current) { current.destroy(); current = null; }
   const main = $("#main");
   main.innerHTML = out.html;
+  main.classList.remove("enter");
+  void main.offsetWidth; // restart the entrance animation
+  main.classList.add("enter");
   document.querySelectorAll(".units a, .extra a").forEach((a) => {
-    a.toggleAttribute("aria-current", a.getAttribute("href") === `#/${h}`);
-    if (a.hasAttribute("aria-current")) a.setAttribute("aria-current", "page");
+    if (a.getAttribute("href") === `#/${h}`) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
   });
   const t = main.querySelector("h1");
   document.title = `${t ? t.textContent : "Operating Systems"} · PCC-IT503`;
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: "instant" });
   main.focus({ preventScroll: true });
   out.after?.();
+  readProgress();
 }
 
+/* ---------- PDF viewer ---------- */
 function viewer(root, docs) {
   root.innerHTML = `
-    <div class="bar">
-      <div class="tabs" role="group" aria-label="Document">${docs.map((d, i) =>
+    <div class="vbar top">
+      <div class="seg" role="group" aria-label="Document">${docs.map((d, i) =>
         `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${d.label}</button>`).join("")}</div>
-      <button type="button" data-act="prev" aria-label="Previous page">‹</button>
-      <span class="count" aria-live="polite">–</span>
-      <button type="button" data-act="next" aria-label="Next page">›</button>
-      <button type="button" data-act="out" aria-label="Zoom out">−</button>
-      <button type="button" data-act="in" aria-label="Zoom in">+</button>
-      <button type="button" data-act="full">Full screen</button>
-      <a class="small" data-act="dl" href="#" download>Download</a>
+      <div class="tools">
+        <button class="icon-btn hide-xs" type="button" data-act="out" aria-label="Zoom out" title="Zoom out">${icon("zout")}</button>
+        <button class="icon-btn hide-xs" type="button" data-act="in" aria-label="Zoom in" title="Zoom in">${icon("zin")}</button>
+        <button class="icon-btn" type="button" data-act="full" aria-label="Full screen" title="Full screen">${icon("full")}</button>
+        <a class="icon-btn" data-act="dl" href="#" download aria-label="Download" title="Download">${icon("download")}</a>
+      </div>
     </div>
-    <div class="pages"><p class="status">Loading…</p></div>`;
-  const box = $(".pages", root), count = $(".count", root), dl = $('[data-act="dl"]', root);
-  let doc = null, zoom = 1, slots = [], seen = null, token = 0;
+    <div class="pages" tabindex="0" aria-label="Document pages"><p class="status">Loading…</p></div>
+    <div class="vbar bottom">
+      <div class="scrub-wrap">
+        <button class="icon-btn" type="button" data-act="prev" aria-label="Previous page">${icon("prev")}</button>
+        <input class="scrub" type="range" min="1" max="1" value="1" aria-label="Page">
+        <button class="icon-btn" type="button" data-act="next" aria-label="Next page">${icon("next")}</button>
+      </div>
+      <span class="pct" aria-live="polite">–</span>
+      <button class="btn btn-sm yellow jump" type="button" data-act="jump">${icon("skip")}<span></span></button>
+    </div>`;
+  const box = $(".pages", root), pct = $(".pct", root), dl = $('[data-act="dl"]', root);
+  const scrub = $(".scrub", root), jumpBtn = $('[data-act="jump"]', root);
+  let doc = null, zoom = 1, slots = [], seen = null, token = 0, which = 0, step = 1, lockUntil = 0;
 
   async function open(i) {
     const my = ++token;
-    root.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.i == i));
+    which = i;
+    root.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
     dl.href = docs[i].download;
-    dl.textContent = `Download ${docs[i].dlabel}`;
+    dl.setAttribute("aria-label", docs[i].dl);
+    dl.title = docs[i].dl;
+    $("span", jumpBtn).textContent = docs[i].jumpLabel;
     if (current) { current.destroy(); current = null; }
+    doc = null;
     box.innerHTML = '<p class="status">Loading…</p>';
     try {
       const task = pdfjs.getDocument({ url: docs[i].url, isEvalSupported: false });
@@ -289,13 +380,15 @@ function viewer(root, docs) {
       return;
     }
     if (my !== token) return;
-    layout();
+    scrub.max = doc.numPages;
+    await layout();
   }
 
   async function layout() {
     const first = await doc.getPage(1);
     const vp = first.getViewport({ scale: 1 });
-    const width = Math.min(box.clientWidth - 32, 1400) * zoom;
+    const pad = parseFloat(getComputedStyle(box).paddingLeft) * 2;
+    const width = Math.max(200, Math.min(box.clientWidth - pad, 1400) * zoom);
     const height = (width * vp.height) / vp.width;
     seen?.disconnect();
     box.innerHTML = "";
@@ -309,61 +402,79 @@ function viewer(root, docs) {
       box.append(d);
       slots.push(d);
     }
-    seen = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && draw(e.target)), { root: box, rootMargin: "400px 0px" });
+    step = height + parseFloat(getComputedStyle(box).rowGap || 16);
+    seen = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && draw(e.target)), { root: box, rootMargin: "600px 0px" });
     slots.forEach((s) => seen.observe(s));
     update();
   }
 
   async function draw(slot) {
-    if (slot.dataset.done) return;
+    if (slot.dataset.done || !doc) return;
     slot.dataset.done = "1";
     const page = await doc.getPage(+slot.dataset.p);
     const base = page.getViewport({ scale: 1 });
-    const scale = (slot.clientWidth / base.width) * (window.devicePixelRatio || 1);
+    const scale = (slot.clientWidth / base.width) * Math.min(window.devicePixelRatio || 1, 2.5);
     const vp = page.getViewport({ scale });
     const c = document.createElement("canvas");
-    c.width = vp.width;
-    c.height = vp.height;
+    c.width = Math.floor(vp.width);
+    c.height = Math.floor(vp.height);
     c.setAttribute("role", "img");
     c.setAttribute("aria-label", `Page ${slot.dataset.p}`);
     await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
     slot.replaceChildren(c);
+    slot.classList.add("ready");
   }
 
-  function pageNow() {
-    if (!slots.length) return 1;
-    const h = slots[0].offsetHeight + 16;
-    return Math.min(slots.length, Math.max(1, Math.round(box.scrollTop / h) + 1));
+  // the page under a line 30% down the view; near the end the last pages cannot reach the top
+  const pageNow = () => (slots.length ? Math.min(slots.length, Math.max(1, Math.floor((box.scrollTop + box.clientHeight * 0.3) / step) + 1)) : 1);
+  function show(p) {
+    if (!doc) return;
+    const n = doc.numPages, percent = Math.round((p / n) * 100);
+    pct.innerHTML = `${percent}% <span class="of">· ${p} / ${n}</span>`;
+    scrub.value = p;
+    scrub.style.setProperty("--p", `${((p - 1) / Math.max(1, n - 1)) * 100}%`);
+    scrub.setAttribute("aria-valuetext", `Page ${p} of ${n}, ${percent} percent`);
   }
-  function update() { if (doc) count.textContent = `${pageNow()} / ${doc.numPages}`; }
-  function go(p) { slots[p - 1]?.scrollIntoView({ block: "start" }); }
+  const update = () => { if (Date.now() > lockUntil) show(pageNow()); };
+  function go(p, smooth = true) {
+    if (!slots.length) return;
+    p = Math.min(slots.length, Math.max(1, p));
+    box.scrollTo({ top: slots[p - 1].offsetTop - slots[0].offsetTop, behavior: smooth ? "smooth" : "instant" });
+    show(p);
+    lockUntil = Date.now() + (smooth ? 900 : 100); // keep the target page shown while the smooth scroll runs
+  }
 
   box.addEventListener("scroll", update, { passive: true });
+  scrub.addEventListener("input", () => go(+scrub.value, false));
   root.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.i !== undefined) return open(+b.dataset.i);
     const a = b.dataset.act;
-    if (a === "prev") go(pageNow() - 1);
-    if (a === "next") go(pageNow() + 1);
+    if (a === "prev") go(+scrub.value - 1);
+    if (a === "next") go(+scrub.value + 1);
+    if (a === "jump") go(docs[which].jump);
     if (a === "in" || a === "out") {
       const p = pageNow();
       zoom = Math.min(2.5, Math.max(0.5, zoom * (a === "in" ? 1.25 : 0.8)));
-      layout().then(() => go(p));
+      layout().then(() => go(p, false));
     }
-    if (a === "full") document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.();
+    if (a === "full") document.fullscreenElement ? document.exitFullscreen() : (root.requestFullscreen || root.webkitRequestFullscreen)?.call(root);
   });
-  root.tabIndex = 0;
-  root.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight" || e.key === "PageDown") { go(pageNow() + 1); e.preventDefault(); }
-    if (e.key === "ArrowLeft" || e.key === "PageUp") { go(pageNow() - 1); e.preventDefault(); }
+  box.addEventListener("keydown", (e) => {
+    const k = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+    if (k) { go(+scrub.value + k); e.preventDefault(); }
   });
   let rt;
-  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => doc && root.isConnected && layout(), 250); });
-  document.addEventListener("fullscreenchange", () => doc && root.isConnected && setTimeout(layout, 100));
+  const relayout = () => { clearTimeout(rt); rt = setTimeout(() => { if (doc && root.isConnected) { const p = pageNow(); layout().then(() => go(p, false)); } }, 200); };
+  addEventListener("resize", relayout);
+  document.addEventListener("fullscreenchange", relayout);
   open(0);
 }
 
-nav();
-window.addEventListener("hashchange", route);
+/* ---------- start ---------- */
+$("#unit-nav").innerHTML = UNITS.map(
+  (u) => `<a href="#/unit-${u.n}"><span class="n">Unit ${u.n}</span>${esc(u.title)}</a>`
+).join("");
+addEventListener("hashchange", route);
 route();

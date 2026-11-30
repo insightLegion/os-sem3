@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f8fbf8">
 <meta name="description" content="Lecture slides and assignments for Operating Systems (PCC-IT503), B.Tech Information Technology, Semester 3.">
 <title>Operating Systems · PCC-IT503</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,12 +14,23 @@
 <script type="module" src="site.js"></script>
 </head>
 <body>
-<aside class="side">
+<a class="skip" href="#main">Skip to content</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+
+<header class="topbar">
+  <a class="topbar-brand" href="#/"><span class="course">Operating Systems</span><span class="code">PCC-IT503</span></a>
+  <button class="fab" id="fab" type="button" aria-controls="side" aria-expanded="false" aria-label="Open menu">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6 6 18"/></svg>
+</button>
+</header>
+
+<aside class="side" id="side" aria-label="Course navigation">
+  <div class="sheet-handle" aria-hidden="true"></div>
   <a class="brand" href="#/"><span class="course">Operating Systems</span><span class="code">PCC-IT503</span></a>
   <div class="side-buttons">
-    <a class="btn ghost" href="#/">Home</a>
-    <a class="btn yellow" href="#/syllabus">Syllabus</a>
-    <a class="btn yellow" href="#/assignments">Assignments</a>
+    <a class="btn btn-sm ghost" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a class="btn btn-sm yellow" href="#/syllabus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5zM8 7h8M8 11h6"/></svg>Syllabus</a>
+    <a class="btn btn-sm yellow" href="#/assignments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5"/></svg>Assignments</a>
   </div>
   <nav class="units" id="unit-nav" aria-label="Units"></nav>
   <nav class="extra" aria-label="More">
@@ -27,19 +39,39 @@
   </nav>
   <p class="credit">Prof. Sayani Manna · slides by Trideep Sasmal (InsightLegion)</p>
 </aside>
-<main id="main" tabindex="-1">
-  <noscript>
-    <h1>Operating Systems (PCC-IT503)</h1>
-    <p>This page needs JavaScript for the slide viewer. Direct links:</p>
-    <ul>
-      <li>Unit 1: <a href="slides/unit1.pdf">slides (PDF)</a>, <a href="slides/unit1.pptx">PPTX</a>, <a href="assignments/unit1.pdf">assignment</a></li>
-      <li>Unit 2: <a href="slides/unit2.pdf">slides (PDF)</a>, <a href="slides/unit2.pptx">PPTX</a>, <a href="assignments/unit2.pdf">assignment</a></li>
-      <li>Unit 3: <a href="slides/unit3.pdf">slides (PDF)</a>, <a href="slides/unit3.pptx">PPTX</a>, <a href="assignments/unit3.pdf">assignment</a></li>
-      <li>Unit 4: <a href="slides/unit4.pdf">slides (PDF)</a>, <a href="slides/unit4.pptx">PPTX</a>, <a href="assignments/unit4.pdf">assignment</a></li>
-      <li>Unit 5: <a href="slides/unit5.pdf">slides (PDF)</a>, <a href="slides/unit5.pptx">PPTX</a>, <a href="assignments/unit5.pdf">assignment</a></li>
-      <li>Unit 6: <a href="slides/unit6.pdf">slides (PDF)</a>, <a href="slides/unit6.pptx">PPTX</a>, <a href="assignments/unit6.pdf">assignment</a></li>
-    </ul>
-  </noscript>
-</main>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="content">
+  <main id="main" tabindex="-1">
+    <noscript>
+      <h1>Operating Systems (PCC-IT503)</h1>
+      <p>This page needs JavaScript for the slide viewer. Direct links:</p>
+      <ul>
+        <li>Unit 1: <a href="slides/unit1.pdf">slides (PDF)</a>, <a href="slides/unit1.pptx">PPTX</a>, <a href="assignments/unit1.pdf">assignment</a></li>
+        <li>Unit 2: <a href="slides/unit2.pdf">slides (PDF)</a>, <a href="slides/unit2.pptx">PPTX</a>, <a href="assignments/unit2.pdf">assignment</a></li>
+        <li>Unit 3: <a href="slides/unit3.pdf">slides (PDF)</a>, <a href="slides/unit3.pptx">PPTX</a>, <a href="assignments/unit3.pdf">assignment</a></li>
+        <li>Unit 4: <a href="slides/unit4.pdf">slides (PDF)</a>, <a href="slides/unit4.pptx">PPTX</a>, <a href="assignments/unit4.pdf">assignment</a></li>
+        <li>Unit 5: <a href="slides/unit5.pdf">slides (PDF)</a>, <a href="slides/unit5.pptx">PPTX</a>, <a href="assignments/unit5.pdf">assignment</a></li>
+        <li>Unit 6: <a href="slides/unit6.pdf">slides (PDF)</a>, <a href="slides/unit6.pptx">PPTX</a>, <a href="assignments/unit6.pdf">assignment</a></li>
+      </ul>
+    </noscript>
+  </main>
+  <footer class="foot">
+    <figure class="meme meme-me">
+      <div class="meme-img">
+        <img src="img/meme-me.jpg" width="1000" height="750" loading="lazy" alt="Trideep Sasmal at a lectern, one hand raised flat at head height. Caption: The stack grows up to here. (It actually grows down.)">
+        <span class="cap cap-top">The stack grows up to here</span>
+        <span class="cap cap-bottom">(it actually grows down)</span>
+      </div>
+      <figcaption>The person who made these slides, explaining memory layout with one hand.</figcaption>
+    </figure>
+    <div class="foot-text">
+      <p class="foot-title">Operating Systems · PCC-IT503</p>
+      <p>B.Tech Information Technology, Semester 3.</p>
+      <p>Course instructor: Prof. Sayani Manna<br>Slides, assignments and site: Trideep Sasmal (InsightLegion)</p>
+      <p class="note">Photos in memes: Wikimedia Commons (CC BY-SA), captions added. See <a href="#/references">credits</a>.</p>
+    </div>
+  </footer>
+</div>
 </body>
 </html>
